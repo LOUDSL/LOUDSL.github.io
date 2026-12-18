@@ -276,7 +276,7 @@ nav {
 }
 .hero--video .hero-headline {
   color: white;
-  font-size: clamp(96px, 14vw, 180px);
+  font-size: clamp(40px, 14vw, 180px);
 }
 .hero-logo-mark {
   height: 0.75em;
