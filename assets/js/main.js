@@ -359,12 +359,14 @@ class Chatbot {
     document.getElementById('chatbot-window').classList.add('open');
     document.getElementById('chatbot-input').focus();
     if (this.history.length === 0) this.addGreeting();
+    PopupGuard.sync();
   }
 
   close() {
     this.isOpen = false;
     document.getElementById('chatbot-trigger').classList.remove('hidden');
     document.getElementById('chatbot-window').classList.remove('open');
+    PopupGuard.sync();
   }
 
   addGreeting() {
@@ -477,6 +479,98 @@ function initHeroVideo() {
   if (video.readyState >= 1) startClip();
 }
 
+
+/* ── POPUP GUARD (mobile) ──
+   Makes the chatbot and the Booqable booking popup mutually exclusive on
+   mobile. Booqable injects its own elements (cart button, cart/checkout
+   panel) at the end of <body>, so they are detected rather than referenced:
+   any top-level body child whose tag/id/class mentions "booqable" (or an
+   iframe loaded from booqable) is tagged with [data-bq-ui]. Our own
+   .booqable-product / .booqable-datepicker placeholders live inside page
+   sections, so they are never top-level and never tagged.
+   - Chat open      → body.chat-modal-open hides all Booqable UI (CSS).
+   - Booqable panel → closes the chat and hides its launcher (body.bq-modal-open). */
+const PopupGuard = {
+  mq: window.matchMedia('(max-width: 900px)'),
+  scheduled: false,
+
+  isBooqableNode(el) {
+    if (el.id === 'chatbot-root' || el.matches('script,style,link,noscript,template')) return false;
+    if (el.tagName === 'IFRAME' && /booqable/i.test(el.src || '')) return true;
+    const cls = typeof el.className === 'string' ? el.className : (el.getAttribute('class') || '');
+    return /booqable/i.test(`${el.tagName} ${el.id} ${cls}`);
+  },
+
+  tagRoots() {
+    const roots = [];
+    for (const el of document.body.children) {
+      if (this.isBooqableNode(el)) {
+        if (!el.hasAttribute('data-bq-ui')) el.setAttribute('data-bq-ui', '');
+        roots.push(el);
+      }
+    }
+    return roots;
+  },
+
+  // A Booqable popup counts as open when one of its visible elements covers
+  // at least half the viewport (a floating cart button never does).
+  booqablePopupOpen(roots) {
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const big = el => {
+      const r = el.getBoundingClientRect();
+      const w = Math.max(0, Math.min(r.right, vw) - Math.max(r.left, 0));
+      const h = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
+      if (w * h < vw * vh * 0.5) return false;
+      const cs = getComputedStyle(el);
+      return cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity) > 0.05 && cs.pointerEvents !== 'none';
+    };
+    return roots.some(root => {
+      if (big(root)) return true;
+      const scope = root.shadowRoot || root;
+      return [...scope.querySelectorAll('*')].some(big);
+    });
+  },
+
+  sync() {
+    const body = document.body;
+    const roots = this.tagRoots();
+    const mobile = this.mq.matches;
+    const chatOpen = !!(window.chatbot && window.chatbot.isOpen);
+
+    // Chat takes priority while open: Booqable UI is hidden, so it can't be
+    // measured as "open" — only check Booqable when the chat is closed.
+    const bqOpen = mobile && !chatOpen && this.booqablePopupOpen(roots);
+
+    body.classList.toggle('chat-modal-open', mobile && chatOpen);
+    body.classList.toggle('bq-modal-open', bqOpen);
+
+    // Lock page scroll behind the full-screen chat on mobile.
+    if (mobile && chatOpen) {
+      if (!this.lockedScroll) { body.style.overflow = 'hidden'; this.lockedScroll = true; }
+    }
+    else if (this.lockedScroll) { body.style.overflow = ''; this.lockedScroll = false; }
+  },
+
+  schedule() {
+    if (this.scheduled) return;
+    this.scheduled = true;
+    requestAnimationFrame(() => { this.scheduled = false; this.sync(); });
+  },
+
+  init() {
+    // Booqable opens its popup from its own code; watch the DOM for it.
+    new MutationObserver(() => this.schedule()).observe(document.body, {
+      childList: true, subtree: true, attributes: true,
+      attributeFilter: ['class', 'style', 'open', 'hidden', 'aria-hidden'],
+    });
+    // Booqable popups open on a click/tap; re-check after its handlers run.
+    document.addEventListener('click', () => setTimeout(() => this.schedule(), 50), true);
+    this.mq.addEventListener('change', () => this.sync());
+    window.addEventListener('resize', () => this.schedule());
+    this.sync();
+  },
+};
+
 /* ── INIT ── */
 document.addEventListener('DOMContentLoaded', () => {
   // Language auto-detect
@@ -496,4 +590,5 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Chatbot
   window.chatbot = new Chatbot();
+  PopupGuard.init();
 });
