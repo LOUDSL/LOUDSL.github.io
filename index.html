@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=2">
 </head>
 <body>
 
@@ -365,8 +365,8 @@
 <!-- ══════════════════════════
      AKKU LAUTSPRECHER
      ══════════════════════════ -->
-<section id="akku-lautsprecher" style="position:relative; overflow:hidden; background:#111; min-height:360px; display:flex; align-items:center;">
-  <div style="position:absolute; inset:0; z-index:0;">
+<section id="akku-lautsprecher" style="position:relative; overflow:hidden; background:var(--black); min-height:360px; display:flex; align-items:center;">
+  <div class="fade-y" style="position:absolute; inset:0; z-index:0;">
     <img src="assets/images/akku-lautsprecher-bg.jpg" alt="" style="width:100%; height:100%; object-fit:cover; object-position:right center; filter:brightness(0.5);">
     <div style="position:absolute; inset:0; background:linear-gradient(to right, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.75) 50%, rgba(0,0,0,0.1) 100%);"></div>
   </div>
@@ -385,8 +385,8 @@
 <!-- ══════════════════════════
      AKTIV LAUTSPRECHER BANNER
      ══════════════════════════ -->
-<section id="aktiv-lautsprecher" style="position:relative; overflow:hidden; background:#111; min-height:420px; display:flex; align-items:center;">
-  <div style="position:absolute; inset:0; z-index:0;">
+<section id="aktiv-lautsprecher" style="position:relative; overflow:hidden; background:var(--black); min-height:420px; display:flex; align-items:center;">
+  <div class="fade-y" style="position:absolute; inset:0; z-index:0;">
     <img src="assets/images/aktiv-lautsprecher-bg.jpg"
       alt="Aktiv Lautsprecher" style="width:100%; height:100%; object-fit:cover; object-position:center center; filter:brightness(0.45);">
     <div style="position:absolute; inset:0; background:linear-gradient(to right, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.65) 50%, rgba(0,0,0,0.1) 100%);"></div>
@@ -404,8 +404,8 @@
 <!-- ══════════════════════════
      LICHT & EFFEKTE
      ══════════════════════════ -->
-<section id="licht-effekte" style="position:relative; padding:80px 48px;">
-  <div style="position:absolute; inset:0; z-index:0;">
+<section id="licht-effekte" style="position:relative; padding:80px 48px; background:var(--black);">
+  <div class="fade-y" style="position:absolute; inset:0; z-index:0;">
     <img src="assets/images/licht-effekte-bg.jpg" alt="" style="width:100%; height:100%; object-fit:cover; object-position:center 40%; filter:brightness(0.25);">
     <div style="position:absolute; inset:0; background:rgba(0,0,0,0.55);"></div>
   </div>
@@ -592,7 +592,7 @@
 <section id="powerstation" style="position:relative; overflow:hidden; background:#0A0A0A; min-height:600px; display:flex; align-items:center;">
 
   <!-- Backdrop photo — contain keeps full powerstation visible, anchored right -->
-  <div style="position:absolute; inset:0; z-index:0; background:#0A0A0A;">
+  <div class="fade-y" style="position:absolute; inset:0; z-index:0; background:#0A0A0A;">
     <img src="assets/images/fossibot.jpg" alt="Fossibot F2400 Powerstation" class="fossibot-bg"
       style="width:100%; height:100%; object-fit:cover; object-position:center bottom; filter:brightness(0.6);"
       onerror="this.style.display='none'">
