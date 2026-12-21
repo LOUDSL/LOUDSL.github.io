@@ -1095,7 +1095,7 @@ section { padding: 80px 48px; }
 }
 
 /* ── REVIEWS ── */
-.reviews-section { background: var(--off-white); }
+.reviews-section { background: var(--black); color: #fff; }
 
 .reviews-header {
   display: flex;
@@ -1431,20 +1431,23 @@ footer {
 
 /* Text and cards on dark texture */
 .texture .section-label,
-.texture .review-stars { color: var(--green); }
+.reviews-section .section-label,
+.reviews-section .review-stars { color: var(--green); }
 .texture .section-sub,
-.texture .review-text,
-.texture .review-mini-text,
+.reviews-section .section-sub,
+.reviews-section .review-text,
+.reviews-section .review-mini-text,
 .texture .faq-a { color: rgba(255,255,255,0.6); }
-.texture .review-author,
-.texture .review-mini-author { color: #fff; }
-.texture .review-event { color: rgba(255,255,255,0.4); }
-.texture .review-card,
-.texture .review-mini {
+.reviews-section .review-author,
+.reviews-section .review-mini-author { color: #fff; }
+.reviews-section .review-event { color: rgba(255,255,255,0.4); }
+.reviews-section .review-card,
+.reviews-section .review-mini {
   background: rgba(255,255,255,0.04);
   border: 1px solid rgba(255,255,255,0.08);
 }
-.texture .google-badge {
+.texture .google-badge,
+.reviews-section .google-badge {
   background: rgba(255,255,255,0.06);
   border-color: rgba(255,255,255,0.15);
   color: #fff;
