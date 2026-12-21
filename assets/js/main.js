@@ -838,3 +838,28 @@ document.addEventListener('DOMContentLoaded', () => {
   if (window.ResizeObserver) new ResizeObserver(align).observe(document.body);
   align();
 })();
+
+/* ══════════════════════════
+   COVERAGE — location tags marquee
+   Duplicates the tag list once so the strip can scroll -50% and wrap
+   seamlessly; speed is constant whatever the number of tags.
+   ══════════════════════════ */
+(function () {
+  var wrap = document.querySelector('.coverage-marquee');
+  if (!wrap) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var list = wrap.querySelector('.coverage-tags');
+  var SPEED_PX_PER_S = 35;
+  Array.prototype.slice.call(list.children).forEach(function (tag) {
+    var c = tag.cloneNode(true);
+    c.setAttribute('aria-hidden', 'true');
+    list.appendChild(c);
+  });
+  wrap.classList.add('is-marquee');
+  function setSpeed() {
+    var oneSet = list.scrollWidth / 2;
+    list.style.setProperty('--marquee-dur', Math.max(10, oneSet / SPEED_PX_PER_S) + 's');
+  }
+  setSpeed();
+  window.addEventListener('load', setSpeed);   // web fonts can change tag widths
+})();

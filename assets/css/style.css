@@ -1954,3 +1954,34 @@ section.slide {
   section.slide { padding: 0; }
   .slide-link { padding: 56px 24px 72px; }
 }
+
+/* ══════════════════════════
+   COVERAGE — location tags marquee
+   Constant slow scroll; the edges fade so tags fade out on the left
+   and in on the right. Without JS or with reduced motion: static list.
+   ══════════════════════════ */
+.coverage-marquee.is-marquee {
+  max-width: 600px;
+  margin: 0 auto 40px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%, #000 78%, transparent 100%);
+          mask-image: linear-gradient(to right, transparent 0, #000 22%, #000 78%, transparent 100%);
+  pointer-events: none;
+  user-select: none;
+}
+.coverage-marquee.is-marquee .coverage-tags {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  width: max-content;
+  gap: 0;
+  margin-bottom: 0;
+  animation: coverage-marquee var(--marquee-dur, 30s) linear infinite;
+}
+.coverage-marquee.is-marquee .coverage-tag {
+  margin-right: 10px;     /* spacing as margin, not gap, so the loop seam is exact */
+  white-space: nowrap;
+}
+@keyframes coverage-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
