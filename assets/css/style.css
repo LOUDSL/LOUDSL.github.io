@@ -1046,9 +1046,6 @@ section { padding: 80px 48px; }
 /* ── DELIVERY ── */
 .delivery-section {
   background: var(--black);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0;
   overflow: hidden;
 }
 
@@ -1061,6 +1058,7 @@ section { padding: 80px 48px; }
 
 .delivery-content .section-title { color: white; }
 .delivery-content .section-label { color: var(--green); }
+.delivery-content .btn-primary { align-self: flex-start; }
 
 .delivery-price {
   font-family: var(--font-display);
@@ -1096,27 +1094,8 @@ section { padding: 80px 48px; }
   flex-shrink: 0;
 }
 
-.delivery-visual {
-  background: #111;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
-  min-height: 400px;
-}
-
-.delivery-visual::before {
-  content: '';
-  position: absolute;
-  width: 300px;
-  height: 300px;
-  background: radial-gradient(circle, rgba(124,255,46,0.2) 0%, transparent 70%);
-  border-radius: 50%;
-}
-
 /* ── REVIEWS ── */
-.reviews-section { background: var(--off-white); }
+.reviews-section { background: var(--black); color: #fff; }
 
 .reviews-header {
   display: flex;
@@ -1223,34 +1202,25 @@ section { padding: 80px 48px; }
 .coverage-section .section-title { color: var(--black); margin-bottom: 8px; }
 .coverage-section p { font-size: 16px; color: rgba(0,0,0,0.6); margin-bottom: 32px; }
 
-.coverage-pickup-box {
-  display: inline-flex;
-  flex-direction: column;
-  background: rgba(0,0,0,0.12);
+.coverage-map {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto 28px;
   border-radius: 10px;
-  padding: 16px 24px;
-  margin-bottom: 28px;
-  text-align: left;
-  max-width: 420px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: #1a1a1a;
 }
-.coverage-pickup-box .pickup-label {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(0,0,0,0.5);
-  margin-bottom: 6px;
+.coverage-map iframe {
+  display: block;
+  width: 100%;
+  height: 340px;
+  border: 0;
+  /* darken Google's light map to sit on the dark texture; colours keep their hue */
+  filter: invert(0.9) hue-rotate(180deg) saturate(0.8);
 }
-.coverage-pickup-box .pickup-addr {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--black);
-  margin-bottom: 4px;
-}
-.coverage-pickup-box .pickup-note {
-  font-size: 12px;
-  color: rgba(0,0,0,0.55);
-  line-height: 1.6;
+@media (max-width: 600px) {
+  .coverage-map iframe { height: 260px; }
 }
 
 .coverage-tags {
@@ -1432,22 +1402,67 @@ footer {
 }
 .footer-bottom a:hover { color: var(--green); }
 
-/* ── TEXTURE — real concrete photo overlay ── */
-.texture { position: relative; }
+/* ── TEXTURE — real concrete photo overlay, dark ──
+   Sections with .texture sit on black; the concrete photo is lightened
+   onto it at low strength so only the grain and cracks show. */
+.texture {
+  position: relative;
+  background: var(--black);
+  color: #fff;
+}
 .texture::after {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 1;
-  background-image: url('../images/grunge-wall-texture.jpg');
-  background-size: cover;
-  background-position: center;
-  opacity: 0.14;
-  mix-blend-mode: multiply;
+  /* seamless tile cut from grunge-wall-texture.jpg; --tex-y (set in main.js)
+     lines the tiling up across neighbouring sections */
+  background-image: url('../images/grunge-wall-tile.jpg');
+  background-size: 900px 900px;
+  background-repeat: repeat;
+  background-position: 0 calc(var(--tex-y, 0px) * -1);
+  filter: contrast(1.5);
+  opacity: 0.1;
+  mix-blend-mode: screen;
 }
 
 .texture > * { position: relative; z-index: 2; }
+
+/* Text and cards on dark texture */
+.texture .section-label,
+.reviews-section .section-label,
+.reviews-section .review-stars { color: var(--green); }
+.texture .section-sub,
+.reviews-section .section-sub,
+.reviews-section .review-text,
+.reviews-section .review-mini-text,
+.texture .faq-a { color: rgba(255,255,255,0.6); }
+.reviews-section .review-author,
+.reviews-section .review-mini-author { color: #fff; }
+.reviews-section .review-event { color: rgba(255,255,255,0.4); }
+.reviews-section .review-card,
+.reviews-section .review-mini {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.texture .google-badge,
+.reviews-section .google-badge {
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.15);
+  color: #fff;
+}
+.texture .faq-item { border-bottom-color: rgba(255,255,255,0.12); }
+.texture .faq-q .faq-toggle { background: var(--green); color: var(--black); }
+
+/* Coverage on dark texture */
+.coverage-section.texture .section-title { color: #fff; }
+.coverage-section.texture p { color: rgba(255,255,255,0.6); }
+.coverage-section.texture .coverage-tag {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.85);
+}
 
 /* ── QUARTER CIRCLE brand accent ── */
 .quarter-circle {
@@ -1719,7 +1734,7 @@ footer {
   .hero-trust { text-align: center; width: 100%; }
   .hero-location-pill { text-align: center; }
   .hero--text-only .hero-headline { font-size: clamp(72px, 18vw, 120px); }
-  #powerstation .fossibot-bg { object-fit: contain !important; object-position: center center !important; }
+  #powerstation .fossibot-bg { object-position: 72% bottom !important; }  /* fill like the other slides; keep the unit in frame */
 
   section { padding: 60px 20px; }
 
@@ -1728,8 +1743,6 @@ footer {
   .range-grid { grid-template-columns: 1fr 1fr; }
   .reviews-grid { grid-template-columns: 1fr; }
   .reviews-secondary { grid-template-columns: 1fr; }
-  .delivery-section { grid-template-columns: 1fr; }
-  .delivery-visual { min-height: 280px; }
   .delivery-content { padding: 48px 24px; }
   .faq-grid { grid-template-columns: 1fr; gap: 0; }
   .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
@@ -1740,7 +1753,6 @@ footer {
   .coverage-section { padding: 48px 20px; }
   .booking-section { padding: 60px 20px; }
   .speaker-grid { grid-template-columns: repeat(2, 1fr); }
-  #akku-lautsprecher, #aktiv-lautsprecher { padding: 60px 20px; }
   .aktiv-grid { grid-template-columns: repeat(2, 1fr); }
   .booqable-container { padding: 32px 20px; }
 
@@ -1773,4 +1785,203 @@ footer {
   .footer-top { grid-template-columns: 1fr; }
   .speaker-grid { grid-template-columns: 1fr; }
   .aktiv-grid { grid-template-columns: 1fr; }
+}
+
+/* ══════════════════════════
+   CAROUSEL (horizontal, drag / swipe)
+   Only active once main.js adds .is-enabled; without JS the
+   sections simply stack as before.
+   ══════════════════════════ */
+.carousel { background: var(--black); }
+.carousel.is-enabled { position: relative; }
+.carousel.is-enabled .carousel-viewport {
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;          /* vertical page scroll stays native; horizontal is ours */
+}
+.carousel.is-enabled.is-dragging .carousel-viewport { cursor: grabbing; }
+.carousel.is-enabled.is-dragging { user-select: none; -webkit-user-select: none; }
+.carousel.is-enabled .carousel-track {
+  display: flex;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.carousel.is-enabled.is-dragging .carousel-track { transition: none; }
+.carousel.is-enabled .carousel-track > section {
+  flex: 0 0 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.carousel.is-enabled .carousel-track img { -webkit-user-drag: none; user-select: none; }
+.carousel-dots { display: none; }
+.carousel.is-enabled .carousel-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255,255,255,0.5);
+  background: transparent;
+  cursor: pointer;
+  transition: width 0.3s, background 0.3s, border-color 0.3s;
+}
+.carousel-dot:hover { border-color: #fff; }
+.carousel-dot.is-active {
+  width: 28px;
+  background: var(--green);
+  border-color: var(--green);
+}
+.carousel-dot:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .carousel.is-enabled .carousel-track { transition: none; }
+}
+
+/* ══════════════════════════
+   HERO — trusted brands reel (auto, not interactive)
+   ══════════════════════════ */
+.hero-brands {
+  position: absolute;
+  bottom: 24px;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  user-select: none;
+}
+.hero-brands-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+}
+.hero-brands-reel {
+  position: relative;
+  width: 280px;
+  height: 36px;
+  overflow: hidden;
+}
+.hero-brands-reel img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: auto;
+  max-width: 100%;
+  filter: brightness(0) invert(1);
+  opacity: 0;
+  transform: translate(calc(-50% + 60px), -50%);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-brands-reel img.is-active {
+  opacity: 0.6;
+  transform: translate(-50%, -50%);
+}
+.hero-brands-reel img.is-leaving {
+  opacity: 0;
+  transform: translate(calc(-50% - 60px), -50%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-brands-reel img,
+  .hero-brands-reel img.is-leaving { transform: translate(-50%, -50%); }
+}
+
+/* ══════════════════════════
+   SLIDES — shared layout for the carousel entries
+   (Akku, Aktiv, Licht & Effekte, Powerstation)
+   ══════════════════════════ */
+section.slide {
+  position: relative;
+  overflow: hidden;
+  background: var(--black);
+  min-height: 686px;  /* 440px +30%, then +20% */
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+.slide-bg { position: absolute; inset: 0; z-index: 0; }
+.slide-bg img { width: 100%; height: 100%; object-fit: cover; }
+.slide-fade { position: absolute; inset: 0; }
+.slide-link {
+  position: relative;
+  z-index: 1;
+  display: block;
+  text-decoration: none;
+  padding: 72px 56px;
+  max-width: 580px;
+}
+.slide-link .section-label { margin-bottom: 16px; color: var(--green); }
+.slide-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(40px, 5vw, 64px);
+  color: #fff;
+  text-transform: uppercase;
+  line-height: 0.95;
+  letter-spacing: -1px;
+  margin: 0 0 16px;
+}
+.slide-arrow {
+  display: inline-block;
+  color: var(--green);
+  margin-left: 8px;
+  transition: transform 0.2s;
+}
+.slide-link:hover .slide-arrow,
+.slide-link:focus-visible .slide-arrow { transform: translateX(8px); }
+.slide-link:focus-visible { outline: 2px solid var(--green); outline-offset: -8px; }
+.slide-desc {
+  font-size: 15px;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.6;
+  margin: 0;
+  max-width: 400px;
+}
+@media (max-width: 768px) {
+  section.slide { padding: 0; }
+  .slide-link { padding: 56px 24px 72px; }
+}
+
+/* ══════════════════════════
+   COVERAGE — location tags marquee
+   Constant slow scroll; the edges fade so tags fade out on the left
+   and in on the right. Without JS or with reduced motion: static list.
+   ══════════════════════════ */
+.coverage-marquee.is-marquee {
+  max-width: 600px;
+  margin: 0 auto 40px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%, #000 78%, transparent 100%);
+          mask-image: linear-gradient(to right, transparent 0, #000 22%, #000 78%, transparent 100%);
+  pointer-events: none;
+  user-select: none;
+}
+.coverage-marquee.is-marquee .coverage-tags {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  width: max-content;
+  gap: 0;
+  margin-bottom: 0;
+  animation: coverage-marquee var(--marquee-dur, 30s) linear infinite;
+}
+.coverage-marquee.is-marquee .coverage-tag {
+  margin-right: 10px;     /* spacing as margin, not gap, so the loop seam is exact */
+  white-space: nowrap;
+}
+@keyframes coverage-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
 }

@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=17">
 </head>
 <body>
 
@@ -45,8 +45,8 @@
 
   <ul class="nav-links">
     <li><a href="#range" data-i18n="nav.range">Range</a></li>
-    <li><a href="#packages" data-i18n="nav.packages">Pakete</a></li>
-    <li><a href="#how" data-i18n="nav.how">Ablauf</a></li>
+    <li style="display:none"><a href="#packages" data-i18n="nav.packages">Pakete</a></li><!-- COLLAPSED: simplify review -->
+    <li style="display:none"><a href="#how" data-i18n="nav.how">Ablauf</a></li><!-- COLLAPSED: simplify review -->
     <li><a href="https://partyloud.at/pages/dezibel-rewards" target="_blank">Rewards</a></li>
     <li><a href="#faqs">FAQs</a></li>
     <li><a href="#booking" class="nav-cta" data-i18n="nav.book">Jetzt buchen</a></li>
@@ -69,8 +69,8 @@
 <nav class="nav-overlay" id="nav-overlay" aria-hidden="true">
   <ul class="nav-overlay-links">
     <li><a href="#range" data-i18n="nav.range">Range</a></li>
-    <li><a href="#packages" data-i18n="nav.packages">Pakete</a></li>
-    <li><a href="#how" data-i18n="nav.how">Ablauf</a></li>
+    <li style="display:none"><a href="#packages" data-i18n="nav.packages">Pakete</a></li><!-- COLLAPSED: simplify review -->
+    <li style="display:none"><a href="#how" data-i18n="nav.how">Ablauf</a></li><!-- COLLAPSED: simplify review -->
     <li><a href="https://partyloud.at/pages/dezibel-rewards" target="_blank">Rewards</a></li>
     <li><a href="#faqs">FAQs</a></li>
     <li><a href="#booking" class="nav-cta-overlay" data-i18n="nav.book">Jetzt buchen</a></li>
@@ -127,8 +127,13 @@
     </div>
   </div>
 
-  <div style="position:absolute; bottom:24px; left:0; right:0; text-align:center; z-index:10;">
-    <span style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:14px; color:rgba(255,255,255,0.55); letter-spacing:0.1em; text-transform:uppercase;">🎉 Über 1.000 Events versorgt seit 2024</span>
+  <!-- Trusted brands — auto-rotating, not interactive (see main.js). Add logos as more <img>s. -->
+  <div class="hero-brands">
+    <div class="hero-brands-label" data-i18n="hero.brands">Vertraut von</div>
+    <div class="hero-brands-reel">
+      <img src="assets/images/logos/raiffeisen.png" alt="Raiffeisen Property Holding International" class="is-active" style="height:30px;">
+      <img src="assets/images/logos/volvo.png" alt="Volvo" style="height:18px;">
+    </div>
   </div>
 
 </section>
@@ -139,6 +144,13 @@
      TRUST BAR
      ══════════════════════════ -->
 <div class="trust-bar">
+  <div class="trust-item">
+    <div class="trust-icon">📅</div>
+    <div class="trust-text">
+      <strong data-i18n="trust.3.title">Online buchen</strong>
+      <span data-i18n="trust.3.sub">Package, Pay, Play</span>
+    </div>
+  </div>
   <div class="trust-item">
     <div class="trust-icon">✓</div>
     <div class="trust-text">
@@ -154,13 +166,6 @@
     </div>
   </div>
   <div class="trust-item">
-    <div class="trust-icon">⚡</div>
-    <div class="trust-text">
-      <strong data-i18n="trust.3.title">Plug &amp; Play</strong>
-      <span data-i18n="trust.3.sub">Kein technisches Wissen nötig</span>
-    </div>
-  </div>
-  <div class="trust-item">
     <div class="trust-icon">📍</div>
     <div class="trust-text">
       <strong data-i18n="trust.4.title">Kostenlose Abholung</strong>
@@ -173,7 +178,7 @@
 <!-- ══════════════════════════
      CLIENT STRIP
      ══════════════════════════ -->
-<div class="client-strip">
+<div class="client-strip" style="display:none"><!-- COLLAPSED: simplify review -->
   <div class="client-strip-label">Vertraut von führenden Unternehmen &amp; Organisationen</div>
   <div class="client-strip-logos">
     <!--
@@ -200,7 +205,7 @@
 <!-- ══════════════════════════
      HOW IT WORKS
      ══════════════════════════ -->
-<section class="how-section texture" id="how">
+<section class="how-section texture" id="how" style="display:none"><!-- COLLAPSED: simplify review -->
   <div class="how-header">
     <div>
       <div class="section-label" data-i18n="how.label">So einfach geht's</div>
@@ -234,7 +239,7 @@
 <!-- ══════════════════════════
      PACKAGES
      ══════════════════════════ -->
-<section class="packages-section" id="packages">
+<section class="packages-section" id="packages" style="display:none"><!-- COLLAPSED: simplify review -->
   <div class="packages-header">
     <div>
       <div class="section-label" data-i18n="pkg.label">Unsere Pakete</div>
@@ -363,68 +368,61 @@
 
 
 <!-- ══════════════════════════
+     CAROUSEL — Akku, Aktiv, Licht & Effekte, Powerstation.
+     Horizontal; click-and-drag (mouse) or swipe (touch) to move (see main.js).
+     Hidden sections inside (display:none) are skipped.
+     ══════════════════════════ -->
+<div class="carousel" id="carousel" aria-roledescription="carousel">
+<div class="carousel-viewport">
+<div class="carousel-track">
+
+<!-- ══════════════════════════
      AKKU LAUTSPRECHER
      ══════════════════════════ -->
-<section id="akku-lautsprecher" style="position:relative; overflow:hidden; background:#111; min-height:360px; display:flex; align-items:center;">
-  <div style="position:absolute; inset:0; z-index:0;">
-    <img src="assets/images/akku-lautsprecher-bg.jpg" alt="" style="width:100%; height:100%; object-fit:cover; object-position:right center; filter:brightness(0.5);">
-    <div style="position:absolute; inset:0; background:linear-gradient(to right, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.75) 50%, rgba(0,0,0,0.1) 100%);"></div>
+<section id="akku-lautsprecher" class="slide">
+  <div class="slide-bg">
+    <img src="assets/images/akku-lautsprecher-bg.jpg" alt="" style="object-position:right center; filter:brightness(0.5);">
+    <div class="slide-fade" style="background:linear-gradient(to right, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.75) 50%, rgba(0,0,0,0.1) 100%);"></div>
   </div>
-  <a href="https://partyloud.at/collections/lautsprecher" target="_blank" rel="noopener"
-    style="position:relative; z-index:1; display:block; text-decoration:none; padding:72px 56px; max-width:580px;"
-    onmouseover="this.querySelector('.akku-arrow').style.transform='translateX(8px)'" onmouseout="this.querySelector('.akku-arrow').style.transform='translateX(0)'">
-    <div class="section-label" style="margin-bottom:16px;">Einzeln mieten</div>
-    <h2 style="font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:clamp(40px,5vw,64px); color:white; text-transform:uppercase; line-height:0.95; letter-spacing:-1px; margin:0 0 16px;">
-      Akku-Lautsprecher
-      <span class="akku-arrow" style="display:inline-block; color:var(--green); transition:transform 0.2s; margin-left:8px;">→</span>
-    </h2>
-    <p style="font-size:15px; color:rgba(255,255,255,0.55); line-height:1.6; margin:0; max-width:400px;">Für kleinere Parties oder unterwegs — JBL, Soundboks &amp; mehr ab €29/Tag.</p>
+  <a href="https://partyloud.at/collections/lautsprecher" target="_blank" rel="noopener" class="slide-link">
+    <div class="section-label">Einzeln mieten</div>
+    <h2 class="slide-title"><span>Akku-Lautsprecher</span><span class="slide-arrow" aria-hidden="true">→</span></h2>
+    <p class="slide-desc">Für kleinere Parties oder unterwegs — JBL, Soundboks &amp; mehr ab €29/Tag.</p>
   </a>
 </section>
 
 <!-- ══════════════════════════
      AKTIV LAUTSPRECHER BANNER
      ══════════════════════════ -->
-<section id="aktiv-lautsprecher" style="position:relative; overflow:hidden; background:#111; min-height:420px; display:flex; align-items:center;">
-  <div style="position:absolute; inset:0; z-index:0;">
-    <img src="assets/images/aktiv-lautsprecher-bg.jpg"
-      alt="Aktiv Lautsprecher" style="width:100%; height:100%; object-fit:cover; object-position:center center; filter:brightness(0.45);">
-    <div style="position:absolute; inset:0; background:linear-gradient(to right, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.65) 50%, rgba(0,0,0,0.1) 100%);"></div>
+<section id="aktiv-lautsprecher" class="slide">
+  <div class="slide-bg">
+    <img src="assets/images/aktiv-lautsprecher-bg.jpg" alt="" style="object-position:center center; filter:brightness(0.45);">
+    <div class="slide-fade" style="background:linear-gradient(to right, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.65) 50%, rgba(0,0,0,0.1) 100%);"></div>
   </div>
-  <div style="position:relative; z-index:1; padding:80px 56px; max-width:600px;">
-    <div class="section-label" style="margin-bottom:16px;">Mit Stromanschluss</div>
-    <h2 style="font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:clamp(40px,5vw,64px); color:white; text-transform:uppercase; line-height:0.95; letter-spacing:-1px; margin-bottom:16px;">Aktiv Lautsprecher<br>& PA Anlagen</h2>
-    <p style="font-size:15px; color:rgba(255,255,255,0.55); line-height:1.6; margin-bottom:28px; max-width:440px;">Komplette Beschallungsanlagen von Alto bis RCF — mit Stativen, Subwoofern und Mischpult. Für Events bis 400 Personen.</p>
-    <a href="https://partyloud.at/collections/aktiv-lautsprecher" target="_blank" rel="noopener" class="btn-book" style="display:inline-flex; align-items:center; gap:8px; padding:13px 26px; font-size:14px;">
-      Alle Anlagen ansehen →
-    </a>
-  </div>
+  <a href="https://partyloud.at/collections/aktiv-lautsprecher" target="_blank" rel="noopener" class="slide-link">
+    <div class="section-label">Mit Stromanschluss</div>
+    <h2 class="slide-title"><span>Aktiv Lautsprecher &amp; PA Anlagen</span><span class="slide-arrow" aria-hidden="true">→</span></h2>
+    <p class="slide-desc">Komplette Beschallungsanlagen von Alto bis RCF — mit Stativen, Subwoofern und Mischpult. Für Events bis 400 Personen.</p>
+  </a>
 </section>
 
 <!-- ══════════════════════════
      LICHT & EFFEKTE
      ══════════════════════════ -->
-<section id="licht-effekte" style="position:relative; padding:80px 48px;">
-  <div style="position:absolute; inset:0; z-index:0;">
-    <img src="assets/images/licht-effekte-bg.jpg" alt="" style="width:100%; height:100%; object-fit:cover; object-position:center 40%; filter:brightness(0.25);">
-    <div style="position:absolute; inset:0; background:rgba(0,0,0,0.55);"></div>
+<section id="licht-effekte" class="slide">
+  <div class="slide-bg">
+    <img src="assets/images/licht-effekte-bg.jpg" alt="" style="object-position:center 40%; filter:brightness(0.8);">
+    <div class="slide-fade" style="background:linear-gradient(to right, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.6) 45%, rgba(0,0,0,0.15) 100%);"></div>
   </div>
-  <div style="position:relative; z-index:1;">
-  <div class="section-header" style="margin-bottom:40px;">
-    <div class="section-label" style="color:var(--green);">Einfach dazubuchen</div>
-    <h2 class="section-title" style="color:white;">Licht &amp; Effekte</h2>
-    <p class="section-sub" style="color:rgba(255,255,255,0.5);">Laser, Nebel &amp; Mikrofon — direkt zum Paket dazubuchen.</p>
-  </div>
-  <!-- Hidden Booqable product divs (used by packages add-ons above) -->
+  <a href="https://partyloud.at/collections/licht-effekte" target="_blank" rel="noopener" class="slide-link">
+    <div class="section-label">Einfach dazubuchen</div>
+    <h2 class="slide-title"><span>Licht &amp; Effekte</span><span class="slide-arrow" aria-hidden="true">→</span></h2>
+    <p class="slide-desc">Laser, Nebel, Moving Heads &amp; Mikrofon — direkt zum Paket dazubuchen.</p>
+  </a>
+  <!-- Hidden Booqable product divs (used by the package add-ons) -->
   <div class="booqable-product" id="bq-laserbar" data-id="eurolite-laserbar-fx-pro" style="position:fixed;top:-9999px;left:-9999px;width:120px;height:44px;"></div>
   <div class="booqable-product" id="bq-nebel" data-id="nebelmaschine-inkl-250ml-flussigkeit" style="position:fixed;top:-9999px;left:-9999px;width:120px;height:44px;"></div>
   <div class="booqable-product" id="bq-mikro" data-id="jbl-drahtlos-2er-mikro-set" style="position:fixed;top:-9999px;left:-9999px;width:120px;height:44px;"></div>
-
-  <div style="margin-top:40px; text-align:center;">
-    <a href="https://partyloud.at/collections/licht-effekte" target="_blank" rel="noopener" class="btn-primary" style="font-size:15px; padding:14px 32px;">Alle Licht &amp; Effekte ansehen →</a>
-    <p style="margin-top:16px; font-size:13px; color:rgba(255,255,255,0.35);">Laser · Nebelmaschinen · Moving Heads · Hazer · Seifenblasen</p>
-  </div>
-  </div>
 </section>
 
 
@@ -589,113 +587,23 @@
 <!-- ══════════════════════════
      FOSSIBOT POWERSTATIONS
      ══════════════════════════ -->
-<section id="powerstation" style="position:relative; overflow:hidden; background:#0A0A0A; min-height:600px; display:flex; align-items:center;">
-
-  <!-- Backdrop photo — contain keeps full powerstation visible, anchored right -->
-  <div style="position:absolute; inset:0; z-index:0; background:#0A0A0A;">
-    <img src="assets/images/fossibot.jpg" alt="Fossibot F2400 Powerstation" class="fossibot-bg"
-      style="width:100%; height:100%; object-fit:cover; object-position:center bottom; filter:brightness(0.6);"
-      onerror="this.style.display='none'">
-    <!-- Gradient: dark on left for text readability, fades to transparent on right -->
-    <div style="position:absolute; inset:0; background:linear-gradient(to right, rgba(10,10,10,1) 0%, rgba(10,10,10,0.97) 30%, rgba(10,10,10,0.5) 55%, transparent 80%);"></div>
+<section id="powerstation" class="slide">
+  <div class="slide-bg">
+    <img src="assets/images/fossibot.jpg" alt="" class="fossibot-bg" style="object-position:center bottom; filter:brightness(0.6);" onerror="this.style.display='none'">
+    <div class="slide-fade" style="background:linear-gradient(to right, rgba(10,10,10,1) 0%, rgba(10,10,10,0.95) 30%, rgba(10,10,10,0.5) 55%, transparent 80%);"></div>
   </div>
-
-  <!-- Content — left half only, right stays open for the photo -->
-  <div style="position:relative; z-index:1; width:100%; padding:80px 56px 100px;" class="ps-wrap">
-    <div style="max-width:520px;" class="ps-inner">
-
-      <div data-i18n="ps.badge" style="display:inline-flex; align-items:center; gap:8px; background:var(--green); color:var(--black); font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; padding:4px 12px; border-radius:3px; margin-bottom:20px;">
-        ⚡ Saubere Energie · Überall
-      </div>
-      <h2 data-i18n="ps.title" style="font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:clamp(48px,6vw,80px); color:white; text-transform:uppercase; line-height:0.9; letter-spacing:-2px; margin-bottom:20px;">POWER OHNE GRENZEN</h2>
-      <p data-i18n="ps.desc" style="font-size:16px; color:rgba(255,255,255,0.55); line-height:1.65; margin-bottom:28px;">Keine Generatoren, kein Lärm, kein Diesel. Unsere Fossibot F2400 Powerstationen liefern saubere, portable Energie — für jede Location und jeden Anlass.</p>
-
-      <!-- Size comparison: F1800 (S) → F2400 (M) → F3600 (L), stacked, increasing size -->
-      <div class="ps-models" style="display:flex; flex-direction:column; align-items:flex-start; gap:12px; margin-bottom:28px;">
-
-        <div class="ps-model-item" style="display:flex; align-items:center; gap:16px;">
-          <div class="ps-model-img" style="width:80px; flex-shrink:0; transition:transform 0.3s;">
-            <img src="https://www.fossibot.com/cdn/shop/files/FOSSiBOT-EUF1800_1.webp?v=1774605251&width=400"
-              alt="Fossibot F1800" style="width:100%; height:auto; object-fit:contain; filter:drop-shadow(0 4px 16px rgba(0,0,0,0.6));">
-          </div>
-          <div>
-            <div style="font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:16px; color:white; text-transform:uppercase;">F1800 <span style="color:var(--green); font-size:12px;">S</span></div>
-            <div style="font-size:11px; color:rgba(255,255,255,0.4);">1800W · 1024Wh</div>
-          </div>
-        </div>
-
-        <div class="ps-model-item" style="display:flex; align-items:center; gap:16px;">
-          <div class="ps-model-img" style="width:120px; flex-shrink:0; transition:transform 0.3s;">
-            <img src="https://www.fossibot.com/cdn/shop/files/FOSSiBOT-EUF2400-Green-1.webp?v=1769064089&width=400"
-              alt="Fossibot F2400" style="width:100%; height:auto; object-fit:contain; filter:drop-shadow(0 4px 16px rgba(0,0,0,0.6));">
-          </div>
-          <div>
-            <div style="font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:16px; color:white; text-transform:uppercase;">F2400 <span style="color:var(--green); font-size:12px;">M</span></div>
-            <div style="font-size:11px; color:rgba(255,255,255,0.4);">2400W · 2048Wh</div>
-          </div>
-        </div>
-
-        <div class="ps-model-item" style="display:flex; align-items:center; gap:16px;">
-          <div class="ps-model-img" style="width:160px; flex-shrink:0; transition:transform 0.3s;">
-            <img src="https://www.fossibot.com/cdn/shop/files/FOSSiBOT-EUF3600Pro-1.webp?v=1769069423&width=400"
-              alt="Fossibot F3600" style="width:100%; height:auto; object-fit:contain; filter:drop-shadow(0 4px 16px rgba(0,0,0,0.6));">
-          </div>
-          <div>
-            <div style="font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:16px; color:white; text-transform:uppercase;">F3600 <span style="color:var(--green); font-size:12px;">L</span></div>
-            <div style="font-size:11px; color:rgba(255,255,255,0.4);">3600W · 3840Wh</div>
-          </div>
-        </div>
-
-      </div>
-
-      <div style="display:flex; gap:12px; flex-wrap:wrap;">
-        <a href="https://partyloud.at/products/fossibot-f2400" target="_blank" rel="noopener"
-          style="display:inline-flex; align-items:center; gap:8px; background:var(--green); color:var(--black); font-weight:700; font-size:14px; padding:13px 26px; border-radius:4px; text-decoration:none;">
-          <span data-i18n="ps.cta">📅 Jetzt buchen</span>
-        </a>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- Specs strip -->
-  <div style="position:absolute; bottom:0; left:0; right:0; z-index:1; background:rgba(0,0,0,0.7); backdrop-filter:blur(8px); border-top:1px solid rgba(255,255,255,0.08); padding:16px 56px; display:flex; gap:40px; flex-wrap:wrap; align-items:center;" class="ps-specs">
-    <div style="display:flex; align-items:center; gap:10px;">
-      <div style="font-size:20px;">⚡</div>
-      <div><div style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:18px; color:var(--green);">2400W</div><div data-i18n="ps.spec1" style="font-size:11px; color:rgba(255,255,255,0.4);">Ausgangsleistung</div></div>
-    </div>
-    <div style="width:1px; height:32px; background:rgba(255,255,255,0.1); flex-shrink:0;"></div>
-    <div style="display:flex; align-items:center; gap:10px;">
-      <div style="font-size:20px;">🔋</div>
-      <div><div style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:18px; color:var(--green);">2048 Wh</div><div data-i18n="ps.spec2" style="font-size:11px; color:rgba(255,255,255,0.4);">Kapazität</div></div>
-    </div>
-    <div style="width:1px; height:32px; background:rgba(255,255,255,0.1); flex-shrink:0;"></div>
-    <div style="display:flex; align-items:center; gap:10px;">
-      <div style="font-size:20px;">🌱</div>
-      <div><div data-i18n="ps.spec3" style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:18px; color:var(--green);">100% sauber</div><div data-i18n="ps.spec3.sub" style="font-size:11px; color:rgba(255,255,255,0.4);">Kein Generator · Kein Lärm</div></div>
-    </div>
-    <div style="width:1px; height:32px; background:rgba(255,255,255,0.1); flex-shrink:0;"></div>
-    <div style="display:flex; align-items:center; gap:10px;">
-      <div style="font-size:20px;">🔌</div>
-      <div><div style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:18px; color:var(--green);">AC + USB + DC</div><div data-i18n="ps.spec4" style="font-size:11px; color:rgba(255,255,255,0.4);">Alle Gerätetypen</div></div>
-    </div>
-  </div>
-
+  <a href="https://partyloud.at/products/fossibot-f2400" target="_blank" rel="noopener" class="slide-link">
+    <div class="section-label" data-i18n="ps.badge">Saubere Energie · Überall</div>
+    <h2 class="slide-title"><span data-i18n="ps.title">Power ohne Grenzen</span><span class="slide-arrow" aria-hidden="true">→</span></h2>
+    <p class="slide-desc" data-i18n="ps.desc">Keine Generatoren, kein Lärm, kein Diesel. Unsere Fossibot F2400 Powerstationen liefern saubere, portable Energie — für jede Location und jeden Anlass.</p>
+  </a>
 </section>
 
-<style>
-.ps-model-item:hover .ps-model-img { transform: scale(1.08); }
-@media (max-width: 900px) {
-  .ps-wrap { padding: 56px 24px 90px !important; }
-  .ps-specs { padding: 14px 24px !important; gap: 20px !important; }
-}
-@media (max-width: 600px) {
-  .ps-inner { max-width: 100% !important; }
-  .ps-models { flex-direction: row !important; align-items: flex-end !important; gap: 8px !important; }
-  .ps-model-item { flex-direction: column !important; align-items: center !important; gap: 6px !important; }
-  .ps-model-item > div:last-child { display: none; }
-}
-</style>
+</div><!-- /.carousel-track -->
+<div class="carousel-dots" aria-label="Bereiche"></div>
+</div><!-- /.carousel-viewport -->
+</div><!-- /.carousel -->
+
 
 
 <!-- ══════════════════════════
@@ -726,37 +634,6 @@
     <a href="https://wa.me/4367763947438" class="btn-primary" target="_blank" rel="noopener" data-i18n="del.cta">💬 Lieferung anfragen</a>
   </div>
 
-  <div class="delivery-visual">
-    <div style="position:relative; z-index:1; text-align:center; padding:40px; width:100%;">
-      <div style="font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:13px; letter-spacing:0.15em; text-transform:uppercase; color:var(--green); margin-bottom:20px;">Unser Einsatzgebiet</div>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; max-width:320px; margin:0 auto;">
-        <div style="background:#1A1A1A; border:1px solid #2A2A2A; border-radius:8px; padding:14px 16px; text-align:left;">
-          <div style="font-size:11px; color:rgba(255,255,255,0.35); margin-bottom:4px; text-transform:uppercase; letter-spacing:0.05em;">Wien</div>
-          <div style="font-size:14px; font-weight:600; color:white;">Alle 23 Bezirke</div>
-          <div style="font-size:12px; color:var(--green); margin-top:4px;">€79 Flatrate</div>
-        </div>
-        <div style="background:#1A1A1A; border:1px solid #2A2A2A; border-radius:8px; padding:14px 16px; text-align:left;">
-          <div style="font-size:11px; color:rgba(255,255,255,0.35); margin-bottom:4px; text-transform:uppercase; letter-spacing:0.05em;">Niederösterreich</div>
-          <div style="font-size:14px; font-weight:600; color:white;">Ganz NÖ</div>
-          <div style="font-size:12px; color:var(--green); margin-top:4px;">Preis auf Anfrage</div>
-        </div>
-        <div style="background:#1A1A1A; border:1px solid #2A2A2A; border-radius:8px; padding:14px 16px; text-align:left;">
-          <div style="font-size:11px; color:rgba(255,255,255,0.35); margin-bottom:4px; text-transform:uppercase; letter-spacing:0.05em;">Abholung</div>
-          <div style="font-size:14px; font-weight:600; color:white;">Wien 5, Margareten</div>
-          <div style="font-size:12px; color:var(--green); margin-top:4px;">Kostenlos &amp; zentral</div>
-        </div>
-        <div style="background:#1A1A1A; border:1px solid #2A2A2A; border-radius:8px; padding:14px 16px; text-align:left;">
-          <div style="font-size:11px; color:rgba(255,255,255,0.35); margin-bottom:4px; text-transform:uppercase; letter-spacing:0.05em;">Service</div>
-          <div style="font-size:14px; font-weight:600; color:white;">Persönlich</div>
-          <div style="font-size:12px; color:var(--green); margin-top:4px;">Kein Call-Center</div>
-        </div>
-      </div>
-      <div style="margin-top:24px; display:inline-flex; align-items:center; gap:8px; background:#1A1A1A; border:1px solid #2A2A2A; border-radius:6px; padding:10px 16px;">
-        <div style="width:8px; height:8px; background:var(--green); border-radius:50%; animation:pulse 1.5s infinite;"></div>
-        <span style="font-size:12px; color:rgba(255,255,255,0.5); font-weight:600;">Jetzt verfügbar in Wien &amp; NÖ</span>
-      </div>
-    </div>
-  </div>
 </div>
 
 <style>
@@ -778,9 +655,42 @@
 
 
 <!-- ══════════════════════════
+     COVERAGE
+     ══════════════════════════ -->
+<div class="coverage-section texture">
+  <div class="section-label" data-i18n="cov.label">Einsatzgebiet</div>
+  <h2 class="section-title" data-i18n="cov.title">Wien &amp; ganz NÖ</h2>
+  <p data-i18n="cov.sub">Wir liefern in alle Bezirke Wiens und in ganz Niederösterreich. Abholung kostenlos an unserem Standort in Wien 5.</p>
+
+  <div class="coverage-map">
+    <iframe
+      src="https://www.google.com/maps?q=Sch%C3%B6nbrunner+Stra%C3%9Fe+36,+1050+Wien&amp;z=16&amp;output=embed"
+      title="Abholung: Schönbrunner Straße 36/23, 1050 Wien"
+      loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  </div>
+
+  <div class="coverage-marquee">
+    <div class="coverage-tags">
+      <span class="coverage-tag">Wien (alle Bezirke)</span>
+      <span class="coverage-tag">Klosterneuburg</span>
+      <span class="coverage-tag">Baden</span>
+      <span class="coverage-tag">Mödling</span>
+      <span class="coverage-tag">St. Pölten</span>
+      <span class="coverage-tag">Tulln</span>
+      <span class="coverage-tag">Korneuburg</span>
+      <span class="coverage-tag">Schwechat</span>
+      <span class="coverage-tag">Krems</span>
+      <span class="coverage-tag">+ ganz NÖ</span>
+    </div>
+  </div>
+  <a href="#booking" class="btn-primary" data-i18n="cov.cta">Jetzt Equipment buchen →</a>
+</div>
+
+
+<!-- ══════════════════════════
      REVIEWS
      ══════════════════════════ -->
-<section class="reviews-section texture" id="reviews">
+<section class="reviews-section" id="reviews">
   <div class="reviews-header">
     <div>
       <div class="section-label" data-i18n="rev.label">Kundenstimmen</div>
@@ -849,36 +759,6 @@
 
 
 <!-- ══════════════════════════
-     COVERAGE
-     ══════════════════════════ -->
-<div class="coverage-section">
-  <div class="section-label" style="color:rgba(0,0,0,0.5);" data-i18n="cov.label">Einsatzgebiet</div>
-  <h2 class="section-title" data-i18n="cov.title">Wien &amp; ganz NÖ</h2>
-  <p data-i18n="cov.sub">Wir liefern in alle Bezirke Wiens und in ganz Niederösterreich. Abholung kostenlos an unserem Standort in Wien 5.</p>
-
-  <div class="coverage-pickup-box">
-    <div class="pickup-label">📍 Abholung</div>
-    <div class="pickup-addr">Schönbrunner Straße 36/23, 1050 Wien</div>
-    <div class="pickup-note">2. Stiege durch den Innenhof geradeaus<br>Kostenlose Abholung &amp; Rückgabe</div>
-  </div>
-
-  <div class="coverage-tags">
-    <span class="coverage-tag">Wien (alle Bezirke)</span>
-    <span class="coverage-tag">Klosterneuburg</span>
-    <span class="coverage-tag">Baden</span>
-    <span class="coverage-tag">Mödling</span>
-    <span class="coverage-tag">St. Pölten</span>
-    <span class="coverage-tag">Tulln</span>
-    <span class="coverage-tag">Korneuburg</span>
-    <span class="coverage-tag">Schwechat</span>
-    <span class="coverage-tag">Krems</span>
-    <span class="coverage-tag">+ ganz NÖ</span>
-  </div>
-  <a href="#booking" class="btn-dark" data-i18n="cov.cta">Jetzt Equipment buchen →</a>
-</div>
-
-
-<!-- ══════════════════════════
      FAQ
      ══════════════════════════ -->
 <section class="faq-section texture" id="faqs">
@@ -931,9 +811,22 @@
 
 
 <!-- ══════════════════════════
+     CATALOGUE STRIP
+     ══════════════════════════ -->
+<section id="booking" style="background:#0D0D0D; border-top:1px solid #1E1E1E; border-bottom:1px solid #1E1E1E; padding:64px 24px; text-align:center;">
+  <div style="max-width:600px; margin:0 auto;">
+    <div style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:11px; color:var(--green); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:16px;">Nicht fündig geworden?</div>
+    <h2 style="font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:clamp(28px,4vw,44px); text-transform:uppercase; letter-spacing:-0.5px; color:white; margin:0 0 12px; line-height:1.1;">Durch unseren Katalog<br>Equipment suchen</h2>
+    <p style="color:rgba(255,255,255,0.4); font-size:15px; margin:0 0 28px; line-height:1.6;">Lautsprecher, Licht, Mikrofone &amp; mehr — alles direkt online buchbar.</p>
+    <a href="https://partyloud.at/collections/all" target="_blank" rel="noopener" class="btn-primary" style="font-size:15px; padding:14px 32px;">Gesamten Katalog ansehen →</a>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════
      PREMIUM CALLOUT
      ══════════════════════════ -->
-<div style="background:var(--black); border-top:1px solid #1E1E1E; padding:40px 48px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;">
+<div class="texture" style="padding:40px 48px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;">
   <div>
     <div style="font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:32px; color:white; text-transform:uppercase; letter-spacing:-0.5px; margin-bottom:6px;" data-i18n="premium.title">Großes Event geplant?</div>
     <div style="font-size:14px; color:rgba(255,255,255,0.45); line-height:1.6;" data-i18n="premium.sub">Firmenfeiern, Hochzeiten, Outdoor-Events — schreib uns und wir erstellen ein individuelles Angebot.</div>
@@ -951,19 +844,6 @@
     </a>
   </div>
 </div>
-
-
-<!-- ══════════════════════════
-     CATALOGUE STRIP
-     ══════════════════════════ -->
-<section id="booking" style="background:#0D0D0D; border-top:1px solid #1E1E1E; border-bottom:1px solid #1E1E1E; padding:64px 24px; text-align:center;">
-  <div style="max-width:600px; margin:0 auto;">
-    <div style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:11px; color:var(--green); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:16px;">Nicht fündig geworden?</div>
-    <h2 style="font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:clamp(28px,4vw,44px); text-transform:uppercase; letter-spacing:-0.5px; color:white; margin:0 0 12px; line-height:1.1;">Durch unseren Katalog<br>Equipment suchen</h2>
-    <p style="color:rgba(255,255,255,0.4); font-size:15px; margin:0 0 28px; line-height:1.6;">Lautsprecher, Licht, Mikrofone &amp; mehr — alles direkt online buchbar.</p>
-    <a href="https://partyloud.at/collections/all" target="_blank" rel="noopener" class="btn-primary" style="font-size:15px; padding:14px 32px;">Gesamten Katalog ansehen →</a>
-  </div>
-</section>
 
 
 <!-- ══════════════════════════
@@ -1077,7 +957,7 @@
 </div>
 
 
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js?v=13"></script>
 <script src="https://a7e742e8-5031-409c-aeeb-15cd338c66c7.assets.booqable.com/v2/booqable.js"></script>
 </body>
 </html>

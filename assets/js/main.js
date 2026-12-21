@@ -14,12 +14,13 @@ const translations = {
     'hero.sub': 'Sound, Licht & Effekte mieten — einfach online buchen & zentral in Wien abholen.',
     'hero.cta': 'Pakete ansehen',
     'hero.trust': 'Keine Kaution · Abholung Wien · Sofort verfügbar',
+    'hero.brands': 'Vertraut von',
     'trust.1.title': 'Keine Kaution',
     'trust.1.sub': 'Einfach buchen & loslegen',
     'trust.2.title': 'Lieferung ab €49',
     'trust.2.sub': 'Aufbau & Soundcheck ab €99',
-    'trust.3.title': 'Plug & Play',
-    'trust.3.sub': 'Kein technisches Wissen nötig',
+    'trust.3.title': 'Online buchen',
+    'trust.3.sub': 'Package, Pay, Play',
     'trust.4.title': 'Kostenlose Abholung',
     'trust.4.sub': 'Zentral in Wien — einfach erreichbar',
     'how.label': 'So einfach geht\'s',
@@ -66,7 +67,7 @@ const translations = {
     'premium.cta': '✉️ Anfrage per E-Mail',
     'footer.tagline': 'Party Equipment mieten in Wien und Niederösterreich. Einfach, schnell, professionell.',
     'footer.wa': '💬 WhatsApp uns',
-    'ps.badge': '⚡ Saubere Energie · Überall',
+    'ps.badge': 'Saubere Energie · Überall',
     'ps.title': 'POWER OHNE GRENZEN',
     'ps.desc': 'Keine Generatoren, kein Lärm, kein Diesel. Unsere Fossibot F2400 Powerstationen liefern saubere, portable Energie — für jede Location und jeden Anlass.',
     'ps.card1.title': 'Lautsprecher',
@@ -129,12 +130,13 @@ const translations = {
     'hero.sub': 'Rent sound, lighting & effects — book online in minutes, pick up in central Vienna.',
     'hero.cta': 'See packages',
     'hero.trust': 'No deposit · Free pickup Vienna · Available now',
+    'hero.brands': 'Trusted by',
     'trust.1.title': 'No deposit',
     'trust.1.sub': 'Just book and go',
     'trust.2.title': 'Delivery from €49',
     'trust.2.sub': 'Setup & soundcheck from €99',
-    'trust.3.title': 'Plug & Play',
-    'trust.3.sub': 'No technical knowledge needed',
+    'trust.3.title': 'Book online',
+    'trust.3.sub': 'Package, Pay, Play',
     'trust.4.title': 'Free pickup',
     'trust.4.sub': 'Central Vienna — easy to reach',
     'how.label': 'Simple as that',
@@ -181,7 +183,7 @@ const translations = {
     'premium.cta': '✉️ Send an enquiry',
     'footer.tagline': 'Party equipment rental in Vienna and Lower Austria. Simple, fast, professional.',
     'footer.wa': '💬 WhatsApp us',
-    'ps.badge': '⚡ Clean Energy · Anywhere',
+    'ps.badge': 'Clean Energy · Anywhere',
     'ps.title': 'POWER WITHOUT LIMITS',
     'ps.desc': 'No generators, no noise, no diesel. Our Fossibot F2400 power stations deliver clean, portable energy — for any location and any occasion.',
     'ps.card1.title': 'Speakers',
@@ -592,3 +594,305 @@ document.addEventListener('DOMContentLoaded', () => {
   window.chatbot = new Chatbot();
   PopupGuard.init();
 });
+
+/* ══════════════════════════
+   CAROUSEL (horizontal, looping)
+   Mouse: click and drag. Touch: swipe. The track follows the pointer
+   while dragging; on release it snaps to the nearest slide, or to the
+   next one if dragged far enough or flicked. Page scrolling is untouched.
+   Looping: a copy of the last slide sits before the first and a copy of
+   the first after the last; after moving onto a copy the track jumps,
+   unseen, to the real slide.
+   Autoplay: advances every AUTOPLAY_MS unless someone is hovering,
+   dragging or has focus in it; any input restarts the wait. Off when
+   off-screen, in a background tab, or for reduced-motion users.
+   ══════════════════════════ */
+(function () {
+  var root = document.getElementById('carousel');
+  if (!root) return;
+  var viewport = root.querySelector('.carousel-viewport');
+  var track = root.querySelector('.carousel-track');
+  var dotsWrap = root.querySelector('.carousel-dots');
+  var slides = Array.prototype.filter.call(track.children, function (el) {
+    return el.tagName === 'SECTION' && getComputedStyle(el).display !== 'none';
+  });
+  if (slides.length < 2) return;
+
+  var count = slides.length;
+  var DRAG_START_PX = 6;      // movement before a press becomes a drag
+  var SNAP_FRACTION = 0.15;   // drag this share of the width to change slide
+  var FLICK_SPEED = 0.45;     // or flick faster than this (px per ms)
+  var SLIDE_MS = 600;         // matches the track transition in style.css
+  var AUTOPLAY_MS = 4000;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  root.classList.add('is-enabled');
+
+  // Edge copies for the loop: inert, invisible to assistive tech, no duplicate ids.
+  function makeCopy(slide) {
+    var c = slide.cloneNode(true);
+    c.removeAttribute('id');
+    c.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
+    c.querySelectorAll('.booqable-product').forEach(function (el) { el.remove(); });
+    c.setAttribute('aria-hidden', 'true');
+    c.setAttribute('inert', '');
+    c.classList.add('is-loop-copy');
+    return c;
+  }
+  track.insertBefore(makeCopy(slides[count - 1]), slides[0]);
+  slides[count - 1].after(makeCopy(slides[0]));
+
+  // pos counts visible panels: 0 = copy of last, 1..count = real slides, count+1 = copy of first
+  var pos = 1;
+  var settleTimer = null;
+
+  function setOffset(offset, animate) {
+    track.style.transition = animate && !reduceMotion ? '' : 'none';
+    track.style.transform = 'translateX(' + (-100 * offset) + '%)';
+  }
+  function realIndex(p) { return ((p - 1) % count + count) % count; }
+
+  function markActive() {
+    var current = realIndex(pos);
+    slides.forEach(function (s, k) { s.setAttribute('aria-hidden', k === current ? 'false' : 'true'); });
+    dots.forEach(function (d, k) {
+      d.classList.toggle('is-active', k === current);
+      if (k === current) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+    });
+  }
+
+  // If resting on an edge copy, jump to the real slide it copies, without animation.
+  function settle() {
+    clearTimeout(settleTimer);
+    if (pos === 0 || pos === count + 1) {
+      pos = pos === 0 ? count : 1;
+      setOffset(pos, false);
+      void track.offsetWidth;                  // apply the jump before any later animation
+    }
+  }
+
+  function moveTo(p) {
+    settle();
+    pos = Math.max(0, Math.min(count + 1, p));
+    setOffset(pos, true);
+    markActive();
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(settle, reduceMotion ? 0 : SLIDE_MS + 50);
+  }
+  function next() { moveTo(pos + 1); }
+  function prev() { moveTo(pos - 1); }
+
+  var dots = slides.map(function (slide, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'carousel-dot';
+    slide.setAttribute('aria-roledescription', 'slide');
+    var h = slide.querySelector('h2');
+    b.setAttribute('aria-label', h ? h.textContent.replace(/\s+/g, ' ').replace('→', '').trim() : 'Bereich ' + (i + 1));
+    b.addEventListener('click', function () { moveTo(i + 1); userInput(); });
+    dotsWrap.appendChild(b);
+    return b;
+  });
+
+  // ── Autoplay ──
+  var hovering = false, focused = false, onScreen = true, autoTimer = null;
+  function canAutoplay() {
+    return !reduceMotion && !hovering && !focused && !press && onScreen && !document.hidden;
+  }
+  function schedule() {
+    clearTimeout(autoTimer);
+    if (reduceMotion) return;
+    autoTimer = setTimeout(function () {
+      if (canAutoplay()) next();
+      schedule();
+    }, AUTOPLAY_MS);
+  }
+  function userInput() { schedule(); }       // any input restarts the full wait
+
+  viewport.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hovering = true; });
+  viewport.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { hovering = false; userInput(); } });
+  root.addEventListener('focusin', function () { focused = true; });
+  root.addEventListener('focusout', function (e) { if (!root.contains(e.relatedTarget)) { focused = false; userInput(); } });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      onScreen = entries[0].isIntersecting;
+      if (onScreen) userInput();
+    }, { threshold: 0.4 }).observe(root);
+  }
+
+  // ── Drag / swipe ──
+  var press = null;           // { id, x, y, dragging, samples }
+  var suppressClick = false;
+
+  viewport.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (e.target.closest('.carousel-dot')) return;
+    settle();
+    press = { id: e.pointerId, x: e.clientX, y: e.clientY, dragging: false, samples: [{ x: e.clientX, t: e.timeStamp }] };
+    userInput();
+  });
+
+  viewport.addEventListener('pointermove', function (e) {
+    if (!press || e.pointerId !== press.id) return;
+    var dx = e.clientX - press.x;
+    var dy = e.clientY - press.y;
+    if (!press.dragging) {
+      if (Math.abs(dx) < DRAG_START_PX) return;
+      if (Math.abs(dy) > Math.abs(dx)) { press = null; return; } // vertical intent: leave it to the page
+      press.dragging = true;
+      root.classList.add('is-dragging');
+      try { viewport.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    e.preventDefault();
+    press.samples.push({ x: e.clientX, t: e.timeStamp });
+    if (press.samples.length > 6) press.samples.shift();
+    var offset = pos - dx / viewport.offsetWidth;
+    setOffset(Math.max(0, Math.min(count + 1, offset)), false);
+  });
+
+  function endPress(e, cancelled) {
+    if (!press || e.pointerId !== press.id) return;
+    var p = press;
+    press = null;
+    userInput();
+    if (!p.dragging) return;
+    root.classList.remove('is-dragging');
+    suppressClick = true;                     // a drag must not also open a link
+    setTimeout(function () { suppressClick = false; }, 0);
+    if (cancelled) { moveTo(pos); return; }
+    var dx = e.clientX - p.x;
+    var first = p.samples[0], last = p.samples[p.samples.length - 1];
+    var v = (last.x - first.x) / Math.max(1, last.t - first.t);
+    if (dx < -viewport.offsetWidth * SNAP_FRACTION || v < -FLICK_SPEED) next();
+    else if (dx > viewport.offsetWidth * SNAP_FRACTION || v > FLICK_SPEED) prev();
+    else moveTo(pos);
+  }
+  viewport.addEventListener('pointerup', function (e) { endPress(e, false); });
+  viewport.addEventListener('pointercancel', function (e) { endPress(e, true); });
+
+  viewport.addEventListener('click', function (e) {
+    if (suppressClick) { e.preventDefault(); e.stopPropagation(); suppressClick = false; }
+  }, true);
+  track.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  // ── Keyboard ──
+  root.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { next(); userInput(); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft') { prev(); userInput(); e.preventDefault(); }
+  });
+  // Tabbing to a link on an off-screen slide brings that slide in.
+  track.addEventListener('focusin', function (e) {
+    viewport.scrollLeft = 0;                  // undo the browser's own scroll-into-view
+    var i = slides.findIndex(function (s) { return s.contains(e.target); });
+    if (i !== -1 && realIndex(pos) !== i) moveTo(i + 1);
+  });
+
+  // ── First-view hint ──
+  // The first time the carousel reaches the middle of the screen, it bobs
+  // left once to show a sliver of the next slide, then settles. Once per visit;
+  // skipped if the visitor has already used it, and for reduced motion.
+  var interacted = false;
+  ['pointerdown', 'keydown', 'focusin'].forEach(function (t) {
+    root.addEventListener(t, function () { interacted = true; });
+  });
+  dotsWrap.addEventListener('click', function () { interacted = true; });
+  if (!reduceMotion && 'IntersectionObserver' in window && track.animate) {
+    var hintIO = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      hintIO.disconnect();
+      if (interacted || press) return;
+      setTimeout(function () {
+        if (interacted || press) return;
+        settle();
+        var at = function (o) { return 'translateX(' + (-100 * o) + '%)'; };
+        var hint = track.animate([
+          { transform: at(pos),        easing: 'cubic-bezier(0.3, 0, 0.2, 1)' },
+          { transform: at(pos + 0.12), easing: 'cubic-bezier(0.5, 0, 0.3, 1)', offset: 0.45 },
+          { transform: at(pos) }
+        ], { duration: 1000 });
+        // any input during the bob ends it at once
+        var stop = function () { hint.cancel(); };
+        root.addEventListener('pointerdown', stop, { once: true });
+        hint.onfinish = function () { root.removeEventListener('pointerdown', stop); userInput(); };
+        userInput();                         // autoplay waits a full 4s after the bob
+      }, 350);
+    }, { rootMargin: '-40% 0px -40% 0px' }); // a band across the middle of the screen
+    hintIO.observe(root);
+  }
+
+  setOffset(pos, false);
+  markActive();
+  schedule();
+})();
+
+/* ══════════════════════════
+   HERO — trusted brands reel
+   Shows one logo at a time; every few seconds the current one slides
+   out to the left as the next slides in from the right, looping.
+   ══════════════════════════ */
+(function () {
+  var reel = document.querySelector('.hero-brands-reel');
+  if (!reel) return;
+  var logos = reel.querySelectorAll('img');
+  if (logos.length < 2) return;
+  var INTERVAL_MS = 2500;
+  var i = 0;
+  setInterval(function () {
+    if (document.hidden) return;
+    var out = logos[i];
+    i = (i + 1) % logos.length;
+    var next = logos[i];
+    out.classList.remove('is-active');
+    out.classList.add('is-leaving');
+    next.classList.remove('is-leaving');
+    next.classList.add('is-active');
+    // once it has slid out, park it back on the right, unseen, ready to come in again
+    setTimeout(function () { if (!out.classList.contains('is-active')) out.classList.remove('is-leaving'); }, 700);
+  }, INTERVAL_MS);
+})();
+
+/* ══════════════════════════
+   TEXTURE — keep the tiled concrete continuous across sections.
+   Each .texture section offsets its tiling by its own page position,
+   so stacked sections read as one wall instead of restarting the tile.
+   ══════════════════════════ */
+(function () {
+  var sections = document.querySelectorAll('.texture');
+  if (!sections.length) return;
+  function align() {
+    sections.forEach(function (el) {
+      var y = el.getBoundingClientRect().top + window.scrollY;
+      el.style.setProperty('--tex-y', Math.round(y) + 'px');
+    });
+  }
+  window.addEventListener('load', align);
+  window.addEventListener('resize', align);
+  // content above can change height (language switch, late-loading widgets)
+  if (window.ResizeObserver) new ResizeObserver(align).observe(document.body);
+  align();
+})();
+
+/* ══════════════════════════
+   COVERAGE — location tags marquee
+   Duplicates the tag list once so the strip can scroll -50% and wrap
+   seamlessly; speed is constant whatever the number of tags.
+   ══════════════════════════ */
+(function () {
+  var wrap = document.querySelector('.coverage-marquee');
+  if (!wrap) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var list = wrap.querySelector('.coverage-tags');
+  var SPEED_PX_PER_S = 24.5;   // 35 - 30%
+  Array.prototype.slice.call(list.children).forEach(function (tag) {
+    var c = tag.cloneNode(true);
+    c.setAttribute('aria-hidden', 'true');
+    list.appendChild(c);
+  });
+  wrap.classList.add('is-marquee');
+  function setSpeed() {
+    var oneSet = list.scrollWidth / 2;
+    list.style.setProperty('--marquee-dur', Math.max(10, oneSet / SPEED_PX_PER_S) + 's');
+  }
+  setSpeed();
+  window.addEventListener('load', setSpeed);   // web fonts can change tag widths
+})();
