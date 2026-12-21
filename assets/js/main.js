@@ -67,7 +67,7 @@ const translations = {
     'premium.cta': '✉️ Anfrage per E-Mail',
     'footer.tagline': 'Party Equipment mieten in Wien und Niederösterreich. Einfach, schnell, professionell.',
     'footer.wa': '💬 WhatsApp uns',
-    'ps.badge': '⚡ Saubere Energie · Überall',
+    'ps.badge': 'Saubere Energie · Überall',
     'ps.title': 'POWER OHNE GRENZEN',
     'ps.desc': 'Keine Generatoren, kein Lärm, kein Diesel. Unsere Fossibot F2400 Powerstationen liefern saubere, portable Energie — für jede Location und jeden Anlass.',
     'ps.card1.title': 'Lautsprecher',
@@ -183,7 +183,7 @@ const translations = {
     'premium.cta': '✉️ Send an enquiry',
     'footer.tagline': 'Party equipment rental in Vienna and Lower Austria. Simple, fast, professional.',
     'footer.wa': '💬 WhatsApp us',
-    'ps.badge': '⚡ Clean Energy · Anywhere',
+    'ps.badge': 'Clean Energy · Anywhere',
     'ps.title': 'POWER WITHOUT LIMITS',
     'ps.desc': 'No generators, no noise, no diesel. Our Fossibot F2400 power stations deliver clean, portable energy — for any location and any occasion.',
     'ps.card1.title': 'Speakers',
@@ -640,7 +640,6 @@ document.addEventListener('DOMContentLoaded', () => {
   function goTo(i) {
     current = Math.max(0, Math.min(count - 1, i));
     setOffset(current);
-    root.classList.toggle('on-powerstation', slides[current].id === 'powerstation');
     slides.forEach(function (s, k) { s.setAttribute('aria-hidden', k === current ? 'false' : 'true'); });
     dots.forEach(function (d, k) {
       d.classList.toggle('is-active', k === current);

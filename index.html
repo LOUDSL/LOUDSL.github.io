@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=12">
+  <link rel="stylesheet" href="assets/css/style.css?v=13">
 </head>
 <body>
 
@@ -379,66 +379,50 @@
 <!-- ══════════════════════════
      AKKU LAUTSPRECHER
      ══════════════════════════ -->
-<section id="akku-lautsprecher" style="position:relative; overflow:hidden; background:#111; min-height:360px; display:flex; align-items:center;">
-  <div style="position:absolute; inset:0; z-index:0;">
-    <img src="assets/images/akku-lautsprecher-bg.jpg" alt="" style="width:100%; height:100%; object-fit:cover; object-position:right center; filter:brightness(0.5);">
-    <div style="position:absolute; inset:0; background:linear-gradient(to right, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.75) 50%, rgba(0,0,0,0.1) 100%);"></div>
+<section id="akku-lautsprecher" class="slide">
+  <div class="slide-bg">
+    <img src="assets/images/akku-lautsprecher-bg.jpg" alt="" style="object-position:right center; filter:brightness(0.5);">
+    <div class="slide-fade" style="background:linear-gradient(to right, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.75) 50%, rgba(0,0,0,0.1) 100%);"></div>
   </div>
-  <a href="https://partyloud.at/collections/lautsprecher" target="_blank" rel="noopener"
-    style="position:relative; z-index:1; display:block; text-decoration:none; padding:72px 56px; max-width:580px;"
-    onmouseover="this.querySelector('.akku-arrow').style.transform='translateX(8px)'" onmouseout="this.querySelector('.akku-arrow').style.transform='translateX(0)'">
-    <div class="section-label" style="margin-bottom:16px;">Einzeln mieten</div>
-    <h2 style="font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:clamp(40px,5vw,64px); color:white; text-transform:uppercase; line-height:0.95; letter-spacing:-1px; margin:0 0 16px;">
-      Akku-Lautsprecher
-      <span class="akku-arrow" style="display:inline-block; color:var(--green); transition:transform 0.2s; margin-left:8px;">→</span>
-    </h2>
-    <p style="font-size:15px; color:rgba(255,255,255,0.55); line-height:1.6; margin:0; max-width:400px;">Für kleinere Parties oder unterwegs — JBL, Soundboks &amp; mehr ab €29/Tag.</p>
+  <a href="https://partyloud.at/collections/lautsprecher" target="_blank" rel="noopener" class="slide-link">
+    <div class="section-label">Einzeln mieten</div>
+    <h2 class="slide-title"><span>Akku-Lautsprecher</span><span class="slide-arrow" aria-hidden="true">→</span></h2>
+    <p class="slide-desc">Für kleinere Parties oder unterwegs — JBL, Soundboks &amp; mehr ab €29/Tag.</p>
   </a>
 </section>
 
 <!-- ══════════════════════════
      AKTIV LAUTSPRECHER BANNER
      ══════════════════════════ -->
-<section id="aktiv-lautsprecher" style="position:relative; overflow:hidden; background:#111; min-height:420px; display:flex; align-items:center;">
-  <div style="position:absolute; inset:0; z-index:0;">
-    <img src="assets/images/aktiv-lautsprecher-bg.jpg"
-      alt="Aktiv Lautsprecher" style="width:100%; height:100%; object-fit:cover; object-position:center center; filter:brightness(0.45);">
-    <div style="position:absolute; inset:0; background:linear-gradient(to right, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.65) 50%, rgba(0,0,0,0.1) 100%);"></div>
+<section id="aktiv-lautsprecher" class="slide">
+  <div class="slide-bg">
+    <img src="assets/images/aktiv-lautsprecher-bg.jpg" alt="" style="object-position:center center; filter:brightness(0.45);">
+    <div class="slide-fade" style="background:linear-gradient(to right, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.65) 50%, rgba(0,0,0,0.1) 100%);"></div>
   </div>
-  <div style="position:relative; z-index:1; padding:80px 56px; max-width:600px;">
-    <div class="section-label" style="margin-bottom:16px;">Mit Stromanschluss</div>
-    <h2 style="font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:clamp(40px,5vw,64px); color:white; text-transform:uppercase; line-height:0.95; letter-spacing:-1px; margin-bottom:16px;">Aktiv Lautsprecher<br>& PA Anlagen</h2>
-    <p style="font-size:15px; color:rgba(255,255,255,0.55); line-height:1.6; margin-bottom:28px; max-width:440px;">Komplette Beschallungsanlagen von Alto bis RCF — mit Stativen, Subwoofern und Mischpult. Für Events bis 400 Personen.</p>
-    <a href="https://partyloud.at/collections/aktiv-lautsprecher" target="_blank" rel="noopener" class="btn-book" style="display:inline-flex; align-items:center; gap:8px; padding:13px 26px; font-size:14px;">
-      Alle Anlagen ansehen →
-    </a>
-  </div>
+  <a href="https://partyloud.at/collections/aktiv-lautsprecher" target="_blank" rel="noopener" class="slide-link">
+    <div class="section-label">Mit Stromanschluss</div>
+    <h2 class="slide-title"><span>Aktiv Lautsprecher &amp; PA Anlagen</span><span class="slide-arrow" aria-hidden="true">→</span></h2>
+    <p class="slide-desc">Komplette Beschallungsanlagen von Alto bis RCF — mit Stativen, Subwoofern und Mischpult. Für Events bis 400 Personen.</p>
+  </a>
 </section>
 
 <!-- ══════════════════════════
      LICHT & EFFEKTE
      ══════════════════════════ -->
-<section id="licht-effekte" style="position:relative; padding:80px 48px;">
-  <div style="position:absolute; inset:0; z-index:0;">
-    <img src="assets/images/licht-effekte-bg.jpg" alt="" style="width:100%; height:100%; object-fit:cover; object-position:center 40%; filter:brightness(0.8);">
-    <div style="position:absolute; inset:0; background:linear-gradient(to right, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.6) 45%, rgba(0,0,0,0.15) 100%);"></div>
+<section id="licht-effekte" class="slide">
+  <div class="slide-bg">
+    <img src="assets/images/licht-effekte-bg.jpg" alt="" style="object-position:center 40%; filter:brightness(0.8);">
+    <div class="slide-fade" style="background:linear-gradient(to right, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.6) 45%, rgba(0,0,0,0.15) 100%);"></div>
   </div>
-  <div style="position:relative; z-index:1;">
-  <div class="section-header" style="margin-bottom:40px;">
-    <div class="section-label" style="color:var(--green);">Einfach dazubuchen</div>
-    <h2 class="section-title" style="color:white;">Licht &amp; Effekte</h2>
-    <p class="section-sub" style="color:rgba(255,255,255,0.5);">Laser, Nebel &amp; Mikrofon — direkt zum Paket dazubuchen.</p>
-  </div>
-  <!-- Hidden Booqable product divs (used by packages add-ons above) -->
+  <a href="https://partyloud.at/collections/licht-effekte" target="_blank" rel="noopener" class="slide-link">
+    <div class="section-label">Einfach dazubuchen</div>
+    <h2 class="slide-title"><span>Licht &amp; Effekte</span><span class="slide-arrow" aria-hidden="true">→</span></h2>
+    <p class="slide-desc">Laser, Nebel, Moving Heads &amp; Mikrofon — direkt zum Paket dazubuchen.</p>
+  </a>
+  <!-- Hidden Booqable product divs (used by the package add-ons) -->
   <div class="booqable-product" id="bq-laserbar" data-id="eurolite-laserbar-fx-pro" style="position:fixed;top:-9999px;left:-9999px;width:120px;height:44px;"></div>
   <div class="booqable-product" id="bq-nebel" data-id="nebelmaschine-inkl-250ml-flussigkeit" style="position:fixed;top:-9999px;left:-9999px;width:120px;height:44px;"></div>
   <div class="booqable-product" id="bq-mikro" data-id="jbl-drahtlos-2er-mikro-set" style="position:fixed;top:-9999px;left:-9999px;width:120px;height:44px;"></div>
-
-  <div style="margin-top:40px; text-align:center;">
-    <a href="https://partyloud.at/collections/licht-effekte" target="_blank" rel="noopener" class="btn-primary" style="font-size:15px; padding:14px 32px;">Alle Licht &amp; Effekte ansehen →</a>
-    <p style="margin-top:16px; font-size:13px; color:rgba(255,255,255,0.35);">Laser · Nebelmaschinen · Moving Heads · Hazer · Seifenblasen</p>
-  </div>
-  </div>
 </section>
 
 
@@ -603,98 +587,16 @@
 <!-- ══════════════════════════
      FOSSIBOT POWERSTATIONS
      ══════════════════════════ -->
-<section id="powerstation" style="position:relative; overflow:hidden; background:#0A0A0A; min-height:600px; display:flex; align-items:center;">
-
-  <!-- Backdrop photo — contain keeps full powerstation visible, anchored right -->
-  <div style="position:absolute; inset:0; z-index:0; background:#0A0A0A;">
-    <img src="assets/images/fossibot.jpg" alt="Fossibot F2400 Powerstation" class="fossibot-bg"
-      style="width:100%; height:100%; object-fit:cover; object-position:center bottom; filter:brightness(0.6);"
-      onerror="this.style.display='none'">
-    <!-- Gradient: dark on left for text readability, fades to transparent on right -->
-    <div style="position:absolute; inset:0; background:linear-gradient(to right, rgba(10,10,10,1) 0%, rgba(10,10,10,0.97) 30%, rgba(10,10,10,0.5) 55%, transparent 80%);"></div>
+<section id="powerstation" class="slide">
+  <div class="slide-bg">
+    <img src="assets/images/fossibot.jpg" alt="" class="fossibot-bg" style="object-position:center bottom; filter:brightness(0.6);" onerror="this.style.display='none'">
+    <div class="slide-fade" style="background:linear-gradient(to right, rgba(10,10,10,1) 0%, rgba(10,10,10,0.95) 30%, rgba(10,10,10,0.5) 55%, transparent 80%);"></div>
   </div>
-
-  <!-- Content — left half only, right stays open for the photo -->
-  <div style="position:relative; z-index:1; width:100%; padding:80px 56px 100px;" class="ps-wrap">
-    <div style="max-width:520px;" class="ps-inner">
-
-      <div data-i18n="ps.badge" style="display:inline-flex; align-items:center; gap:8px; background:var(--green); color:var(--black); font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; padding:4px 12px; border-radius:3px; margin-bottom:20px;">
-        ⚡ Saubere Energie · Überall
-      </div>
-      <h2 data-i18n="ps.title" style="font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:clamp(48px,6vw,80px); color:white; text-transform:uppercase; line-height:0.9; letter-spacing:-2px; margin-bottom:20px;">POWER OHNE GRENZEN</h2>
-      <p data-i18n="ps.desc" style="font-size:16px; color:rgba(255,255,255,0.55); line-height:1.65; margin-bottom:28px;">Keine Generatoren, kein Lärm, kein Diesel. Unsere Fossibot F2400 Powerstationen liefern saubere, portable Energie — für jede Location und jeden Anlass.</p>
-
-      <!-- Size comparison: F1800 (S) → F2400 (M) → F3600 (L), stacked, increasing size -->
-      <div class="ps-models" style="display:flex; flex-direction:column; align-items:flex-start; gap:12px; margin-bottom:28px;">
-
-        <div class="ps-model-item" style="display:flex; align-items:center; gap:16px;">
-          <div class="ps-model-img" style="width:80px; flex-shrink:0; transition:transform 0.3s;">
-            <img src="https://www.fossibot.com/cdn/shop/files/FOSSiBOT-EUF1800_1.webp?v=1774605251&width=400"
-              alt="Fossibot F1800" style="width:100%; height:auto; object-fit:contain; filter:drop-shadow(0 4px 16px rgba(0,0,0,0.6));">
-          </div>
-          <div>
-            <div style="font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:16px; color:white; text-transform:uppercase;">F1800 <span style="color:var(--green); font-size:12px;">S</span></div>
-            <div style="font-size:11px; color:rgba(255,255,255,0.4);">1800W · 1024Wh</div>
-          </div>
-        </div>
-
-        <div class="ps-model-item" style="display:flex; align-items:center; gap:16px;">
-          <div class="ps-model-img" style="width:120px; flex-shrink:0; transition:transform 0.3s;">
-            <img src="https://www.fossibot.com/cdn/shop/files/FOSSiBOT-EUF2400-Green-1.webp?v=1769064089&width=400"
-              alt="Fossibot F2400" style="width:100%; height:auto; object-fit:contain; filter:drop-shadow(0 4px 16px rgba(0,0,0,0.6));">
-          </div>
-          <div>
-            <div style="font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:16px; color:white; text-transform:uppercase;">F2400 <span style="color:var(--green); font-size:12px;">M</span></div>
-            <div style="font-size:11px; color:rgba(255,255,255,0.4);">2400W · 2048Wh</div>
-          </div>
-        </div>
-
-        <div class="ps-model-item" style="display:flex; align-items:center; gap:16px;">
-          <div class="ps-model-img" style="width:160px; flex-shrink:0; transition:transform 0.3s;">
-            <img src="https://www.fossibot.com/cdn/shop/files/FOSSiBOT-EUF3600Pro-1.webp?v=1769069423&width=400"
-              alt="Fossibot F3600" style="width:100%; height:auto; object-fit:contain; filter:drop-shadow(0 4px 16px rgba(0,0,0,0.6));">
-          </div>
-          <div>
-            <div style="font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:16px; color:white; text-transform:uppercase;">F3600 <span style="color:var(--green); font-size:12px;">L</span></div>
-            <div style="font-size:11px; color:rgba(255,255,255,0.4);">3600W · 3840Wh</div>
-          </div>
-        </div>
-
-      </div>
-
-      <div style="display:flex; gap:12px; flex-wrap:wrap;">
-        <a href="https://partyloud.at/products/fossibot-f2400" target="_blank" rel="noopener"
-          style="display:inline-flex; align-items:center; gap:8px; background:var(--green); color:var(--black); font-weight:700; font-size:14px; padding:13px 26px; border-radius:4px; text-decoration:none;">
-          <span data-i18n="ps.cta">📅 Jetzt buchen</span>
-        </a>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- Specs strip -->
-  <div style="position:absolute; bottom:0; left:0; right:0; z-index:1; background:rgba(0,0,0,0.7); backdrop-filter:blur(8px); border-top:1px solid rgba(255,255,255,0.08); padding:16px 56px; display:flex; gap:40px; flex-wrap:wrap; align-items:center;" class="ps-specs">
-    <div style="display:flex; align-items:center; gap:10px;">
-      <div style="font-size:20px;">⚡</div>
-      <div><div style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:18px; color:var(--green);">2400W</div><div data-i18n="ps.spec1" style="font-size:11px; color:rgba(255,255,255,0.4);">Ausgangsleistung</div></div>
-    </div>
-    <div style="width:1px; height:32px; background:rgba(255,255,255,0.1); flex-shrink:0;"></div>
-    <div style="display:flex; align-items:center; gap:10px;">
-      <div style="font-size:20px;">🔋</div>
-      <div><div style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:18px; color:var(--green);">2048 Wh</div><div data-i18n="ps.spec2" style="font-size:11px; color:rgba(255,255,255,0.4);">Kapazität</div></div>
-    </div>
-    <div style="width:1px; height:32px; background:rgba(255,255,255,0.1); flex-shrink:0;"></div>
-    <div style="display:flex; align-items:center; gap:10px;">
-      <div style="font-size:20px;">🌱</div>
-      <div><div data-i18n="ps.spec3" style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:18px; color:var(--green);">100% sauber</div><div data-i18n="ps.spec3.sub" style="font-size:11px; color:rgba(255,255,255,0.4);">Kein Generator · Kein Lärm</div></div>
-    </div>
-    <div style="width:1px; height:32px; background:rgba(255,255,255,0.1); flex-shrink:0;"></div>
-    <div style="display:flex; align-items:center; gap:10px;">
-      <div style="font-size:20px;">🔌</div>
-      <div><div style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:18px; color:var(--green);">AC + USB + DC</div><div data-i18n="ps.spec4" style="font-size:11px; color:rgba(255,255,255,0.4);">Alle Gerätetypen</div></div>
-    </div>
-  </div>
-
+  <a href="https://partyloud.at/products/fossibot-f2400" target="_blank" rel="noopener" class="slide-link">
+    <div class="section-label" data-i18n="ps.badge">Saubere Energie · Überall</div>
+    <h2 class="slide-title"><span data-i18n="ps.title">Power ohne Grenzen</span><span class="slide-arrow" aria-hidden="true">→</span></h2>
+    <p class="slide-desc" data-i18n="ps.desc">Keine Generatoren, kein Lärm, kein Diesel. Unsere Fossibot F2400 Powerstationen liefern saubere, portable Energie — für jede Location und jeden Anlass.</p>
+  </a>
 </section>
 
 </div><!-- /.carousel-track -->
@@ -702,19 +604,6 @@
 </div><!-- /.carousel-viewport -->
 </div><!-- /.carousel -->
 
-<style>
-.ps-model-item:hover .ps-model-img { transform: scale(1.08); }
-@media (max-width: 900px) {
-  .ps-wrap { padding: 56px 24px 90px !important; }
-  .ps-specs { padding: 14px 24px !important; gap: 20px !important; }
-}
-@media (max-width: 600px) {
-  .ps-inner { max-width: 100% !important; }
-  .ps-models { flex-direction: row !important; align-items: flex-end !important; gap: 8px !important; }
-  .ps-model-item { flex-direction: column !important; align-items: center !important; gap: 6px !important; }
-  .ps-model-item > div:last-child { display: none; }
-}
-</style>
 
 
 <!-- ══════════════════════════
@@ -1066,7 +955,7 @@
 </div>
 
 
-<script src="assets/js/main.js?v=7"></script>
+<script src="assets/js/main.js?v=8"></script>
 <script src="https://a7e742e8-5031-409c-aeeb-15cd338c66c7.assets.booqable.com/v2/booqable.js"></script>
 </body>
 </html>
