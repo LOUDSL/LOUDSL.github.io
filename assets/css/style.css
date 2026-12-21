@@ -1432,8 +1432,14 @@ footer {
 }
 .footer-bottom a:hover { color: var(--green); }
 
-/* ── TEXTURE — real concrete photo overlay ── */
-.texture { position: relative; }
+/* ── TEXTURE — real concrete photo overlay, dark ──
+   Sections with .texture sit on black; the concrete photo is lightened
+   onto it at low strength so only the grain and cracks show. */
+.texture {
+  position: relative;
+  background: var(--black);
+  color: #fff;
+}
 .texture::after {
   content: '';
   position: absolute;
@@ -1443,11 +1449,35 @@ footer {
   background-image: url('../images/grunge-wall-texture.jpg');
   background-size: cover;
   background-position: center;
-  opacity: 0.14;
-  mix-blend-mode: multiply;
+  filter: grayscale(1) contrast(1.5);
+  opacity: 0.1;
+  mix-blend-mode: screen;
 }
 
 .texture > * { position: relative; z-index: 2; }
+
+/* Text and cards on dark texture */
+.texture .section-label,
+.texture .review-stars { color: var(--green); }
+.texture .section-sub,
+.texture .review-text,
+.texture .review-mini-text,
+.texture .faq-a { color: rgba(255,255,255,0.6); }
+.texture .review-author,
+.texture .review-mini-author { color: #fff; }
+.texture .review-event { color: rgba(255,255,255,0.4); }
+.texture .review-card,
+.texture .review-mini {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.texture .google-badge {
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.15);
+  color: #fff;
+}
+.texture .faq-item { border-bottom-color: rgba(255,255,255,0.12); }
+.texture .faq-q .faq-toggle { background: var(--green); color: var(--black); }
 
 /* ── QUARTER CIRCLE brand accent ── */
 .quarter-circle {
