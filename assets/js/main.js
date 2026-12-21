@@ -643,10 +643,14 @@ document.addEventListener('DOMContentLoaded', () => {
     window.scrollTo({ top: scrollYFor(i), behavior: reduceMotion ? 'auto' : 'smooth' });
   }
 
-  function show(i) {
-    if (i === current) return;
+  // How far (fraction of a slide) scrolling tugs the track before it snaps.
+  var MAX_TUG = 0.14;
+  var SNAP_MS = 800;
+  var snapping = false;
+  var snapTimer = null;
+
+  function setActive(i) {
     current = i;
-    track.style.transform = 'translateY(' + (-100 * i) + '%)';
     slides.forEach(function (s, k) { s.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
     dots.forEach(function (d, k) {
       d.classList.toggle('is-active', k === i);
@@ -654,13 +658,35 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // offset: slide position in slide-heights (e.g. 1.1 = slide 2, tugged 10% toward slide 3)
+  function render(i, offset) {
+    if (i !== current) {
+      // Crossing into a new slide: let the snap animate, keep retargeting it while it runs.
+      if (current !== -1 && !reduceMotion) {
+        snapping = true;
+        track.style.transition = '';
+        clearTimeout(snapTimer);
+        snapTimer = setTimeout(function () { snapping = false; update(); }, SNAP_MS);
+      }
+      setActive(i);
+    }
+    if (!snapping) track.style.transition = reduceMotion ? 'none' : 'transform 0.12s linear';
+    track.style.transform = 'translateY(' + (-100 * offset) + '%)';
+  }
+
   function update() {
     var slideH = sticky.offsetHeight;
     var range = (count - 1) * slideH;
     if (range <= 0) return;
     var progress = (navHeight() - root.getBoundingClientRect().top) / range; // 0 → 1 while pinned
-    var i = Math.floor(Math.min(Math.max(progress, 0), 0.9999) * count);
-    show(i);
+    var p = Math.min(Math.max(progress, 0), 0.9999) * count;
+    var i = Math.floor(p);
+    var t = p - i;                 // 0 → 1 through this slide's share of scrolling
+    var x = (t - 0.5) * 2;         // -1 (pull toward previous) … 0 (rest) … 1 (pull toward next)
+    if (i === 0 && x < 0) x = 0;
+    if (i === count - 1 && x > 0) x = 0;
+    var tug = reduceMotion ? 0 : MAX_TUG * x * Math.abs(x); // resists at first, gives near the edge
+    render(i, i + tug);
   }
 
   function measure() {
