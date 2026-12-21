@@ -1479,6 +1479,22 @@ footer {
 .texture .faq-item { border-bottom-color: rgba(255,255,255,0.12); }
 .texture .faq-q .faq-toggle { background: var(--green); color: var(--black); }
 
+/* Coverage on dark texture */
+.coverage-section.texture .section-title { color: #fff; }
+.coverage-section.texture p { color: rgba(255,255,255,0.6); }
+.coverage-section.texture .coverage-pickup-box {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.coverage-section.texture .pickup-label { color: var(--green); }
+.coverage-section.texture .pickup-addr { color: #fff; }
+.coverage-section.texture .pickup-note { color: rgba(255,255,255,0.5); }
+.coverage-section.texture .coverage-tag {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.85);
+}
+
 /* ── QUARTER CIRCLE brand accent ── */
 .quarter-circle {
   position: absolute;
