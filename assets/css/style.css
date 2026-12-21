@@ -1783,7 +1783,7 @@ footer {
   pointer-events: none;
   background: linear-gradient(to bottom,
     var(--black) 0%,
-    rgba(10,10,10,0) 22%,
-    rgba(10,10,10,0) 78%,
+    rgba(10,10,10,0) 10%,
+    rgba(10,10,10,0) 90%,
     var(--black) 100%);
 }
