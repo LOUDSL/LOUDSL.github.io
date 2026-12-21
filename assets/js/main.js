@@ -743,3 +743,24 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(function () { if (!out.classList.contains('is-active')) out.classList.remove('is-leaving'); }, 700);
   }, INTERVAL_MS);
 })();
+
+/* ══════════════════════════
+   TEXTURE — keep the tiled concrete continuous across sections.
+   Each .texture section offsets its tiling by its own page position,
+   so stacked sections read as one wall instead of restarting the tile.
+   ══════════════════════════ */
+(function () {
+  var sections = document.querySelectorAll('.texture');
+  if (!sections.length) return;
+  function align() {
+    sections.forEach(function (el) {
+      var y = el.getBoundingClientRect().top + window.scrollY;
+      el.style.setProperty('--tex-y', Math.round(y) + 'px');
+    });
+  }
+  window.addEventListener('load', align);
+  window.addEventListener('resize', align);
+  // content above can change height (language switch, late-loading widgets)
+  if (window.ResizeObserver) new ResizeObserver(align).observe(document.body);
+  align();
+})();

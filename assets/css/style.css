@@ -1446,10 +1446,13 @@ footer {
   inset: 0;
   pointer-events: none;
   z-index: 1;
-  background-image: url('../images/grunge-wall-texture.jpg');
-  background-size: cover;
-  background-position: center;
-  filter: grayscale(1) contrast(1.5);
+  /* seamless tile cut from grunge-wall-texture.jpg; --tex-y (set in main.js)
+     lines the tiling up across neighbouring sections */
+  background-image: url('../images/grunge-wall-tile.jpg');
+  background-size: 900px 900px;
+  background-repeat: repeat;
+  background-position: 0 calc(var(--tex-y, 0px) * -1);
+  filter: contrast(1.5);
   opacity: 0.1;
   mix-blend-mode: screen;
 }
