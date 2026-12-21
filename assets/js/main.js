@@ -787,6 +787,41 @@ document.addEventListener('DOMContentLoaded', () => {
     if (i !== -1 && realIndex(pos) !== i) moveTo(i + 1);
   });
 
+  // ── First-view hint ──
+  // The first time the carousel reaches the middle of the screen, it bobs
+  // left to show a sliver of the next slide, then settles. Once per visit;
+  // skipped if the visitor has already used it, and for reduced motion.
+  var interacted = false;
+  ['pointerdown', 'keydown', 'focusin'].forEach(function (t) {
+    root.addEventListener(t, function () { interacted = true; });
+  });
+  dotsWrap.addEventListener('click', function () { interacted = true; });
+  if (!reduceMotion && 'IntersectionObserver' in window && track.animate) {
+    var hintIO = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      hintIO.disconnect();
+      if (interacted || press) return;
+      setTimeout(function () {
+        if (interacted || press) return;
+        settle();
+        var at = function (o) { return 'translateX(' + (-100 * o) + '%)'; };
+        var hint = track.animate([
+          { transform: at(pos),        easing: 'cubic-bezier(0.3, 0, 0.2, 1)' },
+          { transform: at(pos + 0.12), easing: 'cubic-bezier(0.5, 0, 0.3, 1)', offset: 0.35 },
+          { transform: at(pos),        easing: 'cubic-bezier(0.3, 0, 0.2, 1)', offset: 0.65 },
+          { transform: at(pos + 0.04), easing: 'cubic-bezier(0.5, 0, 0.3, 1)', offset: 0.82 },
+          { transform: at(pos) }
+        ], { duration: 1600 });
+        // any input during the bob ends it at once
+        var stop = function () { hint.cancel(); };
+        root.addEventListener('pointerdown', stop, { once: true });
+        hint.onfinish = function () { root.removeEventListener('pointerdown', stop); userInput(); };
+        userInput();                         // autoplay waits a full 4s after the bob
+      }, 350);
+    }, { rootMargin: '-40% 0px -40% 0px' }); // a band across the middle of the screen
+    hintIO.observe(root);
+  }
+
   setOffset(pos, false);
   markActive();
   schedule();
