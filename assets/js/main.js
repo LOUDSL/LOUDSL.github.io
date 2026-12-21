@@ -592,3 +592,94 @@ document.addEventListener('DOMContentLoaded', () => {
   window.chatbot = new Chatbot();
   PopupGuard.init();
 });
+
+/* ══════════════════════════
+   VERTICAL CAROUSEL
+   The wrapper is one slide-height tall per slide; its inner panel is
+   sticky, so while the wrapper scrolls past, page scrolling is spent on
+   moving between slides. Each slide gets an equal share of that scroll.
+   ══════════════════════════ */
+(function () {
+  var root = document.getElementById('vcarousel');
+  if (!root) return;
+  var sticky = root.querySelector('.vcarousel-sticky');
+  var track = root.querySelector('.vcarousel-track');
+  var dotsWrap = root.querySelector('.vcarousel-dots');
+  var nav = document.querySelector('nav');
+  var slides = Array.prototype.filter.call(track.children, function (el) {
+    return el.tagName === 'SECTION' && getComputedStyle(el).display !== 'none';
+  });
+  if (slides.length < 2) return;
+
+  var count = slides.length;
+  var current = -1;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  root.style.setProperty('--vc-count', count);
+  root.classList.add('is-enabled');
+
+  var dots = slides.map(function (slide, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'vcarousel-dot';
+    var h = slide.querySelector('h2');
+    b.setAttribute('aria-label', h ? h.textContent.replace(/\s+/g, ' ').replace('→', '').trim() : 'Bereich ' + (i + 1));
+    b.addEventListener('click', function () { goTo(i); });
+    dotsWrap.appendChild(b);
+    return b;
+  });
+
+  function navHeight() { return nav ? nav.offsetHeight : 0; }
+
+  // Scroll position (page Y) at which slide i is shown, middle of its share.
+  function scrollYFor(i) {
+    var slideH = sticky.offsetHeight;
+    var range = (count - 1) * slideH;
+    var start = window.scrollY + root.getBoundingClientRect().top - navHeight();
+    return start + range * (i + 0.5) / count;
+  }
+
+  function goTo(i) {
+    window.scrollTo({ top: scrollYFor(i), behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+
+  function show(i) {
+    if (i === current) return;
+    current = i;
+    track.style.transform = 'translateY(' + (-100 * i) + '%)';
+    slides.forEach(function (s, k) { s.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
+    dots.forEach(function (d, k) {
+      d.classList.toggle('is-active', k === i);
+      if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+    });
+  }
+
+  function update() {
+    var slideH = sticky.offsetHeight;
+    var range = (count - 1) * slideH;
+    if (range <= 0) return;
+    var progress = (navHeight() - root.getBoundingClientRect().top) / range; // 0 → 1 while pinned
+    var i = Math.floor(Math.min(Math.max(progress, 0), 0.9999) * count);
+    show(i);
+  }
+
+  function measure() {
+    root.style.setProperty('--vc-nav', navHeight() + 'px');
+    update();
+  }
+
+  // Tabbing to a link on a slide that is off-screen scrolls to that slide.
+  track.addEventListener('focusin', function (e) {
+    var i = slides.findIndex(function (s) { return s.contains(e.target); });
+    if (i !== -1 && i !== current) goTo(i);
+  });
+
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { ticking = false; update(); });
+  }, { passive: true });
+  window.addEventListener('resize', measure);
+  measure();
+})();
