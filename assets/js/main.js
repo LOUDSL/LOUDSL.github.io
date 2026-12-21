@@ -596,10 +596,16 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ══════════════════════════
-   CAROUSEL (horizontal)
+   CAROUSEL (horizontal, looping)
    Mouse: click and drag. Touch: swipe. The track follows the pointer
    while dragging; on release it snaps to the nearest slide, or to the
    next one if dragged far enough or flicked. Page scrolling is untouched.
+   Looping: a copy of the last slide sits before the first and a copy of
+   the first after the last; after moving onto a copy the track jumps,
+   unseen, to the real slide.
+   Autoplay: advances every AUTOPLAY_MS unless someone is hovering,
+   dragging or has focus in it; any input restarts the wait. Off when
+   off-screen, in a background tab, or for reduced-motion users.
    ══════════════════════════ */
 (function () {
   var root = document.getElementById('carousel');
@@ -613,33 +619,41 @@ document.addEventListener('DOMContentLoaded', () => {
   if (slides.length < 2) return;
 
   var count = slides.length;
-  var current = 0;
   var DRAG_START_PX = 6;      // movement before a press becomes a drag
   var SNAP_FRACTION = 0.15;   // drag this share of the width to change slide
   var FLICK_SPEED = 0.45;     // or flick faster than this (px per ms)
-  var EDGE_RESIST = 0.3;      // pull past the first/last slide moves at this rate
+  var SLIDE_MS = 600;         // matches the track transition in style.css
+  var AUTOPLAY_MS = 4000;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   root.classList.add('is-enabled');
 
-  var dots = slides.map(function (slide, i) {
-    slide.setAttribute('aria-roledescription', 'slide');
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'carousel-dot';
-    var h = slide.querySelector('h2');
-    b.setAttribute('aria-label', h ? h.textContent.replace(/\s+/g, ' ').replace('→', '').trim() : 'Bereich ' + (i + 1));
-    b.addEventListener('click', function () { goTo(i); });
-    dotsWrap.appendChild(b);
-    return b;
-  });
+  // Edge copies for the loop: inert, invisible to assistive tech, no duplicate ids.
+  function makeCopy(slide) {
+    var c = slide.cloneNode(true);
+    c.removeAttribute('id');
+    c.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
+    c.querySelectorAll('.booqable-product').forEach(function (el) { el.remove(); });
+    c.setAttribute('aria-hidden', 'true');
+    c.setAttribute('inert', '');
+    c.classList.add('is-loop-copy');
+    return c;
+  }
+  track.insertBefore(makeCopy(slides[count - 1]), slides[0]);
+  slides[count - 1].after(makeCopy(slides[0]));
 
-  function setOffset(offset) {
+  // pos counts visible panels: 0 = copy of last, 1..count = real slides, count+1 = copy of first
+  var pos = 1;
+  var settleTimer = null;
+
+  function setOffset(offset, animate) {
+    track.style.transition = animate && !reduceMotion ? '' : 'none';
     track.style.transform = 'translateX(' + (-100 * offset) + '%)';
   }
+  function realIndex(p) { return ((p - 1) % count + count) % count; }
 
-  function goTo(i) {
-    current = Math.max(0, Math.min(count - 1, i));
-    setOffset(current);
+  function markActive() {
+    var current = realIndex(pos);
     slides.forEach(function (s, k) { s.setAttribute('aria-hidden', k === current ? 'false' : 'true'); });
     dots.forEach(function (d, k) {
       d.classList.toggle('is-active', k === current);
@@ -647,14 +661,75 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // If resting on an edge copy, jump to the real slide it copies, without animation.
+  function settle() {
+    clearTimeout(settleTimer);
+    if (pos === 0 || pos === count + 1) {
+      pos = pos === 0 ? count : 1;
+      setOffset(pos, false);
+      void track.offsetWidth;                  // apply the jump before any later animation
+    }
+  }
+
+  function moveTo(p) {
+    settle();
+    pos = Math.max(0, Math.min(count + 1, p));
+    setOffset(pos, true);
+    markActive();
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(settle, reduceMotion ? 0 : SLIDE_MS + 50);
+  }
+  function next() { moveTo(pos + 1); }
+  function prev() { moveTo(pos - 1); }
+
+  var dots = slides.map(function (slide, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'carousel-dot';
+    slide.setAttribute('aria-roledescription', 'slide');
+    var h = slide.querySelector('h2');
+    b.setAttribute('aria-label', h ? h.textContent.replace(/\s+/g, ' ').replace('→', '').trim() : 'Bereich ' + (i + 1));
+    b.addEventListener('click', function () { moveTo(i + 1); userInput(); });
+    dotsWrap.appendChild(b);
+    return b;
+  });
+
+  // ── Autoplay ──
+  var hovering = false, focused = false, onScreen = true, autoTimer = null;
+  function canAutoplay() {
+    return !reduceMotion && !hovering && !focused && !press && onScreen && !document.hidden;
+  }
+  function schedule() {
+    clearTimeout(autoTimer);
+    if (reduceMotion) return;
+    autoTimer = setTimeout(function () {
+      if (canAutoplay()) next();
+      schedule();
+    }, AUTOPLAY_MS);
+  }
+  function userInput() { schedule(); }       // any input restarts the full wait
+
+  viewport.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hovering = true; });
+  viewport.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { hovering = false; userInput(); } });
+  root.addEventListener('focusin', function () { focused = true; });
+  root.addEventListener('focusout', function (e) { if (!root.contains(e.relatedTarget)) { focused = false; userInput(); } });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      onScreen = entries[0].isIntersecting;
+      if (onScreen) userInput();
+    }, { threshold: 0.4 }).observe(root);
+  }
+
   // ── Drag / swipe ──
-  var press = null;           // { id, x, y, t, dragging, samples }
+  var press = null;           // { id, x, y, dragging, samples }
   var suppressClick = false;
 
   viewport.addEventListener('pointerdown', function (e) {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     if (e.target.closest('.carousel-dot')) return;
+    settle();
     press = { id: e.pointerId, x: e.clientX, y: e.clientY, dragging: false, samples: [{ x: e.clientX, t: e.timeStamp }] };
+    userInput();
   });
 
   viewport.addEventListener('pointermove', function (e) {
@@ -671,28 +746,26 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     press.samples.push({ x: e.clientX, t: e.timeStamp });
     if (press.samples.length > 6) press.samples.shift();
-    var offset = current - dx / viewport.offsetWidth;
-    if (offset < 0) offset *= EDGE_RESIST;
-    if (offset > count - 1) offset = (count - 1) + (offset - (count - 1)) * EDGE_RESIST;
-    setOffset(offset);
+    var offset = pos - dx / viewport.offsetWidth;
+    setOffset(Math.max(0, Math.min(count + 1, offset)), false);
   });
 
   function endPress(e, cancelled) {
     if (!press || e.pointerId !== press.id) return;
     var p = press;
     press = null;
+    userInput();
     if (!p.dragging) return;
     root.classList.remove('is-dragging');
     suppressClick = true;                     // a drag must not also open a link
     setTimeout(function () { suppressClick = false; }, 0);
-    if (cancelled) { goTo(current); return; }
+    if (cancelled) { moveTo(pos); return; }
     var dx = e.clientX - p.x;
     var first = p.samples[0], last = p.samples[p.samples.length - 1];
     var v = (last.x - first.x) / Math.max(1, last.t - first.t);
-    var next = current;
-    if (dx < -viewport.offsetWidth * SNAP_FRACTION || v < -FLICK_SPEED) next = current + 1;
-    else if (dx > viewport.offsetWidth * SNAP_FRACTION || v > FLICK_SPEED) next = current - 1;
-    goTo(next);
+    if (dx < -viewport.offsetWidth * SNAP_FRACTION || v < -FLICK_SPEED) next();
+    else if (dx > viewport.offsetWidth * SNAP_FRACTION || v > FLICK_SPEED) prev();
+    else moveTo(pos);
   }
   viewport.addEventListener('pointerup', function (e) { endPress(e, false); });
   viewport.addEventListener('pointercancel', function (e) { endPress(e, true); });
@@ -704,17 +777,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ── Keyboard ──
   root.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowRight') { goTo(current + 1); e.preventDefault(); }
-    else if (e.key === 'ArrowLeft') { goTo(current - 1); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { next(); userInput(); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft') { prev(); userInput(); e.preventDefault(); }
   });
   // Tabbing to a link on an off-screen slide brings that slide in.
   track.addEventListener('focusin', function (e) {
     viewport.scrollLeft = 0;                  // undo the browser's own scroll-into-view
     var i = slides.findIndex(function (s) { return s.contains(e.target); });
-    if (i !== -1 && i !== current) goTo(i);
+    if (i !== -1 && realIndex(pos) !== i) moveTo(i + 1);
   });
 
-  goTo(0);
+  setOffset(pos, false);
+  markActive();
+  schedule();
 })();
 
 /* ══════════════════════════
