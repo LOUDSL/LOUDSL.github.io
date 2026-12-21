@@ -1907,7 +1907,7 @@ section.slide {
   position: relative;
   overflow: hidden;
   background: var(--black);
-  min-height: 572px;  /* 440px + 30% */
+  min-height: 686px;  /* 440px +30%, then +20% */
   display: flex;
   align-items: center;
   padding: 0;
