@@ -789,7 +789,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ── First-view hint ──
   // The first time the carousel reaches the middle of the screen, it bobs
-  // left to show a sliver of the next slide, then settles. Once per visit;
+  // left once to show a sliver of the next slide, then settles. Once per visit;
   // skipped if the visitor has already used it, and for reduced motion.
   var interacted = false;
   ['pointerdown', 'keydown', 'focusin'].forEach(function (t) {
@@ -807,11 +807,9 @@ document.addEventListener('DOMContentLoaded', () => {
         var at = function (o) { return 'translateX(' + (-100 * o) + '%)'; };
         var hint = track.animate([
           { transform: at(pos),        easing: 'cubic-bezier(0.3, 0, 0.2, 1)' },
-          { transform: at(pos + 0.12), easing: 'cubic-bezier(0.5, 0, 0.3, 1)', offset: 0.35 },
-          { transform: at(pos),        easing: 'cubic-bezier(0.3, 0, 0.2, 1)', offset: 0.65 },
-          { transform: at(pos + 0.04), easing: 'cubic-bezier(0.5, 0, 0.3, 1)', offset: 0.82 },
+          { transform: at(pos + 0.12), easing: 'cubic-bezier(0.5, 0, 0.3, 1)', offset: 0.45 },
           { transform: at(pos) }
-        ], { duration: 1600 });
+        ], { duration: 1000 });
         // any input during the bob ends it at once
         var stop = function () { hint.cancel(); };
         root.addEventListener('pointerdown', stop, { once: true });
