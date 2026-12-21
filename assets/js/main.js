@@ -14,6 +14,7 @@ const translations = {
     'hero.sub': 'Sound, Licht & Effekte mieten — einfach online buchen & zentral in Wien abholen.',
     'hero.cta': 'Pakete ansehen',
     'hero.trust': 'Keine Kaution · Abholung Wien · Sofort verfügbar',
+    'hero.brands': 'Vertraut von',
     'trust.1.title': 'Keine Kaution',
     'trust.1.sub': 'Einfach buchen & loslegen',
     'trust.2.title': 'Lieferung ab €49',
@@ -129,6 +130,7 @@ const translations = {
     'hero.sub': 'Rent sound, lighting & effects — book online in minutes, pick up in central Vienna.',
     'hero.cta': 'See packages',
     'hero.trust': 'No deposit · Free pickup Vienna · Available now',
+    'hero.brands': 'Trusted by',
     'trust.1.title': 'No deposit',
     'trust.1.sub': 'Just book and go',
     'trust.2.title': 'Delivery from €49',
@@ -714,4 +716,30 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   goTo(0);
+})();
+
+/* ══════════════════════════
+   HERO — trusted brands reel
+   Shows one logo at a time; every few seconds the current one slides
+   out to the left as the next slides in from the right, looping.
+   ══════════════════════════ */
+(function () {
+  var reel = document.querySelector('.hero-brands-reel');
+  if (!reel) return;
+  var logos = reel.querySelectorAll('img');
+  if (logos.length < 2) return;
+  var INTERVAL_MS = 2500;
+  var i = 0;
+  setInterval(function () {
+    if (document.hidden) return;
+    var out = logos[i];
+    i = (i + 1) % logos.length;
+    var next = logos[i];
+    out.classList.remove('is-active');
+    out.classList.add('is-leaving');
+    next.classList.remove('is-leaving');
+    next.classList.add('is-active');
+    // once it has slid out, park it back on the right, unseen, ready to come in again
+    setTimeout(function () { if (!out.classList.contains('is-active')) out.classList.remove('is-leaving'); }, 700);
+  }, INTERVAL_MS);
 })();
