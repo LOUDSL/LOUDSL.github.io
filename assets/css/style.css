@@ -1774,16 +1774,3 @@ footer {
   .speaker-grid { grid-template-columns: 1fr; }
   .aktiv-grid { grid-template-columns: 1fr; }
 }
-
-/* Vertical fade: image banners blend into the black sections above and below */
-.fade-y::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(to bottom,
-    var(--black) 0%,
-    rgba(10,10,10,0) 22%,
-    rgba(10,10,10,0) 78%,
-    var(--black) 100%);
-}
