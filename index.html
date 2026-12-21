@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=2">
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
 </head>
 <body>
 
@@ -363,13 +363,13 @@
 
 
 <!-- ══════════════════════════
-     VERTICAL CAROUSEL — Akku, Aktiv, Licht & Effekte, Powerstation.
-     While it is on screen, scrolling moves between slides (see main.js).
+     CAROUSEL — Akku, Aktiv, Licht & Effekte, Powerstation.
+     Horizontal; click-and-drag (mouse) or swipe (touch) to move (see main.js).
      Hidden sections inside (display:none) are skipped.
      ══════════════════════════ -->
-<div class="vcarousel" id="vcarousel">
-<div class="vcarousel-sticky">
-<div class="vcarousel-track">
+<div class="carousel" id="carousel" aria-roledescription="carousel">
+<div class="carousel-viewport">
+<div class="carousel-track">
 
 <!-- ══════════════════════════
      AKKU LAUTSPRECHER
@@ -692,10 +692,10 @@
 
 </section>
 
-</div><!-- /.vcarousel-track -->
-<div class="vcarousel-dots" aria-label="Bereiche"></div>
-</div><!-- /.vcarousel-sticky -->
-</div><!-- /.vcarousel -->
+</div><!-- /.carousel-track -->
+<div class="carousel-dots" aria-label="Bereiche"></div>
+</div><!-- /.carousel-viewport -->
+</div><!-- /.carousel -->
 
 <style>
 .ps-model-item:hover .ps-model-img { transform: scale(1.08); }
@@ -1091,7 +1091,7 @@
 </div>
 
 
-<script src="assets/js/main.js?v=3"></script>
+<script src="assets/js/main.js?v=4"></script>
 <script src="https://a7e742e8-5031-409c-aeeb-15cd338c66c7.assets.booqable.com/v2/booqable.js"></script>
 </body>
 </html>

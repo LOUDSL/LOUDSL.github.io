@@ -594,34 +594,36 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ══════════════════════════
-   VERTICAL CAROUSEL
-   The wrapper is one slide-height tall per slide; its inner panel is
-   sticky, so while the wrapper scrolls past, page scrolling is spent on
-   moving between slides. Each slide gets an equal share of that scroll.
+   CAROUSEL (horizontal)
+   Mouse: click and drag. Touch: swipe. The track follows the pointer
+   while dragging; on release it snaps to the nearest slide, or to the
+   next one if dragged far enough or flicked. Page scrolling is untouched.
    ══════════════════════════ */
 (function () {
-  var root = document.getElementById('vcarousel');
+  var root = document.getElementById('carousel');
   if (!root) return;
-  var sticky = root.querySelector('.vcarousel-sticky');
-  var track = root.querySelector('.vcarousel-track');
-  var dotsWrap = root.querySelector('.vcarousel-dots');
-  var nav = document.querySelector('nav');
+  var viewport = root.querySelector('.carousel-viewport');
+  var track = root.querySelector('.carousel-track');
+  var dotsWrap = root.querySelector('.carousel-dots');
   var slides = Array.prototype.filter.call(track.children, function (el) {
     return el.tagName === 'SECTION' && getComputedStyle(el).display !== 'none';
   });
   if (slides.length < 2) return;
 
   var count = slides.length;
-  var current = -1;
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var current = 0;
+  var DRAG_START_PX = 6;      // movement before a press becomes a drag
+  var SNAP_FRACTION = 0.15;   // drag this share of the width to change slide
+  var FLICK_SPEED = 0.45;     // or flick faster than this (px per ms)
+  var EDGE_RESIST = 0.3;      // pull past the first/last slide moves at this rate
 
-  root.style.setProperty('--vc-count', count);
   root.classList.add('is-enabled');
 
   var dots = slides.map(function (slide, i) {
+    slide.setAttribute('aria-roledescription', 'slide');
     var b = document.createElement('button');
     b.type = 'button';
-    b.className = 'vcarousel-dot';
+    b.className = 'carousel-dot';
     var h = slide.querySelector('h2');
     b.setAttribute('aria-label', h ? h.textContent.replace(/\s+/g, ' ').replace('→', '').trim() : 'Bereich ' + (i + 1));
     b.addEventListener('click', function () { goTo(i); });
@@ -629,83 +631,87 @@ document.addEventListener('DOMContentLoaded', () => {
     return b;
   });
 
-  function navHeight() { return nav ? nav.offsetHeight : 0; }
-
-  // Scroll position (page Y) at which slide i is shown, middle of its share.
-  function scrollYFor(i) {
-    var slideH = sticky.offsetHeight;
-    var range = (count - 1) * slideH;
-    var start = window.scrollY + root.getBoundingClientRect().top - navHeight();
-    return start + range * (i + 0.5) / count;
+  function setOffset(offset) {
+    track.style.transform = 'translateX(' + (-100 * offset) + '%)';
   }
 
   function goTo(i) {
-    window.scrollTo({ top: scrollYFor(i), behavior: reduceMotion ? 'auto' : 'smooth' });
-  }
-
-  // How far (fraction of a slide) scrolling tugs the track before it snaps.
-  var MAX_TUG = 0.14;
-  var SNAP_MS = 800;
-  var snapping = false;
-  var snapTimer = null;
-
-  function setActive(i) {
-    current = i;
-    slides.forEach(function (s, k) { s.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
+    current = Math.max(0, Math.min(count - 1, i));
+    setOffset(current);
+    root.classList.toggle('on-powerstation', slides[current].id === 'powerstation');
+    slides.forEach(function (s, k) { s.setAttribute('aria-hidden', k === current ? 'false' : 'true'); });
     dots.forEach(function (d, k) {
-      d.classList.toggle('is-active', k === i);
-      if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      d.classList.toggle('is-active', k === current);
+      if (k === current) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
     });
   }
 
-  // offset: slide position in slide-heights (e.g. 1.1 = slide 2, tugged 10% toward slide 3)
-  function render(i, offset) {
-    if (i !== current) {
-      // Crossing into a new slide: let the snap animate, keep retargeting it while it runs.
-      if (current !== -1 && !reduceMotion) {
-        snapping = true;
-        track.style.transition = '';
-        clearTimeout(snapTimer);
-        snapTimer = setTimeout(function () { snapping = false; update(); }, SNAP_MS);
-      }
-      setActive(i);
+  // ── Drag / swipe ──
+  var press = null;           // { id, x, y, t, dragging, samples }
+  var suppressClick = false;
+
+  viewport.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (e.target.closest('.carousel-dot')) return;
+    press = { id: e.pointerId, x: e.clientX, y: e.clientY, dragging: false, samples: [{ x: e.clientX, t: e.timeStamp }] };
+  });
+
+  viewport.addEventListener('pointermove', function (e) {
+    if (!press || e.pointerId !== press.id) return;
+    var dx = e.clientX - press.x;
+    var dy = e.clientY - press.y;
+    if (!press.dragging) {
+      if (Math.abs(dx) < DRAG_START_PX) return;
+      if (Math.abs(dy) > Math.abs(dx)) { press = null; return; } // vertical intent: leave it to the page
+      press.dragging = true;
+      root.classList.add('is-dragging');
+      try { viewport.setPointerCapture(e.pointerId); } catch (err) {}
     }
-    if (!snapping) track.style.transition = reduceMotion ? 'none' : 'transform 0.12s linear';
-    track.style.transform = 'translateY(' + (-100 * offset) + '%)';
-  }
+    e.preventDefault();
+    press.samples.push({ x: e.clientX, t: e.timeStamp });
+    if (press.samples.length > 6) press.samples.shift();
+    var offset = current - dx / viewport.offsetWidth;
+    if (offset < 0) offset *= EDGE_RESIST;
+    if (offset > count - 1) offset = (count - 1) + (offset - (count - 1)) * EDGE_RESIST;
+    setOffset(offset);
+  });
 
-  function update() {
-    var slideH = sticky.offsetHeight;
-    var range = (count - 1) * slideH;
-    if (range <= 0) return;
-    var progress = (navHeight() - root.getBoundingClientRect().top) / range; // 0 → 1 while pinned
-    var p = Math.min(Math.max(progress, 0), 0.9999) * count;
-    var i = Math.floor(p);
-    var t = p - i;                 // 0 → 1 through this slide's share of scrolling
-    var x = (t - 0.5) * 2;         // -1 (pull toward previous) … 0 (rest) … 1 (pull toward next)
-    if (i === 0 && x < 0) x = 0;
-    if (i === count - 1 && x > 0) x = 0;
-    var tug = reduceMotion ? 0 : MAX_TUG * x * Math.abs(x); // resists at first, gives near the edge
-    render(i, i + tug);
+  function endPress(e, cancelled) {
+    if (!press || e.pointerId !== press.id) return;
+    var p = press;
+    press = null;
+    if (!p.dragging) return;
+    root.classList.remove('is-dragging');
+    suppressClick = true;                     // a drag must not also open a link
+    setTimeout(function () { suppressClick = false; }, 0);
+    if (cancelled) { goTo(current); return; }
+    var dx = e.clientX - p.x;
+    var first = p.samples[0], last = p.samples[p.samples.length - 1];
+    var v = (last.x - first.x) / Math.max(1, last.t - first.t);
+    var next = current;
+    if (dx < -viewport.offsetWidth * SNAP_FRACTION || v < -FLICK_SPEED) next = current + 1;
+    else if (dx > viewport.offsetWidth * SNAP_FRACTION || v > FLICK_SPEED) next = current - 1;
+    goTo(next);
   }
+  viewport.addEventListener('pointerup', function (e) { endPress(e, false); });
+  viewport.addEventListener('pointercancel', function (e) { endPress(e, true); });
 
-  function measure() {
-    root.style.setProperty('--vc-nav', navHeight() + 'px');
-    update();
-  }
+  viewport.addEventListener('click', function (e) {
+    if (suppressClick) { e.preventDefault(); e.stopPropagation(); suppressClick = false; }
+  }, true);
+  track.addEventListener('dragstart', function (e) { e.preventDefault(); });
 
-  // Tabbing to a link on a slide that is off-screen scrolls to that slide.
+  // ── Keyboard ──
+  root.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { goTo(current + 1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft') { goTo(current - 1); e.preventDefault(); }
+  });
+  // Tabbing to a link on an off-screen slide brings that slide in.
   track.addEventListener('focusin', function (e) {
+    viewport.scrollLeft = 0;                  // undo the browser's own scroll-into-view
     var i = slides.findIndex(function (s) { return s.contains(e.target); });
     if (i !== -1 && i !== current) goTo(i);
   });
 
-  var ticking = false;
-  window.addEventListener('scroll', function () {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(function () { ticking = false; update(); });
-  }, { passive: true });
-  window.addEventListener('resize', measure);
-  measure();
+  goTo(0);
 })();
