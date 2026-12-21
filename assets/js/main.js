@@ -882,7 +882,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!wrap) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var list = wrap.querySelector('.coverage-tags');
-  var SPEED_PX_PER_S = 35;
+  var SPEED_PX_PER_S = 24.5;   // 35 - 30%
   Array.prototype.slice.call(list.children).forEach(function (tag) {
     var c = tag.cloneNode(true);
     c.setAttribute('aria-hidden', 'true');
