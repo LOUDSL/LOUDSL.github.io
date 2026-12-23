@@ -876,7 +876,6 @@ section { padding: 80px 48px; }
   flex-wrap: wrap;
   gap: 16px 20px;
 }
-.pkg-side .featured-badge { top: 0; right: 0; left: auto; z-index: 3; }  /* top-right of the speaker image */
 @media (max-width: 900px) {
   .pkg-side .package-img { right: 0; width: 46%; }  /* no bleed past the edge, clear of the text */
 }
@@ -968,9 +967,22 @@ section { padding: 80px 48px; }
 .btn-book.pkg-arrow:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
 .pkg-side .package-footer { align-items: center; }
 
-/* LOUD's badge sits on the package's own top-right corner, not on the
-   enlarged, nudged JBL photo. */
-.pkg-loud > .featured-badge { top: 0; right: 0; left: auto; z-index: 3; }
+/* Both package badges sit on the package's own top-right corner (not on
+   the photos, whose size and nudge differ), at one fixed height so the
+   emoji in "Launch Promo" can't make it taller than "Meistgebucht". */
+.pkg-side > .featured-badge {
+  top: 0;
+  right: 0;
+  left: auto;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 13px;
+  line-height: 1;
+  white-space: nowrap;
+}
 
 /* Add-ons: a vertical list by default (mobile carousel slide) */
 .pkg-addons { display: flex; flex-direction: column; }
