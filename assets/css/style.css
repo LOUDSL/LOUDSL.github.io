@@ -894,11 +894,9 @@ section { padding: 80px 48px; }
    its right edge. Uses `scale` so the hover zoom (transform) still adds. */
 @media (min-width: 561px) {
   .pkg-loud .package-img img { scale: 1.3; transform-origin: right center; }
-  .pkg-loud .featured-badge { top: -63px; }      /* follow the photo's scaled top edge (420px x 0.15) */
 }
 @media (min-width: 901px) {
   .pkg-loud .package-img img { translate: 100px 0; }
-  .pkg-loud .featured-badge { right: -100px; }   /* and its 100px nudge */
 }
 
 /* Package text 30% larger (names, descriptions, features, prices,
@@ -969,6 +967,10 @@ section { padding: 80px 48px; }
 .btn-book.pkg-arrow:focus-visible .btn-arrow { transform: translateX(8px); }
 .btn-book.pkg-arrow:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
 .pkg-side .package-footer { align-items: center; }
+
+/* LOUD's badge sits on the package's own top-right corner, not on the
+   enlarged, nudged JBL photo. */
+.pkg-loud > .featured-badge { top: 0; right: 0; left: auto; z-index: 3; }
 
 /* Add-ons: a vertical list by default (mobile carousel slide) */
 .pkg-addons { display: flex; flex-direction: column; }
