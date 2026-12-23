@@ -915,6 +915,24 @@ section { padding: 80px 48px; }
 .addon-row span { font-size: 23px !important; }
 .addon-row .btn-book { font-size: 14px !important; padding: 9px 16px !important; }
 
+/* Buchen as a bare green arrow, like the carousel slides' arrows */
+.packages-grid .btn-book.pkg-arrow {
+  background: none;
+  padding: 0 4px;
+  color: var(--green);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 56px;
+  line-height: 1;
+}
+.packages-grid .btn-book.pkg-arrow:hover { background: none; }
+.btn-book.pkg-arrow .btn-arrow { transition: transform 0.2s; }
+.package-card:hover .btn-book.pkg-arrow .btn-arrow,
+.btn-book.pkg-arrow:hover .btn-arrow,
+.btn-book.pkg-arrow:focus-visible .btn-arrow { transform: translateX(8px); }
+.btn-book.pkg-arrow:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+.pkg-side .package-footer { align-items: center; }
+
 /* Add-ons: a vertical list by default (mobile carousel slide) */
 .pkg-addons { display: flex; flex-direction: column; }
 .pkg-addons .package-body { flex: 1; display: flex; flex-direction: column; }

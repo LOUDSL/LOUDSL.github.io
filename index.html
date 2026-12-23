@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=29">
+  <link rel="stylesheet" href="assets/css/style.css?v=30">
 </head>
 <body>
 
@@ -211,7 +211,7 @@
           </div>
           <div class="booqable-product" id="bq-loud" data-id="loud-partybox-paket"
             style="position:fixed; top:-9999px; left:-9999px; width:120px; height:44px;"></div>
-          <button class="btn-book" onclick="var b=document.querySelector('#bq-loud button,#bq-loud a');if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));">Buchen <span class="btn-arrow">→</span></button>
+          <button class="btn-book pkg-arrow" aria-label="Buchen" onclick="var b=document.querySelector('#bq-loud button,#bq-loud a');if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));"><span class="btn-arrow" aria-hidden="true">→</span></button>
         </div>
       </div>
     </div>
@@ -240,7 +240,7 @@
           </div>
           <div class="booqable-product" id="bq-louder" data-id="louder-soundboks-paket"
             style="position:fixed; top:-9999px; left:-9999px; width:120px; height:44px;"></div>
-          <button class="btn-book" onclick="var b=document.querySelector('#bq-louder button,#bq-louder a');if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));">Buchen <span class="btn-arrow">→</span></button>
+          <button class="btn-book pkg-arrow" aria-label="Buchen" onclick="var b=document.querySelector('#bq-louder button,#bq-louder a');if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));"><span class="btn-arrow" aria-hidden="true">→</span></button>
         </div>
       </div>
     </div>
