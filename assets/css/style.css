@@ -1985,14 +1985,13 @@ section.slide {
 
 /* ══════════════════════════
    PACKAGES — mobile carousel (<=900px)
-   Native horizontal scroll with snap: one package per view, the next
-   peeking in. Dots reuse the main carousel's dot style.
+   Native horizontal scroll with snap: one package fills the view. Dots reuse the main carousel's dot style.
    ══════════════════════════ */
 .pkg-dots { display: none; }
 @media (max-width: 900px) {
   .packages-grid {
     display: flex;
-    gap: 16px;
+    gap: 40px;            /* = both side paddings, so the next card starts off-screen */
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-padding: 0 20px;
@@ -2003,7 +2002,7 @@ section.slide {
   }
   .packages-grid::-webkit-scrollbar { display: none; }
   .packages-grid > .package-card {
-    flex: 0 0 86%;
+    flex: 0 0 100%;
     scroll-snap-align: start;
   }
   .pkg-dots {
