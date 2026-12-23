@@ -915,10 +915,33 @@ section { padding: 80px 48px; }
 .addon-row span { font-size: 23px !important; }
 .addon-row .btn-book { font-size: 14px !important; padding: 9px 16px !important; }
 
-/* Desktop: Add-ons column at half the width of a package column */
+/* Add-ons: a vertical list by default (mobile carousel slide) */
+.pkg-addons { display: flex; flex-direction: column; }
+.pkg-addons .package-body { flex: 1; display: flex; flex-direction: column; }
+.pkg-addons .package-desc { margin-bottom: 20px; }
+.addon-list { display: flex; flex-direction: column; gap: 10px; }
+
+/* Desktop: LOUD and LOUDER side by side; Add-ons as a compact full-width
+   strip underneath, heading on the left and the add-ons in a row. */
 @media (min-width: 901px) {
-  .packages-grid { grid-template-columns: 2fr 2fr 1fr; }
-  .addon-row { flex-wrap: wrap; row-gap: 8px; }
+  .packages-grid { grid-template-columns: 1fr 1fr; row-gap: 56px; }
+  .pkg-addons { grid-column: 1 / -1; }
+  .pkg-addons .package-body {
+    flex-direction: row;
+    align-items: center;
+    gap: 56px;
+  }
+  .pkg-addons .package-body > .package-name { margin: 0; flex: 0 0 auto; }
+  .pkg-addons .package-desc { display: none; }
+  .addon-list { flex: 1; flex-direction: row; gap: 40px; }
+  .addon-list .addon-row {
+    flex: 1 1 0;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    row-gap: 10px;
+    padding: 0;
+  }
+  .addon-list .addon-row > div:first-child { flex: 1 0 100%; }
 }
 
 /* ── BOOQABLE BOOKING ── */
