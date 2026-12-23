@@ -901,7 +901,7 @@ section { padding: 80px 48px; }
 
 /* Package text 30% larger (names, descriptions, features, prices,
    buttons, badges, add-on rows). Columns may grow taller to fit. */
-.packages-grid .package-name { font-size: clamp(52px, 5.2vw, 73px); }
+.packages-grid .package-name { font-size: clamp(40px, 5vw, 64px); }  /* = .slide-title */
 .packages-grid .package-desc { font-size: 19.5px; }
 .packages-grid .package-features li { font-size: 18px; padding: 6px 0; }
 .packages-grid .package-features li::before { width: 8px; height: 8px; }
@@ -918,14 +918,14 @@ section { padding: 80px 48px; }
 /* Buchen as a bare green arrow, like the carousel slides' arrows */
 .packages-grid .btn-book.pkg-arrow {
   background: none;
-  padding: 0 4px;
+  padding: 0;
   color: var(--green);
   font-family: 'Barlow Condensed', sans-serif;
   font-weight: 900;
-  font-size: 1.6em;        /* larger than the package name so it stands out */
+  font-size: 1em;          /* same as the name, like .slide-arrow */
   line-height: 1;
-  vertical-align: -0.04em;
-  margin-left: -0.05em;    /* the glyph carries its own space on the left */
+  vertical-align: baseline;
+  margin-left: 8px;        /* same offset as .slide-arrow */
 }
 .pkg-side .package-name { white-space: nowrap; }
 .packages-grid .btn-book.pkg-arrow:hover { background: none; }
