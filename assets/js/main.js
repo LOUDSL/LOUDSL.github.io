@@ -740,6 +740,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (Math.abs(dx) < DRAG_START_PX) return;
       if (Math.abs(dy) > Math.abs(dx)) { press = null; return; } // vertical intent: leave it to the page
       press.dragging = true;
+      horizontalInput();                     // a sideways drag: end the first-view hint
       root.classList.add('is-dragging');
       try { viewport.setPointerCapture(e.pointerId); } catch (err) {}
     }
@@ -790,30 +791,34 @@ document.addEventListener('DOMContentLoaded', () => {
   // ── First-view hint ──
   // The first time the carousel reaches the middle of the screen, it bobs
   // left once to show a sliver of the next slide, then settles. Once per visit;
-  // skipped if the visitor has already used it, and for reduced motion.
+  // skipped if the visitor has already moved it, and for reduced motion.
+  // Only sideways input counts: a vertical swipe or a wheel scroll over the
+  // carousel neither prevents nor interrupts the bob.
   var interacted = false;
-  ['pointerdown', 'keydown', 'focusin'].forEach(function (t) {
-    root.addEventListener(t, function () { interacted = true; });
+  var hintAnim = null;
+  function horizontalInput() {
+    interacted = true;
+    if (hintAnim) { hintAnim.cancel(); hintAnim = null; }
+  }
+  root.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') horizontalInput();
   });
-  dotsWrap.addEventListener('click', function () { interacted = true; });
+  dotsWrap.addEventListener('click', horizontalInput);
   if (!reduceMotion && 'IntersectionObserver' in window && track.animate) {
     var hintIO = new IntersectionObserver(function (entries) {
       if (!entries[0].isIntersecting) return;
       hintIO.disconnect();
-      if (interacted || press) return;
+      if (interacted) return;
       setTimeout(function () {
-        if (interacted || press) return;
+        if (interacted || (press && press.dragging)) return;
         settle();
         var at = function (o) { return 'translateX(' + (-100 * o) + '%)'; };
-        var hint = track.animate([
+        var hint = hintAnim = track.animate([
           { transform: at(pos),        easing: 'cubic-bezier(0.3, 0, 0.2, 1)' },
           { transform: at(pos + 0.12), easing: 'cubic-bezier(0.5, 0, 0.3, 1)', offset: 0.45 },
           { transform: at(pos) }
         ], { duration: 1000 });
-        // any input during the bob ends it at once
-        var stop = function () { hint.cancel(); };
-        root.addEventListener('pointerdown', stop, { once: true });
-        hint.onfinish = function () { root.removeEventListener('pointerdown', stop); userInput(); };
+        hint.onfinish = function () { hintAnim = null; userInput(); };
         userInput();                         // autoplay waits a full 4s after the bob
       }, 350);
     }, { rootMargin: '-40% 0px -40% 0px' }); // a band across the middle of the screen
