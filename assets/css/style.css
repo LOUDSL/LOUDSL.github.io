@@ -877,6 +877,9 @@ section { padding: 80px 48px; }
   gap: 16px 20px;
 }
 .pkg-side .featured-badge { top: 0; left: 0; right: auto; }
+@media (max-width: 900px) {
+  .pkg-side .package-img { right: 0; }  /* no bleed past the page edge */
+}
 @media (max-width: 560px) {
   .package-card.pkg-side { display: block; min-height: 0; }
   .pkg-side .package-img {
@@ -890,6 +893,9 @@ section { padding: 80px 48px; }
 /* JBL photo reads small next to the Soundboks: 30% larger, growing from
    its right edge. Uses `scale` so the hover zoom (transform) still adds. */
 .pkg-loud .package-img img { scale: 1.3; transform-origin: right center; }
+@media (min-width: 901px) {
+  .pkg-loud .package-img img { translate: 100px 0; }
+}
 
 /* Desktop: Add-ons column at half the width of a package column */
 @media (min-width: 901px) {
