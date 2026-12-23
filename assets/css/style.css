@@ -878,7 +878,7 @@ section { padding: 80px 48px; }
 }
 .pkg-side .featured-badge { top: 0; left: 0; right: auto; }
 @media (max-width: 900px) {
-  .pkg-side .package-img { right: 0; }  /* no bleed past the page edge */
+  .pkg-side .package-img { right: 0; width: 46%; }  /* no bleed past the edge, clear of the text */
 }
 @media (max-width: 560px) {
   .package-card.pkg-side { display: block; min-height: 0; }
@@ -922,9 +922,12 @@ section { padding: 80px 48px; }
   color: var(--green);
   font-family: 'Barlow Condensed', sans-serif;
   font-weight: 900;
-  font-size: 56px;
+  font-size: 1.6em;        /* larger than the package name so it stands out */
   line-height: 1;
+  vertical-align: -0.04em;
+  margin-left: -0.05em;    /* the glyph carries its own space on the left */
 }
+.pkg-side .package-name { white-space: nowrap; }
 .packages-grid .btn-book.pkg-arrow:hover { background: none; }
 .btn-book.pkg-arrow .btn-arrow { transition: transform 0.2s; }
 .package-card:hover .btn-book.pkg-arrow .btn-arrow,
