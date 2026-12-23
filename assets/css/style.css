@@ -629,43 +629,6 @@ nav {
   opacity: 0.55;
 }
 
-/* ── CLIENT STRIP ── */
-.client-strip {
-  background: var(--off-white);
-  border-bottom: 1px solid rgba(0,0,0,0.06);
-  padding: 24px 48px;
-}
-.client-strip-label {
-  text-align: center;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--grey-mid);
-  margin-bottom: 20px;
-}
-.client-strip-logos {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 40px;
-  overflow-x: auto;
-}
-.client-name {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 18px;
-  letter-spacing: 0.04em;
-  color: rgba(0,0,0,0.25);
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.client-dot {
-  color: rgba(0,0,0,0.12);
-  font-size: 20px;
-}
-
 /* ── SECTION STYLES ── */
 section { padding: 80px 48px; }
 
@@ -693,74 +656,6 @@ section { padding: 80px 48px; }
   font-size: 16px;
   color: var(--grey-dark);
   max-width: 480px;
-  line-height: 1.6;
-}
-
-/* ── HOW IT WORKS ── */
-.how-section { background: var(--off-white); }
-
-.how-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  margin-bottom: 56px;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-.steps-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2px;
-  background: var(--black);
-  border: 2px solid var(--black);
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-.step {
-  background: var(--off-white);
-  padding: 36px 32px;
-  position: relative;
-}
-
-.step-num {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 64px;
-  line-height: 1;
-  color: rgba(0,0,0,0.06);
-  position: absolute;
-  top: 16px;
-  right: 20px;
-  letter-spacing: -3px;
-  pointer-events: none;
-}
-
-.step-icon {
-  width: 48px;
-  height: 48px;
-  background: var(--green);
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 22px;
-  margin-bottom: 20px;
-}
-
-.step h3 {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 24px;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  margin-bottom: 10px;
-}
-
-.step p {
-  font-size: 14px;
-  color: var(--grey-dark);
   line-height: 1.6;
 }
 
@@ -1455,23 +1350,6 @@ footer {
 .texture .faq-item { border-bottom-color: rgba(255,255,255,0.12); }
 .texture .faq-q .faq-toggle { background: var(--green); color: var(--black); }
 
-/* How it works on dark texture: dark see-through step cards */
-.texture .steps-grid {
-  gap: 12px;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  overflow: visible;
-}
-.texture .step {
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 10px;
-}
-.texture .step h3 { color: #fff; }
-.texture .step p { color: rgba(255,255,255,0.6); }
-.texture .step-num { color: rgba(255,255,255,0.07); }
-
 /* Coverage on dark texture */
 .coverage-section.texture .section-title { color: #fff; }
 .coverage-section.texture p { color: rgba(255,255,255,0.6); }
@@ -1755,7 +1633,6 @@ footer {
 
   section { padding: 60px 20px; }
 
-  .steps-grid { grid-template-columns: 1fr; }
   .packages-grid { grid-template-columns: 1fr; }
   .range-grid { grid-template-columns: 1fr 1fr; }
   .reviews-grid { grid-template-columns: 1fr; }
@@ -1766,15 +1643,13 @@ footer {
   .trust-bar { gap: 16px 0; padding: 20px; display: grid; grid-template-columns: 1fr 1fr; }
   .trust-item { padding: 0 12px; }
   .addons-grid { grid-template-columns: 1fr !important; }
-  .how-header, .range-header, .reviews-header, .packages-header { flex-direction: column; align-items: flex-start; }
+  .range-header, .reviews-header, .packages-header { flex-direction: column; align-items: flex-start; }
   .coverage-section { padding: 48px 20px; }
   .booking-section { padding: 60px 20px; }
   .speaker-grid { grid-template-columns: repeat(2, 1fr); }
   .aktiv-grid { grid-template-columns: repeat(2, 1fr); }
   .booqable-container { padding: 32px 20px; }
 
-  .client-strip { padding: 20px; }
-  .client-strip-logos { overflow-x: auto; flex-wrap: nowrap; justify-content: flex-start; padding-bottom: 4px; }
 
   .chatbot-window.open {
     position: fixed;
