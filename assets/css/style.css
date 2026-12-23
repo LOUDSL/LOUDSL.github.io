@@ -797,6 +797,49 @@ section { padding: 80px 48px; }
   margin-top: 2px;
 }
 
+/* Packages, carousel-style: no card borders or boxes. Each column reads
+   like a slide: product on a soft glow that fades into the black,
+   big display title, plain lists. Columns keep their thirds. */
+.packages-grid { gap: 48px; }
+.package-card,
+.package-card.featured {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+.package-card:hover { border-color: transparent; transform: none; }
+.package-img {
+  height: 240px;
+  background: radial-gradient(ellipse 60% 70% at 50% 55%, #222 0%, rgba(10,10,10,0) 70%);
+}
+.package-img img { height: 190px; }
+.package-card .featured-badge { top: 0; right: 0; }
+.package-body { padding: 28px 0 0; }
+.package-name {
+  font-size: clamp(40px, 4vw, 56px);
+  line-height: 0.95;
+  letter-spacing: -1px;
+  margin-bottom: 12px;
+}
+.package-desc { font-size: 15px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+.package-features li { border-bottom: 0; padding: 5px 0; font-size: 14px; }
+.package-footer { border-top: 0; padding-top: 8px; }
+.package-price { font-size: 40px; }
+.btn-arrow { display: inline-block; transition: transform 0.2s; }
+.package-card:hover .btn-arrow,
+.btn-book:focus-visible .btn-arrow { transform: translateX(4px); }
+
+.addon-row {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+}
+.addon-row > div:first-child > div:first-child { font-size: 20px !important; }
+
 /* ── BOOQABLE BOOKING ── */
 .booking-section {
   background: var(--off-white);

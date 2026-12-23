@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=19">
+  <link rel="stylesheet" href="assets/css/style.css?v=20">
 </head>
 <body>
 
@@ -212,7 +212,7 @@
           </div>
           <div class="booqable-product" id="bq-loud" data-id="loud-partybox-paket"
             style="position:fixed; top:-9999px; left:-9999px; width:120px; height:44px;"></div>
-          <button class="btn-book" onclick="var b=document.querySelector('#bq-loud button,#bq-loud a');if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));">Buchen →</button>
+          <button class="btn-book" onclick="var b=document.querySelector('#bq-loud button,#bq-loud a');if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));">Buchen <span class="btn-arrow">→</span></button>
         </div>
       </div>
     </div>
@@ -242,7 +242,7 @@
           </div>
           <div class="booqable-product" id="bq-louder" data-id="louder-soundboks-paket"
             style="position:fixed; top:-9999px; left:-9999px; width:120px; height:44px;"></div>
-          <button class="btn-book" onclick="var b=document.querySelector('#bq-louder button,#bq-louder a');if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));">Buchen →</button>
+          <button class="btn-book" onclick="var b=document.querySelector('#bq-louder button,#bq-louder a');if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));">Buchen <span class="btn-arrow">→</span></button>
         </div>
       </div>
     </div>
@@ -255,8 +255,7 @@
         <div style="display:flex; flex-direction:column; gap:10px; flex:1;">
 
           <!-- Laserbar tile -->
-          <div style="flex:1; display:flex; align-items:center; justify-content:space-between; gap:12px; background:#111; border:1px solid #222; border-radius:6px; padding:14px 16px; transition:transform 0.18s, border-color 0.18s; cursor:pointer;"
-            onmouseover="this.style.transform='scale(1.025)';this.style.borderColor='#444'" onmouseout="this.style.transform='scale(1)';this.style.borderColor='#222'">
+          <div class="addon-row">
             <div>
               <div style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:16px; color:white; text-transform:uppercase; letter-spacing:0.03em;">Laserbar FX Pro</div>
               <div style="font-size:11px; color:rgba(255,255,255,0.35); margin-top:3px;">RGB · Disco · Musik-Sync</div>
@@ -269,8 +268,7 @@
           </div>
 
           <!-- Nebelmaschine tile -->
-          <div style="flex:1; display:flex; align-items:center; justify-content:space-between; gap:12px; background:#111; border:1px solid #222; border-radius:6px; padding:14px 16px; transition:transform 0.18s, border-color 0.18s; cursor:pointer;"
-            onmouseover="this.style.transform='scale(1.025)';this.style.borderColor='#444'" onmouseout="this.style.transform='scale(1)';this.style.borderColor='#222'">
+          <div class="addon-row">
             <div>
               <div style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:16px; color:white; text-transform:uppercase; letter-spacing:0.03em;">Nebelmaschine</div>
               <div style="font-size:11px; color:rgba(255,255,255,0.35); margin-top:3px;">inkl. Flüssigkeit</div>
@@ -283,8 +281,7 @@
           </div>
 
           <!-- Funkmikrofon tile -->
-          <div style="flex:1; display:flex; align-items:center; justify-content:space-between; gap:12px; background:#111; border:1px solid #222; border-radius:6px; padding:14px 16px; transition:transform 0.18s, border-color 0.18s; cursor:pointer;"
-            onmouseover="this.style.transform='scale(1.025)';this.style.borderColor='#444'" onmouseout="this.style.transform='scale(1)';this.style.borderColor='#222'">
+          <div class="addon-row">
             <div>
               <div style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:16px; color:white; text-transform:uppercase; letter-spacing:0.03em;">Funkmikrofon 2er</div>
               <div style="font-size:11px; color:rgba(255,255,255,0.35); margin-top:3px;">kabellos · Plug &amp; Play</div>
