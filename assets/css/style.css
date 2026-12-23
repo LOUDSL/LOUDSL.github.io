@@ -913,20 +913,38 @@ section { padding: 80px 48px; }
 .addon-row > div:first-child > div:first-child { font-size: 26px !important; }
 .addon-row > div:first-child > div:nth-child(2) { font-size: 14px !important; }
 .addon-row > div > span { font-size: 23px !important; }
-/* Add-to-cart as a bare green "+", a little smaller than the package arrows */
+/* Add-to-cart as a thin green "+" beside each add-on name, the way the
+   package arrows sit beside LOUD / LOUDER. Drawn with two bars so its
+   stroke matches the arrows' thin line. */
+.addon-name { display: flex; align-items: center; gap: 8px; }
 .addon-row .btn-book.addon-plus {
   background: none;
   padding: 0;
-  color: var(--green);
-  font-family: 'Barlow Condensed', sans-serif;
-  font-weight: 900;
-  font-size: clamp(40px, 5vw, 64px);  /* same font size as the arrows; the + glyph draws ~2/3 the arrow's width */
-  line-height: 1;
+  line-height: 0;
+  flex-shrink: 0;
 }
 .addon-row .btn-book.addon-plus:hover { background: none; }
-.addon-plus span { display: inline-block; transition: transform 0.2s; }
-.addon-plus:hover span,
-.addon-plus:focus-visible span { transform: scale(1.15); }
+.addon-plus-icon {
+  position: relative;
+  display: block;
+  width: clamp(20px, 2vw, 26px);
+  height: clamp(20px, 2vw, 26px);
+  transition: transform 0.2s;
+}
+.addon-plus-icon::before,
+.addon-plus-icon::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: var(--green);
+  border-radius: 1px;
+  transform: translate(-50%, -50%);
+}
+.addon-plus-icon::before { width: 100%; height: 3px; }
+.addon-plus-icon::after  { width: 3px; height: 100%; }
+.addon-plus:hover .addon-plus-icon,
+.addon-plus:focus-visible .addon-plus-icon { transform: scale(1.15); }
 .addon-plus:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
 
 /* Buchen as a bare green arrow, like the carousel slides' arrows */
