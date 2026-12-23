@@ -915,7 +915,7 @@ section { padding: 80px 48px; }
 /* Add-to-cart as a thin green "+" beside each add-on name, the way the
    package arrows sit beside LOUD / LOUDER. Drawn with two bars so its
    stroke matches the arrows' thin line. */
-.addon-name { display: flex; align-items: center; gap: 8px; }
+.addon-name { display: flex; align-items: center; gap: 8px; width: max-content; }
 .addon-row .btn-book.addon-plus {
   background: none;
   padding: 0;
@@ -926,8 +926,8 @@ section { padding: 80px 48px; }
 .addon-plus-icon {
   position: relative;
   display: block;
-  width: clamp(20px, 2vw, 26px);
-  height: clamp(20px, 2vw, 26px);
+  width: 21px;
+  height: 21px;
   transition: transform 0.2s;
 }
 .addon-plus-icon::before,
@@ -1002,15 +1002,15 @@ section { padding: 80px 48px; }
   }
   .pkg-addons .package-body > .package-name { margin: 0; flex: 0 0 auto; }
   .pkg-addons .package-desc { display: none; }
-  .addon-list { flex: 1; flex-direction: row; gap: 40px; }
+  .addon-list { flex: 1; flex-direction: row; gap: 56px; }
   .addon-list .addon-row {
-    flex: 1 1 0;
-    flex-wrap: wrap;
+    flex: 0 0 auto;           /* sized to content, packed to the left */
+    flex-direction: column;   /* name block, then price, both left-aligned */
+    align-items: flex-start;
     justify-content: flex-start;
-    row-gap: 10px;
+    gap: 10px;
     padding: 0;
   }
-  .addon-list .addon-row > div:first-child { flex: 1 0 100%; }
 }
 
 /* ── BOOQABLE BOOKING ── */
