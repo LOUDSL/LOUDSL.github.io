@@ -1459,25 +1459,6 @@ footer {
   color: rgba(255,255,255,0.85);
 }
 
-/* ── QUARTER CIRCLE brand accent ── */
-.quarter-circle {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 140px;
-  height: 140px;
-  overflow: hidden;
-  z-index: 0;
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3CclipPath id='q'%3E%3Crect width='140' height='140'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23q)'%3E%3Ccircle cx='140' cy='140' r='119' fill='none' stroke='%237CFF2E' stroke-width='14'/%3E%3Ccircle cx='140' cy='140' r='91' fill='none' stroke='%237CFF2E' stroke-width='14'/%3E%3Ccircle cx='140' cy='140' r='63' fill='none' stroke='%237CFF2E' stroke-width='14'/%3E%3Ccircle cx='140' cy='140' r='35' fill='none' stroke='%237CFF2E' stroke-width='14'/%3E%3Ccircle cx='140' cy='140' r='14' fill='%237CFF2E'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 140px 140px;
-  background-repeat: no-repeat;
-  background-position: bottom right;
-}
-.quarter-circle::before,
-.quarter-circle::after { display: none; }
-.quarter-circle-inner { display: none; }
-
 /* ── CHATBOT WIDGET ── */
 .chatbot-trigger {
   position: fixed;
