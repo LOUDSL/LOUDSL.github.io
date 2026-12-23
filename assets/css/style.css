@@ -1455,6 +1455,23 @@ footer {
 .texture .faq-item { border-bottom-color: rgba(255,255,255,0.12); }
 .texture .faq-q .faq-toggle { background: var(--green); color: var(--black); }
 
+/* How it works on dark texture: dark see-through step cards */
+.texture .steps-grid {
+  gap: 12px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+.texture .step {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+}
+.texture .step h3 { color: #fff; }
+.texture .step p { color: rgba(255,255,255,0.6); }
+.texture .step-num { color: rgba(255,255,255,0.07); }
+
 /* Coverage on dark texture */
 .coverage-section.texture .section-title { color: #fff; }
 .coverage-section.texture p { color: rgba(255,255,255,0.6); }
