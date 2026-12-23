@@ -897,6 +897,10 @@ section { padding: 80px 48px; }
 @media (min-width: 901px) {
   .pkg-loud .package-img img { translate: 100px 0; }
 }
+/* Desktop: both speaker images sit 100px further left than the column edge bleed */
+@media (min-width: 901px) {
+  .pkg-side .package-img { right: 76px; }   /* was -24px */
+}
 
 /* Package text 30% larger (names, descriptions, features, prices,
    buttons, badges, add-on rows). Columns may grow taller to fit. */
