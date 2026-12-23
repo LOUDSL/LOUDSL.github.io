@@ -892,10 +892,28 @@ section { padding: 80px 48px; }
 
 /* JBL photo reads small next to the Soundboks: 30% larger, growing from
    its right edge. Uses `scale` so the hover zoom (transform) still adds. */
-.pkg-loud .package-img img { scale: 1.3; transform-origin: right center; }
+@media (min-width: 561px) {
+  .pkg-loud .package-img img { scale: 1.3; transform-origin: right center; }
+}
 @media (min-width: 901px) {
   .pkg-loud .package-img img { translate: 100px 0; }
 }
+
+/* Package text 30% larger (names, descriptions, features, prices,
+   buttons, badges, add-on rows). Columns may grow taller to fit. */
+.packages-grid .package-name { font-size: clamp(52px, 5.2vw, 73px); }
+.packages-grid .package-desc { font-size: 19.5px; }
+.packages-grid .package-features li { font-size: 18px; padding: 6px 0; }
+.packages-grid .package-features li::before { width: 8px; height: 8px; }
+.packages-grid .package-price { font-size: 52px; }
+.packages-grid .package-price span { font-size: 18px; }
+.packages-grid .btn-book { font-size: 17px; padding: 13px 23px; }
+.packages-grid .featured-badge { font-size: 14px; padding: 5px 13px; }
+.packages-grid .package-card.pkg-side { min-height: 720px; }
+.addon-row > div:first-child > div:first-child { font-size: 26px !important; }
+.addon-row > div:first-child > div:nth-child(2) { font-size: 14px !important; }
+.addon-row span { font-size: 23px !important; }
+.addon-row .btn-book { font-size: 14px !important; padding: 9px 16px !important; }
 
 /* Desktop: Add-ons column at half the width of a package column */
 @media (min-width: 901px) {
