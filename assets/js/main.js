@@ -881,3 +881,94 @@ document.addEventListener('DOMContentLoaded', () => {
   setSpeed();
   window.addEventListener('load', setSpeed);   // web fonts can change tag widths
 })();
+
+
+/* ══════════════════════════
+   PACKAGES — mobile carousel
+   CSS turns the grid into a snap-scrolling strip at <=900px. This adds
+   the dots and the same one-time hint bob as the main carousel: the first
+   time the strip crosses the middle of the screen, the packages shift left
+   to show a sliver of the next one. Only sideways input (a horizontal
+   swipe, i.e. the strip actually scrolling, or a dot) ends or prevents it;
+   vertical page scrolling does not.
+   ══════════════════════════ */
+(function () {
+  var grid = document.querySelector('.packages-grid');
+  if (!grid) return;
+  var cards = Array.prototype.slice.call(grid.children);
+  if (cards.length < 2) return;
+  var mq = window.matchMedia('(max-width: 900px)');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var dots = document.createElement('div');
+  dots.className = 'pkg-dots';
+  dots.setAttribute('aria-hidden', 'true');   // swipe / tab is the real control
+  cards.forEach(function (card, i) {
+    var d = document.createElement('button');
+    d.type = 'button';
+    d.className = 'carousel-dot';
+    d.tabIndex = -1;
+    d.addEventListener('click', function () {
+      horizontalInput();
+      grid.scrollTo({ left: card.offsetLeft - grid.offsetLeft - 20, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+    dots.appendChild(d);
+  });
+  grid.parentNode.insertBefore(dots, grid.nextSibling);
+
+  function markActive() {
+    var best = 0, bestDist = Infinity;
+    cards.forEach(function (card, i) {
+      var dist = Math.abs(card.getBoundingClientRect().left - grid.getBoundingClientRect().left - 20);
+      if (dist < bestDist) { bestDist = dist; best = i; }
+    });
+    Array.prototype.forEach.call(dots.children, function (d, i) {
+      d.classList.toggle('is-active', i === best);
+    });
+  }
+
+  // ── First-view hint ──
+  var interacted = false, anims = null;
+  function horizontalInput() {
+    interacted = true;
+    if (anims) { anims.forEach(function (a) { a.cancel(); }); anims = null; }
+  }
+  var lastLeft = grid.scrollLeft;
+  grid.addEventListener('scroll', function () {
+    if (grid.scrollLeft !== lastLeft) { lastLeft = grid.scrollLeft; horizontalInput(); }
+    markActive();
+  }, { passive: true });
+  // a sideways finger movement ends the bob at once, before the strip scrolls
+  var touch = null;
+  grid.addEventListener('touchstart', function (e) {
+    touch = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  }, { passive: true });
+  grid.addEventListener('touchmove', function (e) {
+    if (!touch) return;
+    var dx = e.touches[0].clientX - touch.x, dy = e.touches[0].clientY - touch.y;
+    if (Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) { horizontalInput(); touch = null; }
+  }, { passive: true });
+
+  if (!reduceMotion && 'IntersectionObserver' in window && grid.animate) {
+    var io = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting || !mq.matches) return;
+      io.disconnect();
+      if (interacted) return;
+      setTimeout(function () {
+        if (interacted || !mq.matches) return;
+        var shift = -0.12 * cards[0].offsetWidth;
+        anims = cards.map(function (card) {
+          return card.animate([
+            { transform: 'translateX(0)', easing: 'cubic-bezier(0.3, 0, 0.2, 1)' },
+            { transform: 'translateX(' + shift + 'px)', easing: 'cubic-bezier(0.5, 0, 0.3, 1)', offset: 0.45 },
+            { transform: 'translateX(0)' }
+          ], { duration: 1000 });
+        });
+        anims[0].onfinish = function () { anims = null; };
+      }, 350);
+    }, { rootMargin: '-40% 0px -40% 0px' });
+    io.observe(grid);
+  }
+
+  markActive();
+})();
