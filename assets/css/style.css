@@ -1880,43 +1880,7 @@ footer {
   .aktiv-grid { grid-template-columns: 1fr; }
 }
 
-/* ══════════════════════════
-   CAROUSEL (horizontal, drag / swipe)
-   Only active once main.js adds .is-enabled; without JS the
-   sections simply stack as before.
-   ══════════════════════════ */
-.carousel { background: var(--black); }
-.carousel.is-enabled { position: relative; }
-.carousel.is-enabled .carousel-viewport {
-  overflow: hidden;
-  cursor: grab;
-  touch-action: pan-y;          /* vertical page scroll stays native; horizontal is ours */
-}
-.carousel.is-enabled.is-dragging .carousel-viewport { cursor: grabbing; }
-.carousel.is-enabled.is-dragging { user-select: none; -webkit-user-select: none; }
-.carousel.is-enabled .carousel-track {
-  display: flex;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
-}
-.carousel.is-enabled.is-dragging .carousel-track { transition: none; }
-.carousel.is-enabled .carousel-track > section {
-  flex: 0 0 100%;
-  min-width: 0;
-  box-sizing: border-box;
-}
-.carousel.is-enabled .carousel-track img { -webkit-user-drag: none; user-select: none; }
-.carousel-dots { display: none; }
-.carousel.is-enabled .carousel-dots {
-  position: absolute;
-  left: 50%;
-  bottom: 20px;
-  transform: translateX(-50%);
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
+/* Dots (used by the mobile packages carousel) */
 .carousel-dot {
   width: 10px;
   height: 10px;
@@ -1934,9 +1898,6 @@ footer {
   border-color: var(--green);
 }
 .carousel-dot:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) {
-  .carousel.is-enabled .carousel-track { transition: none; }
-}
 
 /* ══════════════════════════
    HERO — trusted brands reel (auto, not interactive)
@@ -2000,7 +1961,7 @@ section.slide {
   position: relative;
   overflow: hidden;
   background: var(--black);
-  min-height: 686px;  /* 440px +30%, then +20% */
+  height: 686px;      /* every entry the same height, stacked vertically */
   display: flex;
   align-items: center;
   padding: 0;
