@@ -912,8 +912,22 @@ section { padding: 80px 48px; }
 .packages-grid .package-card.pkg-side { min-height: 720px; }
 .addon-row > div:first-child > div:first-child { font-size: 26px !important; }
 .addon-row > div:first-child > div:nth-child(2) { font-size: 14px !important; }
-.addon-row span { font-size: 23px !important; }
-.addon-row .btn-book { font-size: 14px !important; padding: 9px 16px !important; }
+.addon-row > div > span { font-size: 23px !important; }
+/* Add-to-cart as a bare green "+", a little smaller than the package arrows */
+.addon-row .btn-book.addon-plus {
+  background: none;
+  padding: 0;
+  color: var(--green);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(40px, 5vw, 64px);  /* same font size as the arrows; the + glyph draws ~2/3 the arrow's width */
+  line-height: 1;
+}
+.addon-row .btn-book.addon-plus:hover { background: none; }
+.addon-plus span { display: inline-block; transition: transform 0.2s; }
+.addon-plus:hover span,
+.addon-plus:focus-visible span { transform: scale(1.15); }
+.addon-plus:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
 
 /* Buchen as a bare green arrow, like the carousel slides' arrows */
 .packages-grid .btn-book.pkg-arrow {
