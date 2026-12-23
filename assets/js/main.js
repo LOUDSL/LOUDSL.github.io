@@ -895,7 +895,9 @@ document.addEventListener('DOMContentLoaded', () => {
 (function () {
   var grid = document.querySelector('.packages-grid');
   if (!grid) return;
-  var cards = Array.prototype.slice.call(grid.children);
+  var cards = Array.prototype.slice.call(grid.children).filter(function (c) {
+    return getComputedStyle(c).display !== 'none';   // skip collapsed cards
+  });
   if (cards.length < 2) return;
   var mq = window.matchMedia('(max-width: 900px)');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
