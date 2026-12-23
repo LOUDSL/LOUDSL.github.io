@@ -887,6 +887,12 @@ section { padding: 80px 48px; }
   .pkg-side .package-body { width: auto; padding-top: 28px; }
 }
 
+/* Desktop: Add-ons column at half the width of a package column */
+@media (min-width: 901px) {
+  .packages-grid { grid-template-columns: 2fr 2fr 1fr; }
+  .addon-row { flex-wrap: wrap; row-gap: 8px; }
+}
+
 /* ── BOOQABLE BOOKING ── */
 .booking-section {
   background: var(--off-white);
