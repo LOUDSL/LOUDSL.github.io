@@ -827,9 +827,10 @@ document.addEventListener('DOMContentLoaded', () => {
    Each grows downward from its bottom edge only: its top edge stays put.
    Its desired height is either full or resting, nothing in between:
    full while that top edge is within its zone around a line 20% of
-   the way down the screen, resting otherwise. The zones sit back to
-   back, so as one section shrinks the next one grows: exactly one is
-   expanded at a time, like a file pulled out of a cabinet.
+   the way down the screen, resting otherwise. Like files in a cabinet,
+   exactly one is always pulled out: the zones sit back to back, and
+   outside them the nearest section (first or last) stays out. So the
+   four always take the same total height and only trade shares of it.
 
    The actual height eases toward the desired height every frame, so
    the size changes smoothly even with jumpy scrolling.
@@ -861,25 +862,29 @@ document.addEventListener('DOMContentLoaded', () => {
     // resting size: --slide-rest if the CSS sets one (mobile), else half the full height
     var rest = parseFloat(getComputedStyle(slides[0]).getPropertyValue('--slide-rest'));
     MIN = Math.max(rest > 0 ? rest : Math.round(MAX / 2), need);
-    current = slides.map(function (_, i) { return desired(i); });   // start settled, no animation on load
+    var a = activeIndex();
+    current = slides.map(function (_, i) { return desired(i, a); });   // start settled, no animation on load
     apply();
   }
 
-  // d: how far the reference line is below slide i's resting top edge.
-  // Inside its zone (centred on d = 0, half-open so neighbours never both
-  // match) the section wants its full height, anywhere else its resting
-  // height; nothing in between.
-  function amount(d) {
-    return d >= -MIN / 2 && d < MIN / 2 ? 1 : 0;
+  // Which section is pulled out: the one whose zone holds the reference
+  // line. Zones are one resting height long, centred on each section's
+  // resting top edge. Above the first zone the first section stays out,
+  // below the last zone the last one does, so exactly one is always out
+  // and the four together always take the same height.
+  function activeIndex() {
+    var first = slides[0].getBoundingClientRect().top + window.scrollY;
+    var d = screenTop() - first;
+    var i = Math.floor((d + MIN / 2) / MIN);
+    return Math.max(0, Math.min(slides.length - 1, i));
   }
 
   // the reference line: 20% of the way down the screen
   function screenTop() {
     return window.scrollY + window.innerHeight * MARK;
   }
-  function desired(i) {
-    var first = slides[0].getBoundingClientRect().top + window.scrollY;
-    return MIN + (MAX - MIN) * amount(screenTop() - first - i * MIN);
+  function desired(i, active) {
+    return i === active ? MAX : MIN;
   }
 
   function apply() {
@@ -889,9 +894,11 @@ document.addEventListener('DOMContentLoaded', () => {
   function frame(t) {
     var dt = last ? Math.min(64, t - last) : 16;
     last = t;
-    var k = 1 - Math.exp(-dt / TAU), moving = false;
+    // every section eases at the same rate, so what one gives up the other
+    // takes and the combined height stays constant
+    var k = 1 - Math.exp(-dt / TAU), moving = false, a = activeIndex();
     slides.forEach(function (_, i) {
-      var target = desired(i), diff = target - current[i];
+      var target = desired(i, a), diff = target - current[i];
       if (Math.abs(diff) < 0.3) { current[i] = target; return; }
       current[i] += diff * k;
       moving = true;
