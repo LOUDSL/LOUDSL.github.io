@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=17">
+  <link rel="stylesheet" href="assets/css/style.css?v=55">
 </head>
 <body>
 
@@ -46,7 +46,6 @@
   <ul class="nav-links">
     <li><a href="#range" data-i18n="nav.range">Range</a></li>
     <li style="display:none"><a href="#packages" data-i18n="nav.packages">Pakete</a></li><!-- COLLAPSED: simplify review -->
-    <li style="display:none"><a href="#how" data-i18n="nav.how">Ablauf</a></li><!-- COLLAPSED: simplify review -->
     <li><a href="https://partyloud.at/pages/dezibel-rewards" target="_blank">Rewards</a></li>
     <li><a href="#faqs">FAQs</a></li>
     <li><a href="#booking" class="nav-cta" data-i18n="nav.book">Jetzt buchen</a></li>
@@ -70,7 +69,6 @@
   <ul class="nav-overlay-links">
     <li><a href="#range" data-i18n="nav.range">Range</a></li>
     <li style="display:none"><a href="#packages" data-i18n="nav.packages">Pakete</a></li><!-- COLLAPSED: simplify review -->
-    <li style="display:none"><a href="#how" data-i18n="nav.how">Ablauf</a></li><!-- COLLAPSED: simplify review -->
     <li><a href="https://partyloud.at/pages/dezibel-rewards" target="_blank">Rewards</a></li>
     <li><a href="#faqs">FAQs</a></li>
     <li><a href="#booking" class="nav-cta-overlay" data-i18n="nav.book">Jetzt buchen</a></li>
@@ -143,7 +141,7 @@
 <!-- ══════════════════════════
      TRUST BAR
      ══════════════════════════ -->
-<div class="trust-bar">
+<div class="trust-bar" style="display:none"><!-- COLLAPSED: simplify review -->
   <div class="trust-item">
     <div class="trust-icon">📅</div>
     <div class="trust-text">
@@ -176,90 +174,26 @@
 
 
 <!-- ══════════════════════════
-     CLIENT STRIP
-     ══════════════════════════ -->
-<div class="client-strip" style="display:none"><!-- COLLAPSED: simplify review -->
-  <div class="client-strip-label">Vertraut von führenden Unternehmen &amp; Organisationen</div>
-  <div class="client-strip-logos">
-    <!--
-      CLIENT LOGOS — add when permission received per client:
-      <img src="assets/images/logos/generali-logo.png" alt="Generali"
-           style="height:28px; width:auto; opacity:0.35; filter:grayscale(100%); transition:opacity 0.2s;"
-           onmouseover="this.style.opacity='0.6'" onmouseout="this.style.opacity='0.35'">
-
-      Permissions status (see handoff brief §7):
-      Amnesty International · Generali · Raiffeisen · Volvo · My Place Storage — all pending
-      PwC — DO NOT ADD until event completed + permission received
-    -->
-    <img src="assets/images/logos/raiffeisen.png" alt="Raiffeisen Property Holding International"
-      style="height:36px; width:auto; opacity:0.35; filter:grayscale(100%); vertical-align:middle; transition:opacity 0.2s;"
-      onmouseover="this.style.opacity='0.6'" onmouseout="this.style.opacity='0.35'">
-    <span class="client-dot">·</span>
-    <img src="assets/images/logos/volvo.png" alt="Volvo"
-      style="height:22px; width:auto; opacity:0.35; filter:grayscale(100%); vertical-align:middle; transition:opacity 0.2s;"
-      onmouseover="this.style.opacity='0.6'" onmouseout="this.style.opacity='0.35'">
-  </div>
-</div>
-
-
-<!-- ══════════════════════════
-     HOW IT WORKS
-     ══════════════════════════ -->
-<section class="how-section texture" id="how" style="display:none"><!-- COLLAPSED: simplify review -->
-  <div class="how-header">
-    <div>
-      <div class="section-label" data-i18n="how.label">So einfach geht's</div>
-      <h2 class="section-title" data-i18n="how.title">In 3 Schritten<br>zur perfekten Party</h2>
-    </div>
-    <p class="section-sub" data-i18n="how.sub">Kein technisches Vorwissen nötig. Wir kümmern uns um den Rest.</p>
-  </div>
-  <div class="steps-grid">
-    <div class="step">
-      <div class="step-num">01</div>
-      <div class="step-icon">📅</div>
-      <h3 data-i18n="how.1.title">Online buchen</h3>
-      <p data-i18n="how.1.body">Paket auswählen, Datum checken, direkt online bezahlen — in unter 3 Minuten erledigt. Keine Anfrage, kein Warten.</p>
-    </div>
-    <div class="step">
-      <div class="step-num">02</div>
-      <div class="step-icon">🚐</div>
-      <h3 data-i18n="how.2.title">Abholen oder liefern lassen</h3>
-      <p data-i18n="how.2.body">Kostenlose Abholung zentral in Wien — oder wir liefern zu dir um €79. Aufbau &amp; Equipment Test gibt's on top um €99 inkl.</p>
-    </div>
-    <div class="step">
-      <div class="step-num">03</div>
-      <div class="step-icon">🎉</div>
-      <h3 data-i18n="how.3.title">Feiern &amp; genießen</h3>
-      <p data-i18n="how.3.body">Du kümmerst dich um deine Gäste. Wir holen alles danach wieder ab. Kein Stress, kein Aufräumen.</p>
-    </div>
-  </div>
-</section>
-
-
-<!-- ══════════════════════════
      PACKAGES
      ══════════════════════════ -->
 <section class="packages-section" id="packages" style="display:none"><!-- COLLAPSED: simplify review -->
   <div class="packages-header">
     <div>
-      <div class="section-label" data-i18n="pkg.label">Unsere Pakete</div>
-      <h2 class="section-title" style="font-size:clamp(44px,6vw,80px);" data-i18n="pkg.title">Alles dabei.<br>Einfach buchen.</h2>
+      <h2 class="section-title" style="font-size:clamp(44px,6vw,80px);" data-i18n="pkg.title">Unsere Pakete</h2>
     </div>
-    <p class="section-sub" data-i18n="pkg.sub">Komplette Setups — abgestimmt auf deine Eventgröße. Oder stell dir dein eigenes Paket zusammen.</p>
   </div>
 
   <div class="packages-grid">
 
     <!-- LOUD -->
-    <div class="package-card">
-      <div class="featured-badge" style="background:var(--green); color:var(--black);">🎉 Launch Promo</div>
+    <div class="package-card pkg-side pkg-loud">
+        <div class="featured-badge" style="background:var(--green); color:var(--black);">🎉 Launch Promo</div>
       <div class="package-img">
-        <div class="quarter-circle"><div class="quarter-circle-inner"></div></div>
         <img src="https://images.booqablecdn.com/uploads/30a240e4a6318711ab69a343e822dee5/photo/photo/e1037648-d1da-4b2d-81c3-c37023b7b224/1720532099-478694364393536-0002-2519/JBL_PARTYBOX_STAGE_320_HERO_2_47988_x3.png"
           alt="LOUD Paket — 2x JBL PartyBox 320" loading="lazy">
       </div>
       <div class="package-body">
-        <div class="package-name">LOUD</div>
+        <div class="package-name">LOUD<button class="btn-book pkg-arrow" aria-label="Buchen" onclick="var b=document.querySelector('#bq-loud button,#bq-loud a');if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));"><span class="btn-arrow" aria-hidden="true">→</span></button></div>
         <div class="package-desc" data-i18n="pkg.loud.desc">Hauspartys &amp; Geburtstage bis 50 Personen — drinnen, wo die JBL Lichter für Stimmung sorgen</div>
         <ul class="package-features">
           <li>2× JBL PartyBox Stage 320 (je €35)</li>
@@ -271,25 +205,23 @@
         <div class="package-footer">
           <div class="package-price">
             €69
-            <span>statt <s>€88</s> · Du sparst €19</span>
+            <span>statt <s>€88</s></span>
           </div>
           <div class="booqable-product" id="bq-loud" data-id="loud-partybox-paket"
             style="position:fixed; top:-9999px; left:-9999px; width:120px; height:44px;"></div>
-          <button class="btn-book" onclick="var b=document.querySelector('#bq-loud button,#bq-loud a');if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));">Buchen →</button>
         </div>
       </div>
     </div>
 
     <!-- LOUDER -->
-    <div class="package-card featured">
-      <div class="featured-badge">Meistgebucht</div>
+    <div class="package-card featured pkg-side">
+        <div class="featured-badge">Meistgebucht</div>
       <div class="package-img">
-        <div class="quarter-circle"><div class="quarter-circle-inner"></div></div>
         <img src="https://images.booqablecdn.com/uploads/30a240e4a6318711ab69a343e822dee5/photo/photo/65b2450c-2c84-4583-8b37-8b9ca410c572/1727879373-611028577275545-0018-1047/upload.png"
           alt="LOUDER Paket — 2x Soundboks 4" loading="lazy">
       </div>
       <div class="package-body">
-        <div class="package-name">LOUDER</div>
+        <div class="package-name">LOUDER<button class="btn-book pkg-arrow" aria-label="Buchen" onclick="var b=document.querySelector('#bq-louder button,#bq-louder a');if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));"><span class="btn-arrow" aria-hidden="true">→</span></button></div>
         <div class="package-desc" data-i18n="pkg.louder.desc">Garten- &amp; Outdoor-Events bis 100 Personen — kein Strom nötig, überall einsetzbar</div>
         <ul class="package-features">
           <li>2× Soundboks 4 (je €49)</li>
@@ -301,61 +233,54 @@
         <div class="package-footer">
           <div class="package-price">
             €89
-            <span>statt <s>€116</s> · Du sparst €27</span>
+            <span>statt <s>€116</s></span>
           </div>
           <div class="booqable-product" id="bq-louder" data-id="louder-soundboks-paket"
             style="position:fixed; top:-9999px; left:-9999px; width:120px; height:44px;"></div>
-          <button class="btn-book" onclick="var b=document.querySelector('#bq-louder button,#bq-louder a');if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));">Buchen →</button>
         </div>
       </div>
     </div>
 
     <!-- ADD-ONS -->
-    <div class="package-card" style="display:flex; flex-direction:column;">
-      <div class="package-body" style="flex:1; display:flex; flex-direction:column;">
+    <div class="package-card pkg-addons" style="display:none"><!-- COLLAPSED: simplify review -->
+      <div class="package-body">
         <div class="package-name">Add-ons</div>
-        <div class="package-desc" style="margin-bottom:20px;">Direkt dazubuchen — Licht, Effekte &amp; Mikrofon</div>
-        <div style="display:flex; flex-direction:column; gap:10px; flex:1;">
+        <div class="package-desc">Direkt dazubuchen — Licht, Effekte &amp; Mikrofon</div>
+        <div class="addon-list">
 
           <!-- Laserbar tile -->
-          <div style="flex:1; display:flex; align-items:center; justify-content:space-between; gap:12px; background:#111; border:1px solid #222; border-radius:6px; padding:14px 16px; transition:transform 0.18s, border-color 0.18s; cursor:pointer;"
-            onmouseover="this.style.transform='scale(1.025)';this.style.borderColor='#444'" onmouseout="this.style.transform='scale(1)';this.style.borderColor='#222'">
+          <div class="addon-row">
             <div>
-              <div style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:16px; color:white; text-transform:uppercase; letter-spacing:0.03em;">Laserbar FX Pro</div>
+              <div class="addon-name" style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:16px; color:white; text-transform:uppercase; letter-spacing:0.03em;">Laserbar FX Pro<button class="btn-book addon-plus" aria-label="In den Warenkorb"
+                onclick="var b=document.querySelector('#bq-laserbar button,#bq-laserbar a');if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));"><span class="addon-plus-icon" aria-hidden="true"></span></button></div>
               <div style="font-size:11px; color:rgba(255,255,255,0.35); margin-top:3px;">RGB · Disco · Musik-Sync</div>
             </div>
             <div style="display:flex; align-items:center; gap:10px; flex-shrink:0;">
               <span style="font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:18px; color:var(--green);">€39</span>
-              <button class="btn-book" style="font-size:11px; padding:7px 12px; white-space:nowrap;"
-                onclick="var b=document.querySelector('#bq-laserbar button,#bq-laserbar a');if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));">+ Warenkorb</button>
             </div>
           </div>
 
           <!-- Nebelmaschine tile -->
-          <div style="flex:1; display:flex; align-items:center; justify-content:space-between; gap:12px; background:#111; border:1px solid #222; border-radius:6px; padding:14px 16px; transition:transform 0.18s, border-color 0.18s; cursor:pointer;"
-            onmouseover="this.style.transform='scale(1.025)';this.style.borderColor='#444'" onmouseout="this.style.transform='scale(1)';this.style.borderColor='#222'">
+          <div class="addon-row">
             <div>
-              <div style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:16px; color:white; text-transform:uppercase; letter-spacing:0.03em;">Nebelmaschine</div>
+              <div class="addon-name" style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:16px; color:white; text-transform:uppercase; letter-spacing:0.03em;">Nebelmaschine<button class="btn-book addon-plus" aria-label="In den Warenkorb"
+                onclick="var b=document.querySelector('#bq-nebel button,#bq-nebel a');if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));"><span class="addon-plus-icon" aria-hidden="true"></span></button></div>
               <div style="font-size:11px; color:rgba(255,255,255,0.35); margin-top:3px;">inkl. Flüssigkeit</div>
             </div>
             <div style="display:flex; align-items:center; gap:10px; flex-shrink:0;">
               <span style="font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:18px; color:var(--green);">€19</span>
-              <button class="btn-book" style="font-size:11px; padding:7px 12px; white-space:nowrap;"
-                onclick="var b=document.querySelector('#bq-nebel button,#bq-nebel a');if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));">+ Warenkorb</button>
             </div>
           </div>
 
           <!-- Funkmikrofon tile -->
-          <div style="flex:1; display:flex; align-items:center; justify-content:space-between; gap:12px; background:#111; border:1px solid #222; border-radius:6px; padding:14px 16px; transition:transform 0.18s, border-color 0.18s; cursor:pointer;"
-            onmouseover="this.style.transform='scale(1.025)';this.style.borderColor='#444'" onmouseout="this.style.transform='scale(1)';this.style.borderColor='#222'">
+          <div class="addon-row">
             <div>
-              <div style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:16px; color:white; text-transform:uppercase; letter-spacing:0.03em;">Funkmikrofon 2er</div>
+              <div class="addon-name" style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:16px; color:white; text-transform:uppercase; letter-spacing:0.03em;">Funkmikrofon 2er<button class="btn-book addon-plus" aria-label="In den Warenkorb"
+                onclick="var b=document.querySelector('#bq-mikro button,#bq-mikro a');if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));"><span class="addon-plus-icon" aria-hidden="true"></span></button></div>
               <div style="font-size:11px; color:rgba(255,255,255,0.35); margin-top:3px;">kabellos · Plug &amp; Play</div>
             </div>
             <div style="display:flex; align-items:center; gap:10px; flex-shrink:0;">
               <span style="font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:18px; color:var(--green);">€15</span>
-              <button class="btn-book" style="font-size:11px; padding:7px 12px; white-space:nowrap;"
-                onclick="var b=document.querySelector('#bq-mikro button,#bq-mikro a');if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));">+ Warenkorb</button>
             </div>
           </div>
 
@@ -372,9 +297,6 @@
      Horizontal; click-and-drag (mouse) or swipe (touch) to move (see main.js).
      Hidden sections inside (display:none) are skipped.
      ══════════════════════════ -->
-<div class="carousel" id="carousel" aria-roledescription="carousel">
-<div class="carousel-viewport">
-<div class="carousel-track">
 
 <!-- ══════════════════════════
      AKKU LAUTSPRECHER
@@ -599,17 +521,13 @@
   </a>
 </section>
 
-</div><!-- /.carousel-track -->
-<div class="carousel-dots" aria-label="Bereiche"></div>
-</div><!-- /.carousel-viewport -->
-</div><!-- /.carousel -->
 
 
 
 <!-- ══════════════════════════
      DELIVERY
      ══════════════════════════ -->
-<div class="delivery-section" id="delivery">
+<div class="delivery-section texture" id="delivery">
   <div class="delivery-content">
     <div class="section-label" data-i18n="del.label">Lieferung &amp; Aufbau</div>
     <h2 class="section-title" data-i18n="del.title">Wir kommen<br>zu dir.</h2>
@@ -957,7 +875,7 @@
 </div>
 
 
-<script src="assets/js/main.js?v=13"></script>
+<script src="assets/js/main.js?v=24"></script>
 <script src="https://a7e742e8-5031-409c-aeeb-15cd338c66c7.assets.booqable.com/v2/booqable.js"></script>
 </body>
 </html>
