@@ -2112,7 +2112,7 @@ section.slide {
   .delivery-coverage {
     display: grid;
     grid-template-columns: 1fr 2fr;   /* Delivery 1/3, Coverage 2/3 */
-    align-items: center;
+    align-items: start;               /* both columns anchored to the top */
   }
   .delivery-coverage .coverage-section { padding: 80px 48px; }   /* even sides: content sits in the middle of its column */
   .delivery-coverage .delivery-content { padding-right: 32px; }
