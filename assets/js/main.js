@@ -826,10 +826,10 @@ document.addEventListener('DOMContentLoaded', () => {
    The speaker sections (section.slide) rest at half their full height.
    Each grows downward from its bottom edge only: its top edge stays put.
    Its desired height is either full or resting, nothing in between:
-   full while that top edge is within a dead zone around a line 20% of
-   the way down the screen, resting otherwise. The dead zones
-   are shorter than the gap between sections, so only one section wants
-   to be full at a time.
+   full while that top edge is within its zone around a line 20% of
+   the way down the screen, resting otherwise. The zones sit back to
+   back, so as one section shrinks the next one grows: exactly one is
+   expanded at a time, like a file pulled out of a cabinet.
 
    The actual height eases toward the desired height every frame, so
    the size changes smoothly even with jumpy scrolling.
@@ -842,7 +842,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (slides.length < 2) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;  // keep full size
 
-  var HOLD = 0.39;                   // dead zone, as a share of the resting height (was 0.30, +30%)
+  // Each section's zone is one resting height long, so the zones tile with no
+  // gap: like files in a cabinet, exactly one is pulled out at a time.
   var TAU = 140;                     // ms: how quickly the size catches up with the desired size
   var MARK = 0.2;                    // reference line, as a share of the screen height from the top
   var MAX = 0, MIN = 0;
@@ -864,11 +865,12 @@ document.addEventListener('DOMContentLoaded', () => {
     apply();
   }
 
-  // d: how far the top of the screen is below slide i's resting top edge.
-  // Inside the dead zone (centred on d = 0) the section wants its full
-  // height, anywhere else its resting height; nothing in between.
+  // d: how far the reference line is below slide i's resting top edge.
+  // Inside its zone (centred on d = 0, half-open so neighbours never both
+  // match) the section wants its full height, anywhere else its resting
+  // height; nothing in between.
   function amount(d) {
-    return Math.abs(d) <= HOLD * MIN / 2 ? 1 : 0;
+    return d >= -MIN / 2 && d < MIN / 2 ? 1 : 0;
   }
 
   // the reference line: 20% of the way down the screen
