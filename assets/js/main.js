@@ -827,10 +827,11 @@ document.addEventListener('DOMContentLoaded', () => {
    Each grows downward from its bottom edge only: its top edge stays put.
    Its desired height is either full or resting, nothing in between:
    full while that top edge is within its zone around a line 20% of
-   the way down the screen, resting otherwise. Like files in a cabinet,
-   exactly one is always pulled out: the zones sit back to back, and
-   outside them the nearest section (first or last) stays out. So the
-   four always take the same total height and only trade shares of it.
+   the way down the screen, resting otherwise. The zones sit back to
+   back, so like files in a cabinet one is pulled out at a time; before
+   the first zone and after the last, none is and they share the space
+   evenly. Either way the four take the same total height and only trade
+   shares of it.
 
    The actual height eases toward the desired height every frame, so
    the size changes smoothly even with jumpy scrolling.
@@ -878,22 +879,24 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Which section is pulled out: the one whose zone holds the reference
-  // line. Zones are one resting height long, centred on each section's
-  // resting top edge. Above the first zone the first section stays out,
-  // below the last zone the last one does, so exactly one is always out
-  // and the four together always take the same height.
+  // line, or -1 above the first zone and below the last. Zones are one
+  // resting height long, centred on each section's resting top edge.
   function activeIndex() {
     var first = slides[0].getBoundingClientRect().top + window.scrollY;
     var d = screenTop() - first;
     var i = Math.floor((d + MIN / 2) / MIN);
-    return Math.max(0, Math.min(slides.length - 1, i));
+    return i >= 0 && i < slides.length ? i : -1;
   }
 
   // the reference line: 20% of the way down the screen
   function screenTop() {
     return window.scrollY + window.innerHeight * MARK;
   }
+  // The four always share the same total height (one full + the rest
+  // resting). With none pulled out they split it evenly; otherwise the
+  // pulled-out one takes its full height from the others.
   function desired(i, active) {
+    if (active < 0) return (MAX + MIN * (slides.length - 1)) / slides.length;
     return i === active ? MAX : MIN;
   }
 
