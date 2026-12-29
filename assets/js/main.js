@@ -851,8 +851,17 @@ document.addEventListener('DOMContentLoaded', () => {
   var current = slides.map(function () { return 0; });
   var raf = null, last = 0;
 
+  document.documentElement.classList.add('slides-anim');
+  var openIdx = -1;
+  function markOpen(a) {
+    if (a === openIdx) return;
+    openIdx = a;
+    slides.forEach(function (s, i) { s.classList.toggle('is-open', i === a); });
+  }
+
   function measure() {
-    slides.forEach(function (s) { s.style.height = ''; });
+    slides.forEach(function (s) { s.style.height = ''; s.classList.remove('is-open'); });   // measure the text collapsed
+    openIdx = -1;
     MAX = slides[0].offsetHeight;                       // the CSS height: the full size
     var need = 0;                                       // never smaller than the text needs
     slides.forEach(function (s) {
@@ -863,6 +872,7 @@ document.addEventListener('DOMContentLoaded', () => {
     var rest = parseFloat(getComputedStyle(slides[0]).getPropertyValue('--slide-rest'));
     MIN = Math.max(rest > 0 ? rest : Math.round(MAX / 2), need);
     var a = activeIndex();
+    markOpen(a);
     current = slides.map(function (_, i) { return desired(i, a); });   // start settled, no animation on load
     apply();
   }
@@ -897,6 +907,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // every section eases at the same rate, so what one gives up the other
     // takes and the combined height stays constant
     var k = 1 - Math.exp(-dt / TAU), moving = false, a = activeIndex();
+    markOpen(a);
     slides.forEach(function (_, i) {
       var target = desired(i, a), diff = target - current[i];
       if (Math.abs(diff) < 0.3) { current[i] = target; return; }

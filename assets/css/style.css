@@ -2128,3 +2128,26 @@ section.slide {
   .delivery-coverage .delivery-content { padding-right: 32px; }
   .delivery-coverage .delivery-price-divider { display: none; }   /* prices stack in the narrow column */
 }
+
+/* ══════════════════════════
+   SLIDES — collapsed sections show only their title
+   Only while the grow animation runs (main.js adds .slides-anim to the
+   root); without it, or with reduced motion, everything stays visible.
+   The label and description fold away and fade out at rest, and fold
+   open and fade in on the expanded section.
+   ══════════════════════════ */
+.slides-anim .slide-link .section-label,
+.slides-anim .slide-link .slide-desc {
+  overflow: hidden;
+  transition: max-height 0.45s ease, opacity 0.45s ease, margin 0.45s ease;
+}
+.slides-anim .slide-link .section-label { max-height: 40px; }
+.slides-anim .slide-link .slide-desc { max-height: 160px; }
+.slides-anim .slide-link .slide-title { transition: margin 0.45s ease; }
+.slides-anim section.slide:not(.is-open) .slide-link .section-label,
+.slides-anim section.slide:not(.is-open) .slide-link .slide-desc {
+  max-height: 0;
+  opacity: 0;
+  margin: 0;
+}
+.slides-anim section.slide:not(.is-open) .slide-link .slide-title { margin-bottom: 0; }
