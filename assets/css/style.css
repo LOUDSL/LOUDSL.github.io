@@ -1346,13 +1346,6 @@ section { padding: 80px 48px; }
 @media (max-width: 600px) {
   .coverage-map { height: 260px; }
 }
-/* Touch devices: no filter or mask on the embed. Phone browsers drew the
-   filtered cross-site map at 1/devicePixelRatio of its frame (a small
-   patch in the corner), so phones get Google's normal light map. */
-@media (hover: none) and (pointer: coarse) {
-  .coverage-map { -webkit-mask-image: none; isolation: auto; }
-  .coverage-map iframe { filter: none; }
-}
 
 .coverage-tags {
   display: flex;
