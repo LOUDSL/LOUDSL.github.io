@@ -2005,8 +2005,8 @@ section.slide {
   max-width: 400px;
 }
 @media (max-width: 768px) {
-  section.slide { padding: 0; }
-  .slide-link { padding: 56px 24px 72px; }
+  section.slide { padding: 0; height: 480px; }   /* 686px -30%; rests at half (240px) */
+  .slide-link { padding: 16px 24px; }           /* small vertical padding so the text fits at rest */
 }
 
 /* ══════════════════════════
