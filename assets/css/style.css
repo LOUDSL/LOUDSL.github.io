@@ -2069,3 +2069,36 @@ section.slide {
     margin-top: 24px;
   }
 }
+
+/* ══════════════════════════
+   REVIEWS — mobile carousel (<=900px, built by main.js)
+   Reviews are packed into full-width slots as tall as the tallest single
+   review; shorter ones share a slot. The strip pans slowly on its own.
+   ══════════════════════════ */
+.rev-carousel { display: none; }
+@media (max-width: 900px) {
+  .reviews-section.has-rev-carousel .reviews-grid,
+  .reviews-section.has-rev-carousel .reviews-secondary { display: none; }
+  .rev-carousel {
+    display: flex;
+    gap: 40px;                    /* = both side paddings: next slot starts off-screen */
+    overflow-x: auto;
+    margin: 0 -20px;
+    padding: 0 20px;
+    scroll-padding: 0 20px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .rev-carousel::-webkit-scrollbar { display: none; }
+  .rev-carousel.is-auto { scroll-snap-type: none; }   /* let the slow pan run between slots */
+  .rev-slot {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+  }
+  .rev-slot > * { margin: 0; flex: 1 1 auto; }   /* cards stretch so every slot has the same outer edges */
+}
