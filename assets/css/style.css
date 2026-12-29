@@ -2151,3 +2151,5 @@ section.slide {
   margin: 0;
 }
 .slides-anim section.slide:not(.is-open) .slide-link .slide-title { margin-bottom: 0; }
+.slides-anim .slide-link .slide-arrow { transition: opacity 0.45s ease, transform 0.2s; }   /* keeps the hover nudge speed */
+.slides-anim section.slide:not(.is-open) .slide-link .slide-arrow { opacity: 0; }
