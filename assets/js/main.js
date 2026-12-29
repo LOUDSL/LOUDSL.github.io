@@ -819,3 +819,74 @@ document.addEventListener('DOMContentLoaded', () => {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (strip) build(); });
   sync();
 })();
+
+
+/* ══════════════════════════
+   SLIDES — grow as their top edge nears the centre of the screen
+   The speaker sections (section.slide) rest at half their full height.
+   Each grows downward from its bottom edge only: its top edge stays put.
+   How much it grows depends on how close that top edge is to the middle
+   of the screen; it holds its full height through a dead zone around the
+   middle, then shrinks back. Only one section is off its resting size at
+   a time: each one's stretch of scrolling ends where the next one's
+   starts.
+
+   The top edge is measured at its resting position (sections above are
+   always back at rest by then), so a growing section can't change its
+   own measurement.
+   ══════════════════════════ */
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('section.slide'));
+  if (slides.length < 2) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;  // keep full size
+
+  var GROW = 0.35, HOLD = 0.30;      // shares of each section's stretch (shrink = GROW)
+  var MAX = 0, MIN = 0, raf = null;
+
+  function measure() {
+    slides.forEach(function (s) { s.style.height = ''; });
+    MAX = slides[0].offsetHeight;                       // the CSS height: the full size
+    var need = 0;                                       // never smaller than the text needs
+    slides.forEach(function (s) {
+      var link = s.querySelector('.slide-link');
+      if (link) need = Math.max(need, link.offsetHeight);
+    });
+    MIN = Math.max(Math.round(MAX / 2), need);
+    update();
+  }
+
+  function ease(x) { return x * x * (3 - 2 * x); }        // smoothstep
+
+  // d: how far the screen centre is below slide i's resting top edge.
+  // The stretch is one resting height long (MIN), centred on d = 0, so
+  // neighbouring stretches touch but never overlap.
+  function amount(d) {
+    var W = MIN, G = GROW * W, H = HOLD * W;
+    var u = d + W / 2;
+    if (u <= 0 || u >= W) return 0;
+    if (u < G) return ease(u / G);
+    if (u <= G + H) return 1;
+    return 1 - ease((u - G - H) / G);
+  }
+
+  function update() {
+    raf = null;
+    var top = slides[0].getBoundingClientRect().top + window.scrollY;
+    var centre = window.scrollY + window.innerHeight / 2 - top;   // screen centre, from the first section's top
+    slides.forEach(function (el, i) {
+      el.style.height = (MIN + (MAX - MIN) * amount(centre - i * MIN)).toFixed(1) + 'px';
+    });
+  }
+  function request() { if (!raf) raf = requestAnimationFrame(update); }
+
+  window.addEventListener('scroll', request, { passive: true });
+  var lastW = window.innerWidth, t = null;
+  window.addEventListener('resize', function () {
+    if (window.innerWidth === lastW) { request(); return; }   // mobile URL bar: just re-run
+    lastW = window.innerWidth;
+    clearTimeout(t);
+    t = setTimeout(measure, 150);
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  measure();
+})();

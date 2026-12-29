@@ -1974,7 +1974,7 @@ section.slide {
   z-index: 1;
   display: block;
   text-decoration: none;
-  padding: 72px 56px;
+  padding: 24px 56px;   /* the section centres it; small vertical padding lets it rest at half height */
   max-width: 580px;
 }
 .slide-link .section-label { margin-bottom: 16px; color: var(--green); }
