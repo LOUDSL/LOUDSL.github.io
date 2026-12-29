@@ -739,36 +739,37 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /* ══════════════════════════
    REVIEWS — mobile carousel
-   At <=900px the review cards and mini reviews move into a horizontal
-   strip of full-width slots. Every slot is as tall as the tallest single
-   review; shorter reviews are stacked into one slot while they fit.
-   Two seconds after the strip comes into view it starts panning slowly
-   and loops. Sideways input (swipe, trackpad) stops the pan and restarts
-   the two-second wait; vertical scrolling does not. Above 900px the
+   At <=900px the review cards and mini reviews move into a swipeable
+   strip of slots, each slightly narrower than the screen so the next one
+   peeks in. Every slot is as tall as the tallest single review; shorter
+   reviews are stacked into one slot while they fit. Above 900px the
    reviews go back to their grid.
    ══════════════════════════ */
 (function () {
   var section = document.getElementById('reviews');
   if (!section) return;
   var grid = section.querySelector('.reviews-grid');
-  var secondary = section.querySelector('.reviews-secondary');
   if (!grid) return;
   var items = Array.prototype.slice.call(section.querySelectorAll('.review-card, .review-mini'));
   if (items.length < 2) return;
   var homes = items.map(function (el) { return { el: el, parent: el.parentNode, next: el.nextSibling }; });
   var mq = window.matchMedia('(max-width: 900px)');
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var SPEED_PX_PER_S = 22, DELAY_MS = 2000, GAP = 12;
-
-  var strip = null, setWidth = 0, built = false;
-  var inView = false, running = false, timer = null, raf = null, last = 0, pos = 0, expected = -1;
+  var GAP = 12;
+  var strip = null;
 
   function restoreHomes() {
-    // put every review back where it came from (in reverse so siblings exist)
     for (var i = homes.length - 1; i >= 0; i--) {
       var h = homes[i];
       h.parent.insertBefore(h.el, h.next && h.next.parentNode === h.parent ? h.next : null);
     }
+  }
+
+  function teardown() {
+    if (!strip) return;
+    restoreHomes();
+    strip.parentNode.removeChild(strip);
+    strip = null;
+    section.classList.remove('has-rev-carousel');
   }
 
   function build() {
@@ -785,134 +786,29 @@ document.addEventListener('DOMContentLoaded', () => {
     strip.appendChild(probe);
     var heights = items.map(function (el) {
       probe.appendChild(el);
-      var hgt = el.getBoundingClientRect().height;
-      return hgt;
+      return el.getBoundingClientRect().height;
     });
     var slotH = Math.max.apply(null, heights);
     strip.removeChild(probe);
 
     // greedy packing in original order
-    var slots = [], cur = null, used = 0;
+    var cur = null, used = 0;
     items.forEach(function (el, i) {
       var need = heights[i] + (cur && cur.childNodes.length ? GAP : 0);
       if (!cur || used + need > slotH + 0.5) {
         cur = document.createElement('div');
         cur.className = 'rev-slot';
         cur.style.height = slotH + 'px';
-        slots.push(cur);
+        strip.appendChild(cur);
         used = heights[i];
       } else {
         used += need;
       }
       cur.appendChild(el);
     });
-    slots.forEach(function (s) { strip.appendChild(s); });
-
-    // one inert copy of the set so the pan can loop seamlessly
-    slots.forEach(function (s) {
-      var c = s.cloneNode(true);
-      c.setAttribute('aria-hidden', 'true');
-      c.classList.add('is-copy');
-      Array.prototype.forEach.call(c.querySelectorAll('a, button, [tabindex]'), function (n) { n.tabIndex = -1; });
-      strip.appendChild(c);
-    });
-    setWidth = slots[0].offsetWidth * slots.length + 40 * slots.length;
-
-    bindInput();
-    observe();
-    built = true;
   }
 
-  function teardown() {
-    stop();
-    if (io) { io.disconnect(); io = null; }
-    if (strip) {
-      restoreHomes();
-      strip.parentNode.removeChild(strip);
-      strip = null;
-    }
-    section.classList.remove('has-rev-carousel');
-    built = false;
-  }
-
-  // ── auto pan ──
-  function frame(t) {
-    if (!running) return;
-    var dt = last ? (t - last) / 1000 : 0;
-    last = t;
-    pos += SPEED_PX_PER_S * dt;
-    if (pos >= setWidth) pos -= setWidth;
-    expected = Math.round(pos);
-    strip.scrollLeft = expected;
-    raf = requestAnimationFrame(frame);
-  }
-  function start() {
-    if (running || reduceMotion || !strip || !inView) return;
-    running = true;
-    last = 0;
-    pos = strip.scrollLeft;
-    if (pos >= setWidth) pos -= setWidth;
-    strip.classList.add('is-auto');
-    raf = requestAnimationFrame(frame);
-  }
-  function stop() {
-    running = false;
-    clearTimeout(timer);
-    if (raf) cancelAnimationFrame(raf);
-    raf = null;
-    if (strip) strip.classList.remove('is-auto');
-  }
-  function scheduleStart() {
-    clearTimeout(timer);
-    if (reduceMotion || !inView) return;
-    timer = setTimeout(start, DELAY_MS);
-  }
-  function horizontalInput() {
-    stop();
-    scheduleStart();   // restart the two-second wait from now
-  }
-
-  // ── input ──
-  function bindInput() {
-    var touch = null;
-    strip.addEventListener('touchstart', function (e) {
-      touch = { x: e.touches[0].clientX, y: e.touches[0].clientY, horiz: false };
-    }, { passive: true });
-    strip.addEventListener('touchmove', function (e) {
-      if (!touch) return;
-      var dx = e.touches[0].clientX - touch.x, dy = e.touches[0].clientY - touch.y;
-      if (touch.horiz || (Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy))) {
-        touch.horiz = true;
-        horizontalInput();
-      }
-    }, { passive: true });
-    strip.addEventListener('touchend', function () {
-      if (touch && touch.horiz) horizontalInput();
-      touch = null;
-    }, { passive: true });
-    strip.addEventListener('wheel', function (e) {
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) horizontalInput();
-    }, { passive: true });
-    // any scroll we didn't cause (momentum, snap, keyboard) also counts
-    strip.addEventListener('scroll', function () {
-      if (running && Math.abs(strip.scrollLeft - expected) > 2) horizontalInput();
-      else if (!running) scheduleStart();
-    }, { passive: true });
-  }
-
-  var io = null;
-  function observe() {
-    if (!('IntersectionObserver' in window)) { inView = true; scheduleStart(); return; }
-    io = new IntersectionObserver(function (entries) {
-      inView = entries[0].isIntersecting;
-      if (inView) scheduleStart(); else stop();
-    }, { threshold: 0.5 });
-    io.observe(strip);
-  }
-
-  function sync() {
-    if (mq.matches) build(); else if (built) teardown();
-  }
+  function sync() { if (mq.matches) build(); else teardown(); }
   var lastW = window.innerWidth, rT = null;
   window.addEventListener('resize', function () {
     if (window.innerWidth === lastW) return;     // ignore mobile URL-bar height changes
@@ -920,6 +816,6 @@ document.addEventListener('DOMContentLoaded', () => {
     clearTimeout(rT);
     rT = setTimeout(sync, 200);
   });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (built) build(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (strip) build(); });
   sync();
 })();

@@ -2072,8 +2072,9 @@ section.slide {
 
 /* ══════════════════════════
    REVIEWS — mobile carousel (<=900px, built by main.js)
-   Reviews are packed into full-width slots as tall as the tallest single
-   review; shorter ones share a slot. The strip pans slowly on its own.
+   Reviews are packed into slots as tall as the tallest single review;
+   shorter ones share a slot. Slots are a little narrower than the
+   screen so the next one always peeks in.
    ══════════════════════════ */
 .rev-carousel { display: none; }
 @media (max-width: 900px) {
@@ -2081,7 +2082,7 @@ section.slide {
   .reviews-section.has-rev-carousel .reviews-secondary { display: none; }
   .rev-carousel {
     display: flex;
-    gap: 40px;                    /* = both side paddings: next slot starts off-screen */
+    gap: 12px;
     overflow-x: auto;
     margin: 0 -20px;
     padding: 0 20px;
@@ -2091,9 +2092,8 @@ section.slide {
     overscroll-behavior-x: contain;
   }
   .rev-carousel::-webkit-scrollbar { display: none; }
-  .rev-carousel.is-auto { scroll-snap-type: none; }   /* let the slow pan run between slots */
   .rev-slot {
-    flex: 0 0 100%;
+    flex: 0 0 86%;               /* the next slot peeks in on the right */
     scroll-snap-align: start;
     display: flex;
     flex-direction: column;
