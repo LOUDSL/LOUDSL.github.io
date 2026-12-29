@@ -1966,15 +1966,14 @@ section.slide {
   align-items: center;
   padding: 0;
 }
-/* The photo is always laid out at the section's full height and centred,
-   so the grow / shrink animation reveals more or less of it without
-   scaling it. */
+/* The photo is always laid out at the section's full height and pinned
+   to its top edge, so as the section grows downward more of the photo is
+   revealed while the photo itself stays still. */
 .slide-bg {
   position: absolute;
   left: 0; right: 0;
-  top: 50%;
+  top: 0;
   height: var(--slide-full, 686px);
-  transform: translateY(-50%);
   z-index: 0;
 }
 .slide-bg img { width: 100%; height: 100%; object-fit: cover; }
