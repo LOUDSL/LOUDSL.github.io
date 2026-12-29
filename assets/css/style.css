@@ -1966,7 +1966,16 @@ section.slide {
   align-items: center;
   padding: 0;
 }
-.slide-bg { position: absolute; inset: 0; z-index: 0; }
+/* The photo is always laid out at the section's full height and pinned
+   to its top edge, so as the section grows downward more of the photo is
+   revealed while the photo itself stays still. */
+.slide-bg {
+  position: absolute;
+  left: 0; right: 0;
+  top: 0;
+  height: var(--slide-full, 686px);
+  z-index: 0;
+}
 .slide-bg img { width: 100%; height: 100%; object-fit: cover; }
 .slide-fade { position: absolute; inset: 0; }
 .slide-link {
@@ -1974,7 +1983,7 @@ section.slide {
   z-index: 1;
   display: block;
   text-decoration: none;
-  padding: 72px 56px;
+  padding: 24px 56px;   /* the section centres it; small vertical padding lets it rest at half height */
   max-width: 580px;
 }
 .slide-link .section-label { margin-bottom: 16px; color: var(--green); }
@@ -2005,8 +2014,9 @@ section.slide {
   max-width: 400px;
 }
 @media (max-width: 768px) {
-  section.slide { padding: 0; }
-  .slide-link { padding: 56px 24px 72px; }
+  section.slide { padding: 0; height: 384px; --slide-full: 384px; --slide-rest: 192px; }   /* full 384px; resting 240px -20% */
+  .slide-link { padding: 0 24px; }              /* no vertical padding so the text fits at rest */
+  .slide-link .section-label { margin-bottom: 12px; }
 }
 
 /* ══════════════════════════
@@ -2118,3 +2128,28 @@ section.slide {
   .delivery-coverage .delivery-content { padding-right: 32px; }
   .delivery-coverage .delivery-price-divider { display: none; }   /* prices stack in the narrow column */
 }
+
+/* ══════════════════════════
+   SLIDES — collapsed sections show only their title
+   Only while the grow animation runs (main.js adds .slides-anim to the
+   root); without it, or with reduced motion, everything stays visible.
+   The label and description fold away and fade out at rest, and fold
+   open and fade in on the expanded section.
+   ══════════════════════════ */
+.slides-anim .slide-link .section-label,
+.slides-anim .slide-link .slide-desc {
+  overflow: hidden;
+  transition: max-height 0.45s ease, opacity 0.45s ease, margin 0.45s ease;
+}
+.slides-anim .slide-link .section-label { max-height: 40px; }
+.slides-anim .slide-link .slide-desc { max-height: 160px; }
+.slides-anim .slide-link .slide-title { transition: margin 0.45s ease; }
+.slides-anim section.slide:not(.is-open) .slide-link .section-label,
+.slides-anim section.slide:not(.is-open) .slide-link .slide-desc {
+  max-height: 0;
+  opacity: 0;
+  margin: 0;
+}
+.slides-anim section.slide:not(.is-open) .slide-link .slide-title { margin-bottom: 0; }
+.slides-anim .slide-link .slide-arrow { transition: opacity 0.45s ease, transform 0.2s; }   /* keeps the hover nudge speed */
+.slides-anim section.slide:not(.is-open) .slide-link .slide-arrow { opacity: 0; }
