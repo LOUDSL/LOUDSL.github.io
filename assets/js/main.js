@@ -822,12 +822,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 /* ══════════════════════════
-   SLIDES — grow as their top edge nears the top of the screen
+   SLIDES — grow as their top edge nears a line 20% down the screen
    The speaker sections (section.slide) rest at half their full height.
    Each grows downward from its bottom edge only: its top edge stays put.
    Its desired height is either full or resting, nothing in between:
-   full while that top edge is within a dead zone around the top of the
-   screen (just under the fixed nav), resting otherwise. The dead zones
+   full while that top edge is within a dead zone around a line 20% of
+   the way down the screen, resting otherwise. The dead zones
    are shorter than the gap between sections, so only one section wants
    to be full at a time.
 
@@ -844,7 +844,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   var HOLD = 0.39;                   // dead zone, as a share of the resting height (was 0.30, +30%)
   var TAU = 140;                     // ms: how quickly the size catches up with the desired size
-  var nav = document.querySelector('nav');
+  var MARK = 0.2;                    // reference line, as a share of the screen height from the top
   var MAX = 0, MIN = 0;
   var current = slides.map(function () { return 0; });
   var raf = null, last = 0;
@@ -869,9 +869,9 @@ document.addEventListener('DOMContentLoaded', () => {
     return Math.abs(d) <= HOLD * MIN / 2 ? 1 : 0;
   }
 
+  // the reference line: 20% of the way down the screen
   function screenTop() {
-    var off = nav ? Math.max(0, nav.getBoundingClientRect().bottom) : 0;
-    return window.scrollY + off;
+    return window.scrollY + window.innerHeight * MARK;
   }
   function desired(i) {
     var first = slides[0].getBoundingClientRect().top + window.scrollY;
