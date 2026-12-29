@@ -1571,9 +1571,9 @@ footer {
 .texture .faq-q .faq-toggle { background: var(--green); color: var(--black); }
 
 /* Coverage on dark texture */
-.coverage-section.texture .section-title { color: #fff; }
-.coverage-section.texture p { color: rgba(255,255,255,0.6); }
-.coverage-section.texture .coverage-tag {
+.delivery-coverage .coverage-section .section-title { color: #fff; }
+.delivery-coverage .coverage-section p { color: rgba(255,255,255,0.6); }
+.delivery-coverage .coverage-tag {
   background: rgba(255,255,255,0.06);
   border: 1px solid rgba(255,255,255,0.12);
   color: rgba(255,255,255,0.85);
@@ -2101,4 +2101,19 @@ section.slide {
     gap: 12px;
   }
   .rev-slot > * { margin: 0; flex: 1 1 auto; }   /* cards stretch so every slot has the same outer edges */
+}
+
+/* ══════════════════════════
+   DELIVERY + COVERAGE — one textured band; side by side on desktop
+   ══════════════════════════ */
+.delivery-coverage .delivery-section,
+.delivery-coverage .coverage-section { background: transparent; }
+@media (min-width: 901px) {
+  .delivery-coverage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  .delivery-coverage .coverage-section { padding: 80px 64px 80px 32px; }
+  .delivery-coverage .delivery-content { padding-right: 32px; }
 }
