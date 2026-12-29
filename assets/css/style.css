@@ -2014,8 +2014,9 @@ section.slide {
   max-width: 400px;
 }
 @media (max-width: 768px) {
-  section.slide { padding: 0; height: 384px; --slide-full: 384px; --slide-rest: 240px; }   /* full: 480px -20%; resting stays 240px */
-  .slide-link { padding: 16px 24px; }           /* small vertical padding so the text fits at rest */
+  section.slide { padding: 0; height: 384px; --slide-full: 384px; --slide-rest: 192px; }   /* full 384px; resting 240px -20% */
+  .slide-link { padding: 0 24px; }              /* no vertical padding so the text fits at rest */
+  .slide-link .section-label { margin-bottom: 12px; }
 }
 
 /* ══════════════════════════
