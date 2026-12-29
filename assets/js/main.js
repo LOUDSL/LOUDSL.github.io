@@ -857,7 +857,9 @@ document.addEventListener('DOMContentLoaded', () => {
       var link = s.querySelector('.slide-link');
       if (link) need = Math.max(need, link.offsetHeight);
     });
-    MIN = Math.max(Math.round(MAX / 2), need);
+    // resting size: --slide-rest if the CSS sets one (mobile), else half the full height
+    var rest = parseFloat(getComputedStyle(slides[0]).getPropertyValue('--slide-rest'));
+    MIN = Math.max(rest > 0 ? rest : Math.round(MAX / 2), need);
     current = slides.map(function (_, i) { return desired(i); });   // start settled, no animation on load
     apply();
   }
