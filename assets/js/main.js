@@ -825,11 +825,11 @@ document.addEventListener('DOMContentLoaded', () => {
    SLIDES — grow as their top edge nears the top of the screen
    The speaker sections (section.slide) rest at half their full height.
    Each grows downward from its bottom edge only: its top edge stays put.
-   Its desired height depends on how close that top edge is to the top
-   of the screen (just under the fixed nav): full height through a dead
-   zone around it, easing back to rest either side. Each section's
-   stretch of scrolling ends where the next one's starts, so only one
-   wants to be off its resting size at a time.
+   Its desired height is either full or resting, nothing in between:
+   full while that top edge is within a dead zone around the top of the
+   screen (just under the fixed nav), resting otherwise. The dead zones
+   are shorter than the gap between sections, so only one section wants
+   to be full at a time.
 
    The actual height eases toward the desired height every frame, so
    the size changes smoothly even with jumpy scrolling.
@@ -842,7 +842,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (slides.length < 2) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;  // keep full size
 
-  var GROW = 0.35, HOLD = 0.30;      // shares of each section's stretch (shrink = GROW)
+  var HOLD = 0.39;                   // dead zone, as a share of the resting height (was 0.30, +30%)
   var TAU = 140;                     // ms: how quickly the size catches up with the desired size
   var nav = document.querySelector('nav');
   var MAX = 0, MIN = 0;
@@ -862,17 +862,11 @@ document.addEventListener('DOMContentLoaded', () => {
     apply();
   }
 
-  function ease(x) { return x * x * (3 - 2 * x); }        // smoothstep
-
   // d: how far the top of the screen is below slide i's resting top edge.
-  // The stretch is one resting height long (MIN), centred on d = 0.
+  // Inside the dead zone (centred on d = 0) the section wants its full
+  // height, anywhere else its resting height; nothing in between.
   function amount(d) {
-    var W = MIN, G = GROW * W, H = HOLD * W;
-    var u = d + W / 2;
-    if (u <= 0 || u >= W) return 0;
-    if (u < G) return ease(u / G);
-    if (u <= G + H) return 1;
-    return 1 - ease((u - G - H) / G);
+    return Math.abs(d) <= HOLD * MIN / 2 ? 1 : 0;
   }
 
   function screenTop() {
