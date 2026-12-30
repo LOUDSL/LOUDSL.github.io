@@ -2130,26 +2130,47 @@ section.slide {
 }
 
 /* ══════════════════════════
-   SLIDES — collapsed sections show only their title
-   Only while the grow animation runs (main.js adds .slides-anim to the
-   root); without it, or with reduced motion, everything stays visible.
-   The label and description fold away and fade out at rest, and fold
-   open and fade in on the expanded section.
+   SLIDES — file-cabinet stack (only while main.js adds .slides-anim)
+   Every section keeps its full height and is stacked absolutely in a
+   container of constant height; each later section slides over the one
+   above it. The script only moves them with transforms, so scrolling
+   never triggers layout. Without the class (no JS, reduced motion) the
+   sections simply stack at full size.
    ══════════════════════════ */
-.slides-anim .slide-link .section-label,
-.slides-anim .slide-link .slide-desc {
+.slides-anim .slides-stack {
+  position: relative;
   overflow: hidden;
-  transition: max-height 0.45s ease, opacity 0.45s ease, margin 0.45s ease;
+  contain: layout paint;
 }
-.slides-anim .slide-link .section-label { max-height: 40px; }
-.slides-anim .slide-link .slide-desc { max-height: 160px; }
-.slides-anim .slide-link .slide-title { transition: margin 0.45s ease; }
-.slides-anim section.slide:not(.is-open) .slide-link .section-label,
-.slides-anim section.slide:not(.is-open) .slide-link .slide-desc {
-  max-height: 0;
-  opacity: 0;
-  margin: 0;
+.slides-anim .slides-stack > section.slide {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  will-change: transform;
+  backface-visibility: hidden;
 }
-.slides-anim section.slide:not(.is-open) .slide-link .slide-title { margin-bottom: 0; }
-.slides-anim .slide-link .slide-arrow { transition: opacity 0.45s ease, transform 0.2s; }   /* keeps the hover nudge speed */
-.slides-anim section.slide:not(.is-open) .slide-link .slide-arrow { opacity: 0; }
+.slides-anim .slides-stack .slide-link { will-change: transform; }
+
+/* Collapsed sections show only their title. The label and description sit
+   outside the flow (above and below the title), so fading them costs no
+   layout: opacity and a small slide only. */
+.slides-anim .slides-stack .slide-link { padding-top: 0; padding-bottom: 0; }
+.slides-anim .slides-stack .slide-title { margin: 0; }
+.slides-anim .slides-stack .slide-link .section-label,
+.slides-anim .slides-stack .slide-link .slide-desc {
+  position: absolute;
+  left: 56px;
+  right: 56px;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.slides-anim .slides-stack .slide-link .section-label { bottom: 100%; margin: 0 0 16px; }
+.slides-anim .slides-stack .slide-link .slide-desc { top: 100%; margin: 16px 0 0; }
+@media (max-width: 768px) {
+  .slides-anim .slides-stack .slide-link .section-label,
+  .slides-anim .slides-stack .slide-link .slide-desc { left: 24px; right: 24px; }
+  .slides-anim .slides-stack .slide-link .section-label { margin-bottom: 12px; }
+  .slides-anim .slides-stack .slide-link .slide-desc { margin-top: 12px; }
+}
+.slides-anim .slides-stack .slide-link .slide-arrow { transition: opacity 0.45s ease, transform 0.2s; }
+.slides-anim .slides-stack section.slide:not(.is-open) .section-label { opacity: 0; transform: translateY(8px); }
+.slides-anim .slides-stack section.slide:not(.is-open) .slide-desc { opacity: 0; transform: translateY(-8px); }
+.slides-anim .slides-stack section.slide:not(.is-open) .slide-arrow { opacity: 0; }

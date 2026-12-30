@@ -822,101 +822,99 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 /* ══════════════════════════
-   SLIDES — grow as their top edge nears a line 20% down the screen
-   The speaker sections (section.slide) rest at half their full height.
-   Each grows downward from its bottom edge only: its top edge stays put.
-   Its desired height is either full or resting, nothing in between:
-   full while that top edge is within its zone around a line 20% of
-   the way down the screen, resting otherwise. The zones sit back to
-   back, so like files in a cabinet one is pulled out at a time; before
-   the first zone and after the last, none is and they share the space
-   evenly. Either way the four take the same total height and only trade
-   shares of it.
+   SLIDES — file cabinet
+   The four speaker sections share a constant total height: one section is
+   "pulled out" to its full height while the others rest at a smaller
+   size, like files in a cabinet. Which one is pulled out depends on which
+   section's resting top edge is nearest a line 20% down the screen (zones
+   back to back); before the first and after the last, they share the
+   space evenly. Shares ease toward their targets at the same rate, so the
+   total never changes.
 
-   The actual height eases toward the desired height every frame, so
-   the size changes smoothly even with jumpy scrolling.
-   The top edge is measured at its resting position (sections above are
-   back at rest by then), so a growing section can't change its own
-   measurement.
+   Performance: nothing is resized. Every section keeps its full height
+   and sits absolutely in a fixed-height container; the script only sets
+   transforms (each section's offset, and its text's vertical centring),
+   so a frame is compositor work with no layout or forced reflow. All
+   measurements are cached and only redone on resize.
    ══════════════════════════ */
 (function () {
-  var slides = Array.prototype.slice.call(document.querySelectorAll('section.slide'));
+  var stack = document.querySelector('.slides-stack');
+  var slides = stack ? Array.prototype.slice.call(stack.querySelectorAll(':scope > section.slide')) : [];
   if (slides.length < 2) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;  // keep full size
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;  // keep full size, stacked normally
 
-  // Each section's zone is one resting height long, so the zones tile with no
-  // gap: like files in a cabinet, exactly one is pulled out at a time.
-  var TAU = 140;                     // ms: how quickly the size catches up with the desired size
   var MARK = 0.2;                    // reference line, as a share of the screen height from the top
-  var MAX = 0, MIN = 0;
-  var current = slides.map(function () { return 0; });
-  var raf = null, last = 0;
+  var TAU = 140;                     // ms: how quickly shares catch up with their targets
+  var root = document.documentElement;
+  var links = slides.map(function (s) { return s.querySelector('.slide-link'); });
+  var n = slides.length;
+  var MAX = 0, MIN = 0, EVEN = 0, stackTop = 0, vh = 0;
+  var current = [], shown = [];
+  var openIdx = -1, raf = null, last = 0;
 
-  document.documentElement.classList.add('slides-anim');
-  var openIdx = -1;
+  root.classList.add('slides-anim');
+
+  function measure() {
+    MAX = slides[0].offsetHeight;                       // full height (from CSS)
+    var rest = parseFloat(getComputedStyle(slides[0]).getPropertyValue('--slide-rest'));
+    var need = 0;                                       // never smaller than a title needs
+    links.forEach(function (l) { if (l) need = Math.max(need, l.offsetHeight); });
+    MIN = Math.max(rest > 0 ? rest : Math.round(MAX / 2), need);
+    EVEN = (MAX + MIN * (n - 1)) / n;
+    stack.style.height = (MAX + MIN * (n - 1)) + 'px';   // the constant total
+    stackTop = stack.getBoundingClientRect().top + window.scrollY;
+    vh = window.innerHeight;
+    var a = activeIndex(window.scrollY);
+    current = slides.map(function (_, i) { return target(i, a); });   // start settled
+    shown = [];
+    markOpen(a);
+    apply();
+  }
+
+  // the section whose zone holds the reference line, or -1 outside them
+  function activeIndex(scrollY) {
+    var d = scrollY + vh * MARK - stackTop;
+    var i = Math.floor((d + MIN / 2) / MIN);
+    return i >= 0 && i < n ? i : -1;
+  }
+  function target(i, a) { return a < 0 ? EVEN : (i === a ? MAX : MIN); }
+
   function markOpen(a) {
     if (a === openIdx) return;
     openIdx = a;
     slides.forEach(function (s, i) { s.classList.toggle('is-open', i === a); });
   }
 
-  function measure() {
-    slides.forEach(function (s) { s.style.height = ''; s.classList.remove('is-open'); });   // measure the text collapsed
-    openIdx = -1;
-    MAX = slides[0].offsetHeight;                       // the CSS height: the full size
-    var need = 0;                                       // never smaller than the text needs
-    slides.forEach(function (s) {
-      var link = s.querySelector('.slide-link');
-      if (link) need = Math.max(need, link.offsetHeight);
-    });
-    // resting size: --slide-rest if the CSS sets one (mobile), else half the full height
-    var rest = parseFloat(getComputedStyle(slides[0]).getPropertyValue('--slide-rest'));
-    MIN = Math.max(rest > 0 ? rest : Math.round(MAX / 2), need);
-    var a = activeIndex();
-    markOpen(a);
-    current = slides.map(function (_, i) { return desired(i, a); });   // start settled, no animation on load
-    apply();
-  }
-
-  // Which section is pulled out: the one whose zone holds the reference
-  // line, or -1 above the first zone and below the last. Zones are one
-  // resting height long, centred on each section's resting top edge.
-  function activeIndex() {
-    var first = slides[0].getBoundingClientRect().top + window.scrollY;
-    var d = screenTop() - first;
-    var i = Math.floor((d + MIN / 2) / MIN);
-    return i >= 0 && i < slides.length ? i : -1;
-  }
-
-  // the reference line: 20% of the way down the screen
-  function screenTop() {
-    return window.scrollY + window.innerHeight * MARK;
-  }
-  // The four always share the same total height (one full + the rest
-  // resting). With none pulled out they split it evenly; otherwise the
-  // pulled-out one takes its full height from the others.
-  function desired(i, active) {
-    if (active < 0) return (MAX + MIN * (slides.length - 1)) / slides.length;
-    return i === active ? MAX : MIN;
-  }
-
+  // Each section starts where the visible part of the one above ends and
+  // covers the rest of it; its text is shifted to the middle of its own
+  // visible part. Only changed values are written.
   function apply() {
-    slides.forEach(function (el, i) { el.style.height = current[i].toFixed(1) + 'px'; });
+    var y = 0;
+    for (var i = 0; i < n; i++) {
+      var h = current[i];
+      var off = Math.round(y * 2) / 2, txt = Math.round((h - MAX) / 2 * 2) / 2;
+      var key = off + '|' + txt;
+      if (shown[i] !== key) {
+        shown[i] = key;
+        slides[i].style.transform = 'translate3d(0,' + off + 'px,0)';
+        if (links[i]) links[i].style.transform = 'translate3d(0,' + txt + 'px,0)';
+      }
+      y += h;
+    }
   }
 
   function frame(t) {
     var dt = last ? Math.min(64, t - last) : 16;
     last = t;
-    // every section eases at the same rate, so what one gives up the other
-    // takes and the combined height stays constant
-    var k = 1 - Math.exp(-dt / TAU), moving = false, a = activeIndex();
+    var a = activeIndex(window.scrollY);
     markOpen(a);
-    slides.forEach(function (_, i) {
-      var target = desired(i, a), diff = target - current[i];
-      if (Math.abs(diff) < 0.3) { current[i] = target; return; }
+    var k = 1 - Math.exp(-dt / TAU), moving = false;
+    for (var i = 0; i < n; i++) {
+      var goal = target(i, a), diff = goal - current[i];
+      if (Math.abs(diff) < 0.25) { current[i] = goal; continue; }
       current[i] += diff * k;
       moving = true;
-    });
+    }
     apply();
     if (moving) raf = requestAnimationFrame(frame);
     else { raf = null; last = 0; }
@@ -924,13 +922,15 @@ document.addEventListener('DOMContentLoaded', () => {
   function request() { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
 
   window.addEventListener('scroll', request, { passive: true });
-  var lastW = window.innerWidth, t = null;
+  var lastW = window.innerWidth, rt = null;
   window.addEventListener('resize', function () {
-    if (window.innerWidth === lastW) { request(); return; }   // mobile URL bar: just re-run
-    lastW = window.innerWidth;
-    clearTimeout(t);
-    t = setTimeout(measure, 150);
+    clearTimeout(rt);
+    rt = setTimeout(function () {
+      if (window.innerWidth !== lastW) { lastW = window.innerWidth; measure(); }
+      else { vh = window.innerHeight; stackTop = stack.getBoundingClientRect().top + window.scrollY; request(); }   // mobile URL bar
+    }, 150);
   });
+  window.addEventListener('load', measure);              // content above may change height as it loads
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   measure();
 })();
