@@ -851,7 +851,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (slides.length < 2) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;  // keep full size, stacked normally
 
-  var MARK = 0.8;                    // trigger line, as a share of the screen height from the top
+  var MARK = 0.5;                    // trigger line, as a share of the screen height from the top
   var TAU = 140;                     // ms: how quickly shares catch up with their targets
   var root = document.documentElement;
   var links = slides.map(function (s) { return s.querySelector('.slide-link'); });
