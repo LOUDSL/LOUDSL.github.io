@@ -1301,10 +1301,9 @@ section { padding: 80px 48px; }
   text-decoration: none;
 }
 .google-badge .g-dot {
+  display: block;
   width: 16px;
   height: 16px;
-  border-radius: 50%;
-  background: conic-gradient(#4285F4 0 25%, #EA4335 25% 50%, #FBBC04 50% 75%, #34A853 75%);
   flex-shrink: 0;
 }
 
