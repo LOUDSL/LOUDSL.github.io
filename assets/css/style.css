@@ -125,12 +125,17 @@ nav {
   overflow-y: auto;
 }
 .nav-overlay.open { transform: translateX(0); }
-body.menu-open .chatbot-trigger { display: none; }   /* keep the chat bubble off the menu */
-/* While open, lift the menu (and the bar with its close button) above
-   everything, including third-party widgets like the Booqable launcher,
-   which inject their own fixed elements with very high z-indexes. */
-body.menu-open .nav-overlay { z-index: 2147483646; }
-body.menu-open nav:not(.nav-overlay) { z-index: 2147483647; }
+/* From the moment the menu starts opening until it has finished sliding
+   closed (.menu-active, set by main.js), the overlay and the bar with its
+   close button sit above everything, so the overlay slides over the chat
+   bubble and the Booqable launcher (third-party widgets with very high
+   z-indexes). Those can't be clicked or tapped in that time. */
+body.menu-active .nav-overlay { z-index: 2147483646; }
+body.menu-active nav:not(.nav-overlay) { z-index: 2147483647; }
+body.menu-active .chatbot-trigger,
+body.menu-active .booqable-launcher,
+body.menu-active #booqable-launcher,
+body.menu-active [class*="booqable-launcher"] { pointer-events: none !important; }
 
 .nav-overlay-links {
   list-style: none;

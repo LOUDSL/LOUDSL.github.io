@@ -254,7 +254,12 @@ function initHamburger() {
     btn.classList.toggle('open', isOpen);
     btn.setAttribute('aria-expanded', isOpen);
     overlay.setAttribute('aria-hidden', !isOpen);
-    document.body.classList.toggle('menu-open', isOpen);
+    if (isOpen) {
+      clearTimeout(menuActiveTimer);
+      document.body.classList.add('menu-active');
+    } else {
+      endMenuActiveAfterSlide(overlay);
+    }
     document.body.style.overflow = isOpen ? 'hidden' : '';
   });
 
@@ -271,8 +276,23 @@ function closeHamburger() {
   btn && btn.classList.remove('open');
   btn && btn.setAttribute('aria-expanded', 'false');
   overlay.setAttribute('aria-hidden', 'true');
-  document.body.classList.remove('menu-open');
+  endMenuActiveAfterSlide(overlay);
   document.body.style.overflow = '';
+}
+
+// .menu-active stays on until the overlay has slid fully closed, so it
+// stays above the chat bubble and Booqable launcher for the whole slide.
+var menuActiveTimer = null;
+function endMenuActiveAfterSlide(overlay) {
+  clearTimeout(menuActiveTimer);
+  var done = function () {
+    clearTimeout(menuActiveTimer);
+    overlay.removeEventListener('transitionend', onEnd);
+    if (!overlay.classList.contains('open')) document.body.classList.remove('menu-active');
+  };
+  var onEnd = function (e) { if (e.target === overlay && e.propertyName === 'transform') done(); };
+  overlay.addEventListener('transitionend', onEnd);
+  menuActiveTimer = setTimeout(done, 500);   // fallback if transitionend never fires
 }
 
 /* ── AGB MODAL ── */
