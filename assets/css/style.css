@@ -2197,7 +2197,7 @@ section.slide {
    ══════════════════════════ */
 .nav-overlay.texture { position: fixed; background: var(--black); }   /* .texture would make it relative */
 .nav-overlay.texture::after { --tex-y: 0px; }                         /* fixed: no page offset to follow */
-.nav-overlay.texture .nav-overlay-links a { color: #fff; }
+.nav-overlay.texture .nav-overlay-links a { color: #fff; opacity: 1; }   /* solid white, like the other headings */
 .nav-overlay.texture .nav-overlay-links .nav-cta-overlay { color: var(--black) !important; }
 .nav-overlay.texture .nav-overlay-footer {
   color: rgba(255,255,255,0.6);
