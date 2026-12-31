@@ -253,6 +253,8 @@ function initHamburger() {
     const isOpen = overlay.classList.toggle('open');
     btn.classList.toggle('open', isOpen);
     btn.setAttribute('aria-expanded', isOpen);
+    overlay.setAttribute('aria-hidden', !isOpen);
+    document.body.classList.toggle('menu-open', isOpen);
     document.body.style.overflow = isOpen ? 'hidden' : '';
   });
 
@@ -268,6 +270,8 @@ function closeHamburger() {
   overlay.classList.remove('open');
   btn && btn.classList.remove('open');
   btn && btn.setAttribute('aria-expanded', 'false');
+  overlay.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('menu-open');
   document.body.style.overflow = '';
 }
 

@@ -105,19 +105,27 @@ nav {
 .hamburger.open .hamburger-line:nth-child(2) { opacity: 0; transform: scaleX(0); }
 .hamburger.open .hamburger-line:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
+/* The overlay is a <nav> too, so it must undo the bar's nav styles
+   (fixed 64px height, centred row, bottom border) to fill the screen. */
 .nav-overlay {
   position: fixed;
   inset: 0;
+  height: 100vh;
+  height: 100dvh;                /* full visible height on phones, URL bar included */
   background: var(--off-white);
-  z-index: 150;
+  z-index: 99;                   /* under the bar, so the hamburger / close button stays on top */
   display: flex;
   flex-direction: column;
-  padding: 80px 32px 40px;
+  align-items: stretch;
+  justify-content: flex-start;
+  border-bottom: 0;
+  padding: 96px 32px 40px;
   transform: translateX(100%);
   transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
   overflow-y: auto;
 }
 .nav-overlay.open { transform: translateX(0); }
+body.menu-open .chatbot-trigger { display: none; }   /* keep the chat bubble off the menu */
 
 .nav-overlay-links {
   list-style: none;
