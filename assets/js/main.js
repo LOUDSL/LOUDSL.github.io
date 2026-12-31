@@ -23,7 +23,6 @@ const translations = {
     'trust.4.title': 'Kostenlose Abholung',
     'trust.4.sub': 'Zentral in Wien — einfach erreichbar',
     'pkg.title': 'Unsere Pakete',
-    'pkg.tap': 'Tippen für Details',
     'pkg.loud.desc': 'Hauspartys & Geburtstage bis 50 Personen — drinnen, wo die JBL Lichter für Stimmung sorgen. 2× JBL PartyBox Stage 320, 2× Lautsprecher-Ständer, Bluetooth, AUX & USB und bis 18h Akkulaufzeit.',
     'pkg.louder.desc': 'Garten- & Outdoor-Events bis 100 Personen — kein Strom nötig, überall einsetzbar. 2× Soundboks 4, 2× Lautsprecher-Ständer, Bluetooth, AUX & XLR und bis 40h Akkulaufzeit.',
     'pkg.addon.desc': 'Mach mehr aus deinem Paket — einfach dazubuchen',
@@ -120,7 +119,6 @@ const translations = {
     'trust.4.title': 'Free pickup',
     'trust.4.sub': 'Central Vienna — easy to reach',
     'pkg.title': 'Our packages',
-    'pkg.tap': 'Tap for details',
     'pkg.loud.desc': 'House parties & birthdays up to 50 people — indoors, where the JBL lights set the mood. 2× JBL PartyBox Stage 320, 2× speaker stands, Bluetooth, AUX & USB and up to 18h battery life.',
     'pkg.louder.desc': 'Garden & outdoor events up to 100 people — no power needed, works anywhere. 2× Soundboks 4, 2× speaker stands, Bluetooth, AUX & XLR and up to 40h battery life.',
     'pkg.addon.desc': 'Upgrade your package — add what you need',
@@ -754,17 +752,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   markActive();
-
-  // Phones: tap a package's photo to swap it for its details (name
-  // included), tap again to bring the photo back. The booking arrow books.
-  var small = window.matchMedia('(max-width: 768px)');
-  cards.forEach(function (card) {
-    if (!card.querySelector('.package-img')) return;
-    card.addEventListener('click', function (e) {
-      if (!small.matches || e.target.closest('.pkg-arrow')) return;
-      card.classList.toggle('show-details');
-    });
-  });
 })();
 
 

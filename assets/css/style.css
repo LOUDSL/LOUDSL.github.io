@@ -2313,66 +2313,6 @@ section.slide.pkg-slide {
 .pkg-slide > .packages-grid,
 .pkg-slide > .pkg-dots { position: relative; z-index: 1; }
 
-/* Phones: each package shows only its photo. Tapping it swaps the photo
-   out for the name, description, features and price (main.js toggles
-   .show-details); tapping the details brings the photo back. */
-@media (max-width: 768px) {
-  .slides-stack .pkg-slide .packages-grid .package-card.pkg-side { display: block; position: relative; cursor: pointer; }
-  .slides-stack .pkg-slide .pkg-side .package-body { width: auto; position: static; }
-  .slides-stack .pkg-slide .pkg-side .package-img {
-    position: absolute; left: 0; right: 0; bottom: 0; top: 0;   /* whole card; the name sits on the photo */
-    width: auto; height: auto; transform: none;
-    z-index: 2;
-    transition: opacity 0.35s ease, transform 0.35s ease;
-  }
-  .slides-stack .pkg-slide .pkg-side .package-img img { object-position: center; }
-  .slides-stack .pkg-slide .pkg-side .package-body > * {
-    opacity: 0;
-    transform: translateY(8px);
-    transition: opacity 0.3s ease, transform 0.3s ease;
-  }
-  .slides-stack .pkg-slide .pkg-side.show-details .package-img {
-    opacity: 0; transform: scale(0.92); pointer-events: none;
-  }
-  .slides-stack .pkg-slide .pkg-side.show-details .package-body > * {
-    opacity: 1; transform: none; transition-delay: 0.12s;
-  }
-}
-
-/* Phones: a small hint on each package photo that it can be tapped */
-.pkg-tap-hint { display: none; }
-@media (max-width: 768px) {
-  .slides-stack .pkg-slide .pkg-tap-hint {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    position: absolute;
-    left: 50%;
-    bottom: 10px;
-    transform: translateX(-50%);
-    z-index: 5;               /* above the photo */
-    padding: 6px 12px;
-    border-radius: 999px;
-    background: rgba(10,10,10,0.7);
-    border: 1px solid rgba(255,255,255,0.18);
-    color: #fff;
-    font-size: 12px;
-    font-weight: 600;
-    white-space: nowrap;
-    pointer-events: none;
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-  }
-  .slides-stack .pkg-slide .pkg-tap-hint::before {
-    content: "";
-    width: 7px; height: 7px; border-radius: 50%;
-    background: var(--green);
-    animation: pkg-tap-pulse 1.6s ease-in-out infinite;
-  }
-}
-@keyframes pkg-tap-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.7); } }
-@media (prefers-reduced-motion: reduce) { .pkg-tap-hint::before { animation: none; } }
-
 /* Phones: Add-ons as the third card, compact enough for the 384px section */
 @media (max-width: 768px) {
   .slides-stack .pkg-slide .pkg-addons .package-body { padding: 0; }
@@ -2454,13 +2394,21 @@ section.slide.pkg-slide {
   .slides-stack .pkg-slide .packages-grid .package-price { font-size: 32px; }
   .slides-stack .pkg-slide .packages-grid .package-price span { font-size: 13px; }
 }
-/* Phones: the square photo sits centred at the top of the card; tapping it
-   still swaps it for the details. Add-ons: the square list, name below. */
+/* Phones: a smaller square photo centred at the top of the card, with the
+   name, description and price underneath. Add-ons: the square list, name
+   below. */
 @media (max-width: 768px) {
   .slides-stack .pkg-slide { --pkg-sq: 228px; }
+  .slides-stack .pkg-slide .packages-grid .package-card.pkg-side { display: flex; flex-direction: column; align-items: stretch; }
   .slides-stack .pkg-slide .pkg-side .package-img {
-    top: 0; bottom: auto; left: 0; right: 0; margin: 0 auto;
+    position: relative; top: auto; right: auto; bottom: auto; left: auto; transform: none;
+    width: 108px; height: 108px; flex: none; margin: 0 auto 8px; padding: 8px;
   }
+  .slides-stack .pkg-slide .pkg-side .package-img .featured-badge { top: 6px; right: 6px; font-size: 9px; padding: 3px 6px; height: auto; }
+  .slides-stack .pkg-slide .pkg-side .package-body { width: auto; padding: 0; }
+  .slides-stack .pkg-slide .pkg-side .package-name { font-size: 26px; margin-bottom: 4px; }
+  .slides-stack .pkg-slide .pkg-side .package-desc { font-size: 12px; line-height: 1.4; margin-bottom: 6px; }
+  .slides-stack .pkg-slide .pkg-side .package-price { font-size: 26px; }
   .slides-stack .pkg-slide .pkg-addons .package-body { display: flex; flex-direction: column; align-items: center; padding: 0; }
   .slides-stack .pkg-slide .pkg-addons .package-body > .package-name { margin-top: 10px; }
 }
