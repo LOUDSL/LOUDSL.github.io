@@ -2466,11 +2466,19 @@ section.slide.pkg-slide {
 }
 
 /* Desktop: the squares grow into the room the bullet lists left
-   (220px at 1024 wide, up to 300px from about 1430px). */
+   (220px at 1024 wide, up to 280px from about 1330px). */
 @media (min-width: 901px) {
-  .slides-stack .pkg-slide { --pkg-sq: clamp(220px, 21vw, 300px); }
+  .slides-stack .pkg-slide { --pkg-sq: clamp(220px, 21vw, 280px); }
   .slides-stack .pkg-slide .packages-grid { grid-template-columns: 1fr 1fr 1fr; }
   /* each square centred in its column; the text below keeps the column width */
   .slides-stack .pkg-slide .pkg-side .package-img,
   .slides-stack .pkg-slide .pkg-addons .addon-list { align-self: center; margin-left: auto; margin-right: auto; }
+}
+
+/* Desktop: the text under each square keeps to the square's width and sits
+   with it as one item (left-aligned inside that width). */
+@media (min-width: 901px) {
+  .slides-stack .pkg-slide .pkg-side .package-body,
+  .slides-stack .pkg-slide .pkg-addons .package-body { width: var(--pkg-sq); margin: 0 auto; }
+  .slides-stack .pkg-slide .packages-grid .package-desc { font-size: 13px; line-height: 1.45; }
 }
