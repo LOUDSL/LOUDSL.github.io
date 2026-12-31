@@ -2252,3 +2252,56 @@ section.slide {
   font-weight: 700;
   border-color: var(--green);
 }
+
+/* ══════════════════════════
+   PACKAGES as the first expanding section
+   Closed it shows only its heading (centred by main.js); open, the
+   heading sits at the top and the LOUD / LOUDER cards fade in below it.
+   ══════════════════════════ */
+section.slide.pkg-slide {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 40px 56px;
+}
+.pkg-slide .packages-header { margin-bottom: 20px; flex: none; }
+.pkg-slide .packages-header .section-title { font-size: clamp(40px, 5vw, 64px) !important; margin: 0; line-height: 1; }  /* = slide titles */
+.pkg-slide .packages-grid { flex: 1; min-height: 0; }
+.pkg-slide .packages-grid .package-card.pkg-side { min-height: 0; height: 100%; }
+.pkg-slide .pkg-side .package-img { height: 88%; }
+.pkg-slide .packages-grid .package-desc { font-size: 17px; margin-bottom: 14px; }
+.pkg-slide .packages-grid .package-features li { font-size: 16px; padding: 4px 0; }
+.pkg-slide .packages-grid .package-price { font-size: 44px; }
+.pkg-slide .packages-grid .package-price span { font-size: 16px; }
+
+.slides-anim .pkg-slide .packages-grid,
+.slides-anim .pkg-slide .pkg-dots { transition: opacity 0.45s ease, transform 0.45s ease; }
+.slides-anim .pkg-slide:not(.is-open) .packages-grid,
+.slides-anim .pkg-slide:not(.is-open) .pkg-dots { opacity: 0; transform: translateY(12px); pointer-events: none; }
+
+@media (max-width: 900px) {
+  .pkg-slide .packages-grid { height: auto; }
+  .pkg-slide .pkg-dots { margin-top: 12px; flex: none; }
+}
+/* Phones: the card keeps the image on the right and the text on the left,
+   with smaller text, so it fits the 384px section. */
+@media (max-width: 768px) {
+  section.slide.pkg-slide { padding: 20px 20px 16px; }
+  .pkg-slide .packages-header { margin-bottom: 10px; }
+  .pkg-slide .packages-grid { padding-bottom: 0; }
+  .pkg-slide .packages-grid .package-card.pkg-side { display: flex; align-items: center; }
+  .pkg-slide .pkg-side .package-img {
+    position: absolute; top: 50%; right: 0; transform: translateY(-50%);
+    width: 42%; height: 78%;
+  }
+  .pkg-slide .pkg-side .package-img img { scale: 1; translate: 0; object-position: right center; }
+  .pkg-slide .pkg-side .package-body { width: 60%; padding-top: 0; }
+  .pkg-slide .packages-grid .package-name { font-size: 32px; }
+  .pkg-slide .packages-grid .package-desc { font-size: 12.5px; line-height: 1.45; margin-bottom: 8px; }
+  .pkg-slide .packages-grid .package-features { margin-bottom: 8px; }
+  .pkg-slide .packages-grid .package-features li { font-size: 12px; padding: 2px 0; gap: 8px; }
+  .pkg-slide .packages-grid .package-features li::before { width: 6px; height: 6px; }
+  .pkg-slide .packages-grid .package-price { font-size: 30px; }
+  .pkg-slide .packages-grid .package-price span { font-size: 12px; }
+  .pkg-slide .packages-grid .featured-badge { font-size: 10px; padding: 3px 8px; height: 22px; }
+}

@@ -720,12 +720,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) { horizontalInput(); touch = null; }
   }, { passive: true });
 
-  if (!reduceMotion && 'IntersectionObserver' in window && grid.animate) {
-    var io = new IntersectionObserver(function (entries) {
-      if (!entries[0].isIntersecting || !mq.matches) return;
-      io.disconnect();
-      if (interacted) return;
-      setTimeout(function () {
+  function bob() {
         if (interacted || !mq.matches) return;
         var shift = -0.12 * cards[0].offsetWidth;
         anims = cards.map(function (card) {
@@ -736,7 +731,22 @@ document.addEventListener('DOMContentLoaded', () => {
           ], { duration: 1000 });
         });
         anims[0].onfinish = function () { anims = null; };
-      }, 350);
+  }
+  var slide = grid.closest('section.slide');
+  if (!reduceMotion && grid.animate && slide && slide.closest('.slides-stack')) {   // (slides script runs later)
+    // inside the expanding sections: bob once the packages section opens
+    var mo = new MutationObserver(function () {
+      if (!slide.classList.contains('is-open') || !mq.matches) return;
+      mo.disconnect();
+      setTimeout(function () { if (!interacted && mq.matches) bob(); }, 500);
+    });
+    mo.observe(slide, { attributes: true, attributeFilter: ['class'] });
+  } else if (!reduceMotion && 'IntersectionObserver' in window && grid.animate) {
+    var io = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting || !mq.matches) return;
+      io.disconnect();
+      if (interacted) return;
+      setTimeout(function () { if (!interacted && mq.matches) bob(); }, 350);
     }, { rootMargin: '-40% 0px -40% 0px' });
     io.observe(grid);
   }
@@ -854,7 +864,8 @@ document.addEventListener('DOMContentLoaded', () => {
   var MARK = 0.5;                    // trigger line, as a share of the screen height from the top
   var TAU = 140;                     // ms: how quickly shares catch up with their targets
   var root = document.documentElement;
-  var links = slides.map(function (s) { return s.querySelector('.slide-link'); });
+  var links = slides.map(function (s) { return s.querySelector('.slide-link, .slide-head'); });
+  var linkTop = [], linkH = [];
   var n = slides.length;
   var MAX = 0, MIN = 0, EVEN = 0, stackTop = 0, vh = 0;
   var current = [], shown = [];
@@ -866,7 +877,11 @@ document.addEventListener('DOMContentLoaded', () => {
     MAX = slides[0].offsetHeight;                       // full height (from CSS)
     var rest = parseFloat(getComputedStyle(slides[0]).getPropertyValue('--slide-rest'));
     var need = 0;                                       // never smaller than a title needs
-    links.forEach(function (l) { if (l) need = Math.max(need, l.offsetHeight); });
+    links.forEach(function (l, i) {
+      linkTop[i] = l ? l.offsetTop : 0;                 // where it sits at full height
+      linkH[i] = l ? l.offsetHeight : 0;
+      if (l) need = Math.max(need, l.offsetHeight);
+    });
     MIN = Math.max(rest > 0 ? rest : Math.round(MAX / 2), need);
     EVEN = (MAX + MIN * (n - 1)) / n;
     stack.style.height = (MAX + MIN * (n - 1)) + 'px';   // the constant total
@@ -902,7 +917,12 @@ document.addEventListener('DOMContentLoaded', () => {
     var y = 0;
     for (var i = 0; i < n; i++) {
       var h = current[i];
-      var off = Math.round(y * 2) / 2, txt = Math.round((h - MAX) / 2 * 2) / 2;
+      // text: centred in the visible part when closed, back at its own
+      // place (centred, or the packages heading at the top) when open
+      var t = MAX > MIN ? Math.min(1, Math.max(0, (h - MIN) / (MAX - MIN))) : 1;
+      var closedTop = (MIN - linkH[i]) / 2;
+      var shift = closedTop + t * (linkTop[i] - closedTop) - linkTop[i];
+      var off = Math.round(y * 2) / 2, txt = Math.round(shift * 2) / 2;
       var key = off + '|' + txt;
       if (shown[i] !== key) {
         shown[i] = key;
