@@ -1892,7 +1892,9 @@ footer {
 
 @media (max-width: 480px) {
   .range-grid { grid-template-columns: 1fr; }
-  .footer-top { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 32px 20px; }   /* two columns at a time on phones too */
+  footer { padding-left: 20px; padding-right: 20px; }               /* page margin, so two columns fit */
+  .footer-col ul li a { overflow-wrap: anywhere; }                   /* long email can't push past the edge */
   .speaker-grid { grid-template-columns: 1fr; }
   .aktiv-grid { grid-template-columns: 1fr; }
 }
