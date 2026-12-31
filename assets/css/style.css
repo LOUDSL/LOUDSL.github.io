@@ -2464,3 +2464,13 @@ section.slide.pkg-slide {
   .slides-stack .pkg-slide .pkg-addons .package-body { display: flex; flex-direction: column; align-items: center; padding: 0; }
   .slides-stack .pkg-slide .pkg-addons .package-body > .package-name { margin-top: 10px; }
 }
+
+/* Desktop: the squares grow into the room the bullet lists left
+   (220px at 1024 wide, up to 300px from about 1430px). */
+@media (min-width: 901px) {
+  .slides-stack .pkg-slide { --pkg-sq: clamp(220px, 21vw, 300px); }
+  .slides-stack .pkg-slide .packages-grid { grid-template-columns: 1fr 1fr 1fr; }
+  /* each square centred in its column; the text below keeps the column width */
+  .slides-stack .pkg-slide .pkg-side .package-img,
+  .slides-stack .pkg-slide .pkg-addons .addon-list { align-self: center; margin-left: auto; margin-right: auto; }
+}
