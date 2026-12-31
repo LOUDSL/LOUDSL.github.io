@@ -2320,14 +2320,12 @@ section.slide.pkg-slide {
 .pkg-slide > .packages-grid,
 .pkg-slide > .pkg-dots { position: relative; z-index: 1; }
 
-/* Phones: each package shows its name with the photo below it, covering
-   the rest of the details. Tapping the photo swaps it out for the
-   details (main.js toggles .show-details); tapping the details brings
-   the photo back. */
+/* Phones: each package shows only its photo. Tapping it swaps the photo
+   out for the name, description, features and price (main.js toggles
+   .show-details); tapping the details brings the photo back. */
 @media (max-width: 768px) {
   .slides-stack .pkg-slide .packages-grid .package-card.pkg-side { display: block; position: relative; cursor: pointer; }
   .slides-stack .pkg-slide .pkg-side .package-body { width: auto; position: static; }
-  .slides-stack .pkg-slide .pkg-side .package-name { position: relative; z-index: 3; text-shadow: 0 2px 12px rgba(0,0,0,0.6); }
   .slides-stack .pkg-slide .pkg-side .package-img {
     position: absolute; left: 0; right: 0; bottom: 0; top: 0;   /* whole card; the name sits on the photo */
     width: auto; height: auto; transform: none;
@@ -2335,7 +2333,7 @@ section.slide.pkg-slide {
     transition: opacity 0.35s ease, transform 0.35s ease;
   }
   .slides-stack .pkg-slide .pkg-side .package-img img { object-position: center; }
-  .slides-stack .pkg-slide .pkg-side .package-body > :not(.package-name) {
+  .slides-stack .pkg-slide .pkg-side .package-body > * {
     opacity: 0;
     transform: translateY(8px);
     transition: opacity 0.3s ease, transform 0.3s ease;
@@ -2343,7 +2341,7 @@ section.slide.pkg-slide {
   .slides-stack .pkg-slide .pkg-side.show-details .package-img {
     opacity: 0; transform: scale(0.92); pointer-events: none;
   }
-  .slides-stack .pkg-slide .pkg-side.show-details .package-body > :not(.package-name) {
+  .slides-stack .pkg-slide .pkg-side.show-details .package-body > * {
     opacity: 1; transform: none; transition-delay: 0.12s;
   }
 }

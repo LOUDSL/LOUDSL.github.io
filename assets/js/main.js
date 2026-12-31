@@ -755,13 +755,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   markActive();
 
-  // Phones: tap a package's photo to swap it for its details, tap again
-  // to bring the photo back (the name and its booking arrow stay put).
+  // Phones: tap a package's photo to swap it for its details (name
+  // included), tap again to bring the photo back. The booking arrow books.
   var small = window.matchMedia('(max-width: 768px)');
   cards.forEach(function (card) {
     if (!card.querySelector('.package-img')) return;
     card.addEventListener('click', function (e) {
-      if (!small.matches || e.target.closest('.package-name')) return;
+      if (!small.matches || e.target.closest('.pkg-arrow')) return;
       card.classList.toggle('show-details');
     });
   });
