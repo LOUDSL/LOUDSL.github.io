@@ -1995,6 +1995,7 @@ footer {
    (Akku, Aktiv, Licht & Effekte, Powerstation)
    ══════════════════════════ */
 section.slide {
+  --slide-rest: 240px;   /* resting (collapsed) height: half of 686px, -30% */
   position: relative;
   overflow: hidden;
   background: var(--black);
@@ -2051,7 +2052,7 @@ section.slide {
   max-width: 400px;
 }
 @media (max-width: 768px) {
-  section.slide { padding: 0; height: 384px; --slide-full: 384px; --slide-rest: 192px; }   /* full 384px; resting 240px -20% */
+  section.slide { padding: 0; height: 384px; --slide-full: 384px; --slide-rest: 134px; }   /* full 384px; resting 192px -30% */
   .slide-link { padding: 0 24px; }              /* no vertical padding so the text fits at rest */
   .slide-link .section-label { margin-bottom: 12px; }
 }
