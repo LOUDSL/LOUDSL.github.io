@@ -126,6 +126,11 @@ nav {
 }
 .nav-overlay.open { transform: translateX(0); }
 body.menu-open .chatbot-trigger { display: none; }   /* keep the chat bubble off the menu */
+/* While open, lift the menu (and the bar with its close button) above
+   everything, including third-party widgets like the Booqable launcher,
+   which inject their own fixed elements with very high z-indexes. */
+body.menu-open .nav-overlay { z-index: 2147483646; }
+body.menu-open nav:not(.nav-overlay) { z-index: 2147483647; }
 
 .nav-overlay-links {
   list-style: none;
