@@ -2327,9 +2327,9 @@ section.slide.pkg-slide {
 @media (max-width: 768px) {
   .slides-stack .pkg-slide .packages-grid .package-card.pkg-side { display: block; position: relative; cursor: pointer; }
   .slides-stack .pkg-slide .pkg-side .package-body { width: auto; position: static; }
-  .slides-stack .pkg-slide .pkg-side .package-name { position: relative; z-index: 3; }
+  .slides-stack .pkg-slide .pkg-side .package-name { position: relative; z-index: 3; text-shadow: 0 2px 12px rgba(0,0,0,0.6); }
   .slides-stack .pkg-slide .pkg-side .package-img {
-    position: absolute; left: 0; right: 0; bottom: 0; top: 48px;
+    position: absolute; left: 0; right: 0; bottom: 0; top: 0;   /* whole card; the name sits on the photo */
     width: auto; height: auto; transform: none;
     z-index: 2;
     transition: opacity 0.35s ease, transform 0.35s ease;
