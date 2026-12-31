@@ -2379,3 +2379,15 @@ section.slide.pkg-slide {
 }
 @keyframes pkg-tap-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.7); } }
 @media (prefers-reduced-motion: reduce) { .pkg-tap-hint::before { animation: none; } }
+
+/* Phones: Add-ons as the third card, compact enough for the 384px section */
+@media (max-width: 768px) {
+  .slides-stack .pkg-slide .pkg-addons .package-body { padding: 0; }
+  .slides-stack .pkg-slide .pkg-addons .package-name { font-size: 32px; margin-bottom: 4px; }
+  .slides-stack .pkg-slide .pkg-addons .package-desc { font-size: 12.5px; margin-bottom: 10px; }
+  .slides-stack .pkg-slide .addon-list { gap: 4px; }
+  .slides-stack .pkg-slide .addon-row { padding: 8px 0; }
+  .slides-stack .pkg-slide .addon-row > div:first-child > div:first-child { font-size: 18px !important; }
+  .slides-stack .pkg-slide .addon-row > div:first-child > div:nth-child(2) { font-size: 11px !important; margin-top: 1px !important; }
+  .slides-stack .pkg-slide .addon-row > div:last-child > span { font-size: 18px !important; }
+}
