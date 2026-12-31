@@ -50,8 +50,6 @@ const translations = {
     'cov.sub': 'Wir liefern in alle Bezirke Wiens und in ganz Niederösterreich. Abholung kostenlos an unserem Standort in Wien 5.',
     'cov.cta': 'Jetzt Equipment buchen →',
     'faq.label': 'Häufige Fragen',
-    'premium.title': 'Großes Event geplant?',
-    'premium.sub': 'Firmenfeiern, Hochzeiten, Outdoor-Events — schreib uns und wir erstellen ein individuelles Angebot.',
     'premium.cta': '✉️ Anfrage per E-Mail',
     'footer.tagline': 'Party Equipment mieten in Wien und Niederösterreich. Einfach, schnell, professionell.',
     'footer.wa': '💬 WhatsApp uns',
@@ -154,8 +152,6 @@ const translations = {
     'cov.sub': 'We deliver to all Vienna districts and all of Lower Austria. Free pickup at our location in Vienna 5.',
     'cov.cta': 'Book equipment now →',
     'faq.label': 'FAQ',
-    'premium.title': 'Planning a big event?',
-    'premium.sub': 'Corporate events, weddings, large outdoor events — we\'ll put together a custom proposal for you.',
     'premium.cta': '✉️ Send an enquiry',
     'footer.tagline': 'Party equipment rental in Vienna and Lower Austria. Simple, fast, professional.',
     'footer.wa': '💬 WhatsApp us',
@@ -253,6 +249,13 @@ function initHamburger() {
     const isOpen = overlay.classList.toggle('open');
     btn.classList.toggle('open', isOpen);
     btn.setAttribute('aria-expanded', isOpen);
+    overlay.setAttribute('aria-hidden', !isOpen);
+    if (isOpen) {
+      clearTimeout(menuActiveTimer);
+      document.body.classList.add('menu-active');
+    } else {
+      endMenuActiveAfterSlide(overlay);
+    }
     document.body.style.overflow = isOpen ? 'hidden' : '';
   });
 
@@ -268,7 +271,24 @@ function closeHamburger() {
   overlay.classList.remove('open');
   btn && btn.classList.remove('open');
   btn && btn.setAttribute('aria-expanded', 'false');
+  overlay.setAttribute('aria-hidden', 'true');
+  endMenuActiveAfterSlide(overlay);
   document.body.style.overflow = '';
+}
+
+// .menu-active stays on until the overlay has slid fully closed, so it
+// stays above the chat bubble and Booqable launcher for the whole slide.
+var menuActiveTimer = null;
+function endMenuActiveAfterSlide(overlay) {
+  clearTimeout(menuActiveTimer);
+  var done = function () {
+    clearTimeout(menuActiveTimer);
+    overlay.removeEventListener('transitionend', onEnd);
+    if (!overlay.classList.contains('open')) document.body.classList.remove('menu-active');
+  };
+  var onEnd = function (e) { if (e.target === overlay && e.propertyName === 'transform') done(); };
+  overlay.addEventListener('transitionend', onEnd);
+  menuActiveTimer = setTimeout(done, 500);   // fallback if transitionend never fires
 }
 
 /* ── AGB MODAL ── */

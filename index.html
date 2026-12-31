@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=69">
+  <link rel="stylesheet" href="assets/css/style.css?v=76">
 </head>
 <body>
 
@@ -65,7 +65,7 @@
 </nav>
 
 <!-- Mobile nav overlay -->
-<nav class="nav-overlay" id="nav-overlay" aria-hidden="true">
+<nav class="nav-overlay texture" id="nav-overlay" aria-hidden="true">
   <ul class="nav-overlay-links">
     <li><a href="#range" data-i18n="nav.range">Range</a></li>
     <li style="display:none"><a href="#packages" data-i18n="nav.packages">Pakete</a></li><!-- COLLAPSED: simplify review -->
@@ -73,9 +73,12 @@
     <li><a href="#faqs">FAQs</a></li>
     <li><a href="#booking" class="nav-cta-overlay" data-i18n="nav.book">Jetzt buchen</a></li>
   </ul>
+  <div class="nav-overlay-actions">
+    <a href="mailto:office@partyloud.at?subject=Anfrage%20Großes%20Event&body=Hallo%20LOUD%20Team,%0A%0Aich%20plane%20ein%20Event%20und%20würde%20gerne%20ein%20Angebot%20anfragen.%0A%0AEventdatum:%0ALocation:%0AAnzahl%20Gäste:%0ABesondere%20Wünsche:%0A%0AVielen%20Dank!" class="nav-overlay-btn nav-overlay-btn--primary" data-i18n="premium.cta">✉️ Anfrage per E-Mail</a>
+    <a href="https://wa.me/4367763947438?text=Hallo%20LOUD%20Team,%20ich%20plane%20ein%20größeres%20Event%20und%20würde%20gerne%20ein%20Angebot%20anfragen." target="_blank" rel="noopener" class="nav-overlay-btn">💬 WhatsApp</a>
+  </div>
   <div class="nav-overlay-footer">
-    📍 Schönbrunner Straße 36/23, 1050 Wien &nbsp;·&nbsp;
-    <a href="https://wa.me/4367763947438" target="_blank" style="color:inherit;">WhatsApp</a>
+    📍 Schönbrunner Straße 36/23, 1050 Wien
   </div>
 </nav>
 
@@ -761,29 +764,6 @@
 
 
 <!-- ══════════════════════════
-     PREMIUM CALLOUT
-     ══════════════════════════ -->
-<div class="texture" style="padding:40px 48px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;">
-  <div>
-    <div style="font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:32px; color:white; text-transform:uppercase; letter-spacing:-0.5px; margin-bottom:6px;" data-i18n="premium.title">Großes Event geplant?</div>
-    <div style="font-size:14px; color:rgba(255,255,255,0.45); line-height:1.6;" data-i18n="premium.sub">Firmenfeiern, Hochzeiten, Outdoor-Events — schreib uns und wir erstellen ein individuelles Angebot.</div>
-  </div>
-  <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
-    <a href="mailto:office@partyloud.at?subject=Anfrage%20Großes%20Event&body=Hallo%20LOUD%20Team,%0A%0Aich%20plane%20ein%20Event%20und%20würde%20gerne%20ein%20Angebot%20anfragen.%0A%0AEventdatum:%0ALocation:%0AAnzahl%20Gäste:%0ABesondere%20Wünsche:%0A%0AVielen%20Dank!"
-      style="display:inline-flex; align-items:center; gap:10px; background:var(--green); color:var(--black); font-weight:700; font-size:14px; padding:13px 26px; border-radius:4px; text-decoration:none; white-space:nowrap;"
-      data-i18n="premium.cta">
-      ✉️ Anfrage per E-Mail
-    </a>
-    <a href="https://wa.me/4367763947438?text=Hallo%20LOUD%20Team,%20ich%20plane%20ein%20größeres%20Event%20und%20würde%20gerne%20ein%20Angebot%20anfragen."
-      target="_blank" rel="noopener"
-      style="display:inline-flex; align-items:center; gap:10px; background:rgba(255,255,255,0.08); color:white; font-weight:600; font-size:14px; padding:13px 22px; border-radius:4px; text-decoration:none; white-space:nowrap; border:1px solid rgba(255,255,255,0.15);">
-      💬 WhatsApp
-    </a>
-  </div>
-</div>
-
-
-<!-- ══════════════════════════
      FOOTER
      ══════════════════════════ -->
 <footer>
@@ -894,7 +874,7 @@
 </div>
 
 
-<script src="assets/js/main.js?v=36"></script>
+<script src="assets/js/main.js?v=40"></script>
 <script src="https://a7e742e8-5031-409c-aeeb-15cd338c66c7.assets.booqable.com/v2/booqable.js"></script>
 </body>
 </html>
