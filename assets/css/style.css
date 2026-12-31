@@ -2311,9 +2311,10 @@ section.slide.pkg-slide {
 .pkg-fade {
   position: absolute;
   inset: 0;
+  /* the speaker sections' left-to-right black fade, over an even darkening */
   background:
-    linear-gradient(to bottom, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.2) 30%, rgba(10,10,10,0.2) 70%, rgba(10,10,10,0.6) 100%),
-    rgba(10,10,10,0.55);
+    linear-gradient(to right, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.75) 50%, rgba(0,0,0,0.1) 100%),
+    rgba(10,10,10,0.35);
 }
 .pkg-slide > .packages-header,
 .pkg-slide > .packages-grid,
