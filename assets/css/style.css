@@ -2403,49 +2403,64 @@ section.slide.pkg-slide {
 }
 
 /* ══════════════════════════
-   PACKAGES — cards in the review-card style
-   Each package and the Add-ons sit in the same translucent box as the
-   review cards. Desktop: photo on top, then a smaller name and the text.
+   PACKAGES — square boxes in the review-card style
+   Only the package photo (and, for Add-ons, the add-on list) sits in the
+   reviews' translucent box. All boxes are the same square; the name and
+   text sit underneath, so the three headings line up.
    ══════════════════════════ */
-.slides-stack .pkg-slide .packages-grid > .package-card {
+.slides-stack .pkg-slide { --pkg-sq: 220px; }
+.slides-stack .pkg-slide .pkg-side .package-img,
+.slides-stack .pkg-slide .pkg-addons .addon-list {
   background: rgba(255,255,255,0.04);
   border: 1px solid rgba(255,255,255,0.08);
   border-radius: 10px;
   overflow: hidden;
+  box-sizing: border-box;
+  width: var(--pkg-sq);
+  height: var(--pkg-sq);
 }
-.slides-stack .pkg-slide .packages-grid > .package-card:hover { transform: none; }
+.slides-stack .pkg-slide .pkg-side .package-img { padding: 12px; }
+.slides-stack .pkg-slide .pkg-side .package-img img { width: 100%; height: 100%; object-fit: contain; object-position: center; scale: 1; translate: 0; }
+.slides-stack .pkg-slide .pkg-side .package-img .featured-badge { top: 10px; right: 10px; }
+.slides-stack .pkg-slide .pkg-addons .package-desc { display: none; }
+.slides-stack .pkg-slide .pkg-addons .package-body > .package-name { order: 2; margin: 16px 0 0; }
+.slides-stack .pkg-slide .pkg-addons .addon-list {
+  order: 1;
+  display: flex; flex-direction: column; justify-content: space-evenly;
+  gap: 0; padding: 4px 16px;
+}
+.slides-stack .pkg-slide .pkg-addons .addon-row {
+  flex-direction: column; align-items: flex-start; gap: 2px; padding: 0;
+}
+.slides-stack .pkg-slide .addon-row > div:first-child > div:first-child { font-size: 16px !important; }
+.slides-stack .pkg-slide .addon-row > div:first-child > div:nth-child(2) { font-size: 11px !important; margin-top: 0 !important; }
+.slides-stack .pkg-slide .addon-row > div:last-child > span { font-size: 16px !important; }
 @media (min-width: 901px) {
-  .slides-stack .pkg-slide .packages-grid { align-items: stretch; }
   .slides-stack .pkg-slide .packages-grid > .package-card,
   .slides-stack .pkg-slide .packages-grid > .package-card.pkg-side {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    height: 100%;
-    padding: 20px 24px;
+    display: flex; flex-direction: column; align-items: flex-start;
+    height: 100%; padding: 0;
   }
   .slides-stack .pkg-slide .pkg-side .package-img {
-    position: relative; top: auto; right: auto; transform: none;
-    width: 100%; height: 170px; flex: none;
-    margin-bottom: 16px;
+    position: relative; top: auto; right: auto; left: auto; bottom: auto; transform: none;
+    flex: none; margin: 0 0 16px;
   }
-  .slides-stack .pkg-slide .pkg-side .package-img img { object-position: center; scale: 1; translate: 0; }
   .slides-stack .pkg-slide .pkg-side .package-body,
-  .slides-stack .pkg-slide .pkg-addons .package-body { width: 100%; padding: 0; }
+  .slides-stack .pkg-slide .pkg-addons .package-body { width: 100%; padding: 0; display: flex; flex-direction: column; }
   .slides-stack .pkg-slide .packages-grid .package-name { font-size: 32px; margin-bottom: 6px; }
   .slides-stack .pkg-slide .packages-grid .package-desc { font-size: 14px; line-height: 1.5; margin-bottom: 10px; }
   .slides-stack .pkg-slide .packages-grid .package-features { margin-bottom: 10px; }
   .slides-stack .pkg-slide .packages-grid .package-features li { font-size: 13px; padding: 2px 0; }
   .slides-stack .pkg-slide .packages-grid .package-price { font-size: 32px; }
   .slides-stack .pkg-slide .packages-grid .package-price span { font-size: 13px; }
-  .slides-stack .pkg-slide .packages-grid .featured-badge { top: 28px; right: 32px; }
-  .slides-stack .pkg-slide .addon-row > div:first-child > div:first-child { font-size: 18px !important; }
 }
-/* Phones: the photo sits inside the box's padding; tapping still swaps it
-   for the details. */
+/* Phones: the square photo sits centred at the top of the card; tapping it
+   still swaps it for the details. Add-ons: the square list, name below. */
 @media (max-width: 768px) {
-  .slides-stack .pkg-slide .packages-grid > .package-card { padding: 10px 14px; }
-  .slides-stack .pkg-slide .pkg-side .package-img { top: 10px; right: 14px; bottom: 10px; left: 14px; }
-  .slides-stack .pkg-slide .packages-grid .package-features li { padding: 1px 0; }
-  .slides-stack .pkg-slide .packages-grid .featured-badge { top: 22px; right: 24px; }
+  .slides-stack .pkg-slide { --pkg-sq: 228px; }
+  .slides-stack .pkg-slide .pkg-side .package-img {
+    top: 0; bottom: auto; left: 0; right: 0; margin: 0 auto;
+  }
+  .slides-stack .pkg-slide .pkg-addons .package-body { display: flex; flex-direction: column; align-items: center; padding: 0; }
+  .slides-stack .pkg-slide .pkg-addons .package-body > .package-name { margin-top: 10px; }
 }
