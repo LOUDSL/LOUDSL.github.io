@@ -752,6 +752,17 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   markActive();
+
+  // Phones: tap a package's photo to swap it for its details, tap again
+  // to bring the photo back (the name and its booking arrow stay put).
+  var small = window.matchMedia('(max-width: 768px)');
+  cards.forEach(function (card) {
+    if (!card.querySelector('.package-img')) return;
+    card.addEventListener('click', function (e) {
+      if (!small.matches || e.target.closest('.package-name')) return;
+      card.classList.toggle('show-details');
+    });
+  });
 })();
 
 

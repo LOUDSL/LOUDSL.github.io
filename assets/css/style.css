@@ -2319,3 +2319,31 @@ section.slide.pkg-slide {
 .pkg-slide > .packages-header,
 .pkg-slide > .packages-grid,
 .pkg-slide > .pkg-dots { position: relative; z-index: 1; }
+
+/* Phones: each package shows its name with the photo below it, covering
+   the rest of the details. Tapping the photo swaps it out for the
+   details (main.js toggles .show-details); tapping the details brings
+   the photo back. */
+@media (max-width: 768px) {
+  .slides-stack .pkg-slide .packages-grid .package-card.pkg-side { display: block; position: relative; cursor: pointer; }
+  .slides-stack .pkg-slide .pkg-side .package-body { width: auto; position: static; }
+  .slides-stack .pkg-slide .pkg-side .package-name { position: relative; z-index: 3; }
+  .slides-stack .pkg-slide .pkg-side .package-img {
+    position: absolute; left: 0; right: 0; bottom: 0; top: 48px;
+    width: auto; height: auto; transform: none;
+    z-index: 2;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  .slides-stack .pkg-slide .pkg-side .package-img img { object-position: center; }
+  .slides-stack .pkg-slide .pkg-side .package-body > :not(.package-name) {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  .slides-stack .pkg-slide .pkg-side.show-details .package-img {
+    opacity: 0; transform: scale(0.92); pointer-events: none;
+  }
+  .slides-stack .pkg-slide .pkg-side.show-details .package-body > :not(.package-name) {
+    opacity: 1; transform: none; transition-delay: 0.12s;
+  }
+}
