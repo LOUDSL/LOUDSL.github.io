@@ -879,17 +879,13 @@ document.addEventListener('DOMContentLoaded', () => {
     apply();
   }
 
-  // Every section expands when its top, where it is on screen right now,
-  // reaches the trigger line, and stays open until the next one's top
-  // gets there. In stack coordinates, with section a open, section a+1's
-  // top is at a*MIN + MAX; before any is open, section 0's top is at 0.
-  // The last one closes when the bottom of the stack reaches the line.
+  // The scroll range from the stack's top reaching the trigger line to its
+  // bottom reaching it is split into n equal zones, so every section stays
+  // open for the same amount of scrolling (EVEN px each, the average share).
   function activeIndex(scrollY) {
     var d = scrollY + vh * MARK - stackTop;    // trigger line, in stack coordinates
-    if (d < 0) return -1;
-    if (d < MAX) return 0;
-    var i = 1 + Math.floor((d - MAX) / MIN);
-    return i < n ? i : -1;
+    var i = Math.floor(d / EVEN);
+    return i >= 0 && i < n ? i : -1;
   }
   function target(i, a) { return a < 0 ? EVEN : (i === a ? MAX : MIN); }
 
