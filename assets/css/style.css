@@ -2402,7 +2402,7 @@ section.slide.pkg-slide {
   .slides-stack .pkg-slide .packages-grid .package-card.pkg-side { display: flex; flex-direction: column; align-items: stretch; }
   .slides-stack .pkg-slide .pkg-side .package-img {
     position: relative; top: auto; right: auto; bottom: auto; left: auto; transform: none;
-    width: 108px; height: 108px; flex: none; margin: 0 auto 8px; padding: 8px;
+    width: 156px; height: 156px; flex: none; margin: 0 auto 8px; padding: 8px;
   }
   .slides-stack .pkg-slide .pkg-side .package-img .featured-badge { top: 6px; right: 6px; font-size: 9px; padding: 3px 6px; height: auto; }
   .slides-stack .pkg-slide .pkg-side .package-body { width: auto; padding: 0; }
@@ -2414,9 +2414,9 @@ section.slide.pkg-slide {
 }
 
 /* Desktop: the squares grow into the room the bullet lists left
-   (220px at 1024 wide, up to 280px from about 1330px). */
+   (256px at 1024 wide, up to 360px from 1440px). */
 @media (min-width: 901px) {
-  .slides-stack .pkg-slide { --pkg-sq: clamp(220px, 21vw, 280px); }
+  .slides-stack .pkg-slide { --pkg-sq: clamp(220px, 25vw, 360px); }
   .slides-stack .pkg-slide .packages-grid { grid-template-columns: 1fr 1fr 1fr; }
   /* each square centred in its column; the text below keeps the column width */
   .slides-stack .pkg-slide .pkg-side .package-img,
@@ -2429,4 +2429,7 @@ section.slide.pkg-slide {
   .slides-stack .pkg-slide .pkg-side .package-body,
   .slides-stack .pkg-slide .pkg-addons .package-body { width: var(--pkg-sq); margin: 0 auto; }
   .slides-stack .pkg-slide .packages-grid .package-desc { font-size: 13px; line-height: 1.45; }
+}
+@media (max-width: 360px) {
+  .slides-stack .pkg-slide .pkg-side .package-img { width: 146px; height: 146px; }   /* room for a third line of text */
 }
