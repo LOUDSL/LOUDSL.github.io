@@ -1465,24 +1465,9 @@ footer {
 .footer-addr {
   font-size: 12px;
   color: rgba(255,255,255,0.3);
-  margin-bottom: 16px;
   line-height: 1.6;
 }
 
-.footer-wa {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: #25D366;
-  color: white;
-  font-weight: 700;
-  font-size: 13px;
-  padding: 10px 18px;
-  border-radius: 4px;
-  text-decoration: none;
-  transition: opacity 0.2s;
-}
-.footer-wa:hover { opacity: 0.85; }
 
 .footer-col h4 {
   font-family: var(--font-display);
@@ -1892,7 +1877,9 @@ footer {
 
 @media (max-width: 480px) {
   .range-grid { grid-template-columns: 1fr; }
-  .footer-top { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 32px 20px; }   /* two columns at a time on phones too */
+  footer { padding-left: 20px; padding-right: 20px; }               /* page margin, so two columns fit */
+  .footer-col ul li a { overflow-wrap: anywhere; }                   /* long email can't push past the edge */
   .speaker-grid { grid-template-columns: 1fr; }
   .aktiv-grid { grid-template-columns: 1fr; }
 }
