@@ -1381,6 +1381,9 @@ section { padding: 80px 48px; }
   gap: 0 64px;
   margin-top: 48px;
 }
+/* Each column is its own stack, so opening an answer in one column only
+   pushes down the questions below it, not the item beside it. */
+.faq-col { display: flex; flex-direction: column; min-width: 0; }
 
 .faq-item {
   border-bottom: 1.5px solid rgba(0,0,0,0.1);
@@ -1870,7 +1873,8 @@ footer {
   .reviews-grid { grid-template-columns: 1fr; }
   .reviews-secondary { grid-template-columns: 1fr; }
   .delivery-content { padding: 48px 24px; }
-  .faq-grid { grid-template-columns: 1fr; gap: 0; }
+  .faq-grid { display: flex; flex-direction: column; gap: 0; }
+  .faq-col { display: contents; }   /* one list again, in question order (style="order:N") */
   .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
   .trust-bar { gap: 16px 0; padding: 20px; display: grid; grid-template-columns: 1fr 1fr; }
   .trust-item { padding: 0 12px; }
