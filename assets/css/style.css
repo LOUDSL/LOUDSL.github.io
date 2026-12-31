@@ -1012,25 +1012,18 @@ section { padding: 80px 48px; }
 .pkg-addons .package-desc { margin-bottom: 20px; }
 .addon-list { display: flex; flex-direction: column; gap: 10px; }
 
-/* Desktop: LOUD and LOUDER side by side; Add-ons as a compact full-width
-   strip underneath, heading on the left and the add-ons in a row. */
+/* Desktop: LOUD and LOUDER side by side, Add-ons as a narrower column on
+   the right: heading, then the add-ons listed one under another. */
 @media (min-width: 901px) {
-  .packages-grid { grid-template-columns: 1fr 1fr; row-gap: 24px; }
-  .pkg-addons { grid-column: 1 / -1; }
-  .pkg-addons .package-body {
-    flex-direction: row;
-    align-items: center;
-    gap: 56px;
-  }
-  .pkg-addons .package-body > .package-name { margin: 0; flex: 0 0 auto; }
+  .packages-grid { grid-template-columns: 1fr 1fr minmax(240px, 0.6fr); column-gap: 32px; }
+  .pkg-addons .package-body { justify-content: flex-start; }
   .pkg-addons .package-desc { display: none; }
-  .addon-list { flex: 1; flex-direction: row; gap: 56px; }
+  .addon-list { gap: 20px; }
   .addon-list .addon-row {
-    flex: 0 0 auto;           /* sized to content, packed to the left */
     flex-direction: column;   /* name block, then price, both left-aligned */
     align-items: flex-start;
     justify-content: flex-start;
-    gap: 10px;
+    gap: 6px;
     padding: 0;
   }
 }
@@ -2390,4 +2383,21 @@ section.slide.pkg-slide {
   .slides-stack .pkg-slide .addon-row > div:first-child > div:first-child { font-size: 18px !important; }
   .slides-stack .pkg-slide .addon-row > div:first-child > div:nth-child(2) { font-size: 11px !important; margin-top: 1px !important; }
   .slides-stack .pkg-slide .addon-row > div:last-child > span { font-size: 18px !important; }
+}
+
+/* Desktop, in the expanding section: the three columns start at the same
+   top, so LOUD, LOUDER and ADD-ONS line up across. */
+@media (min-width: 901px) {
+  .slides-stack .pkg-slide .packages-grid .package-card.pkg-side { align-items: flex-start; padding-top: 24px; }
+  .slides-stack .pkg-slide .pkg-addons { padding-top: 24px; }
+  .slides-stack .pkg-slide .pkg-addons .package-body { padding: 0; }
+}
+
+/* Narrow desktops (901-1200px): three columns are tight, so the package
+   text is a little smaller and the photos stay out of the text's way. */
+@media (min-width: 901px) and (max-width: 1200px) {
+  .slides-stack .pkg-slide .packages-grid .package-desc { font-size: 14px; }
+  .slides-stack .pkg-slide .packages-grid .package-features li { font-size: 13px; padding: 2px 0; }
+  .slides-stack .pkg-slide .packages-grid .package-price { font-size: 36px; }
+  .slides-stack .pkg-slide .pkg-side .package-body { width: 60%; }
 }
