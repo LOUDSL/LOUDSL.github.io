@@ -2347,3 +2347,37 @@ section.slide.pkg-slide {
     opacity: 1; transform: none; transition-delay: 0.12s;
   }
 }
+
+/* Phones: a small hint on each package photo that it can be tapped */
+.pkg-tap-hint { display: none; }
+@media (max-width: 768px) {
+  .slides-stack .pkg-slide .pkg-tap-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    position: absolute;
+    left: 50%;
+    bottom: 10px;
+    transform: translateX(-50%);
+    z-index: 5;               /* above the photo */
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(10,10,10,0.7);
+    border: 1px solid rgba(255,255,255,0.18);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  .slides-stack .pkg-slide .pkg-tap-hint::before {
+    content: "";
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--green);
+    animation: pkg-tap-pulse 1.6s ease-in-out infinite;
+  }
+}
+@keyframes pkg-tap-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.7); } }
+@media (prefers-reduced-motion: reduce) { .pkg-tap-hint::before { animation: none; } }
