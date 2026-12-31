@@ -2430,6 +2430,12 @@ section.slide.pkg-slide {
   .slides-stack .pkg-slide .pkg-addons .package-body { width: var(--pkg-sq); margin: 0 auto; }
   .slides-stack .pkg-slide .packages-grid .package-desc { font-size: 13px; line-height: 1.45; }
 }
-@media (max-width: 360px) {
-  .slides-stack .pkg-slide .pkg-side .package-img { width: 146px; height: 146px; }   /* room for a third line of text */
+/* Phones: the photo and its text scale together with the screen width,
+   as one unit (sizes as on a 390px-wide phone, capped there). */
+@media (max-width: 768px) {
+  .slides-stack .pkg-slide .pkg-side .package-img { width: min(43vw, 168px); height: min(43vw, 168px); }
+  .slides-stack .pkg-slide .pkg-side .package-name { font-size: min(5.64vw, 22px); margin-bottom: 2px; }
+  .slides-stack .pkg-slide .pkg-side .package-desc { font-size: min(2.82vw, 11px); line-height: 1.35; margin-bottom: 4px; }
+  .slides-stack .pkg-slide .pkg-side .package-price { font-size: min(5.64vw, 22px); }
+  .slides-stack .pkg-slide .pkg-side .package-price span { font-size: min(2.82vw, 11px); }
 }
