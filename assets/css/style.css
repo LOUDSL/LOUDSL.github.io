@@ -2305,3 +2305,16 @@ section.slide.pkg-slide {
   .pkg-slide .packages-grid .package-price span { font-size: 12px; }
   .pkg-slide .packages-grid .featured-badge { font-size: 10px; padding: 3px 8px; height: 22px; }
 }
+
+/* Packages background photo: darkened evenly (the cards span the full
+   width), a little more at the top behind the heading and at the bottom. */
+.pkg-fade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.2) 30%, rgba(10,10,10,0.2) 70%, rgba(10,10,10,0.6) 100%),
+    rgba(10,10,10,0.55);
+}
+.pkg-slide > .packages-header,
+.pkg-slide > .packages-grid,
+.pkg-slide > .pkg-dots { position: relative; z-index: 1; }
