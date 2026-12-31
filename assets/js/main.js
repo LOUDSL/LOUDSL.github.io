@@ -853,6 +853,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   var MARK = 0.2;                    // reference line, as a share of the screen height from the top
   var TAU = 140;                     // ms: how quickly shares catch up with their targets
+  var ZONE = 1.2;                    // each section's dead zone, as a multiple of the resting height
   var root = document.documentElement;
   var links = slides.map(function (s) { return s.querySelector('.slide-link'); });
   var n = slides.length;
@@ -882,7 +883,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // the section whose zone holds the reference line, or -1 outside them
   function activeIndex(scrollY) {
     var d = scrollY + vh * MARK - stackTop;
-    var i = Math.floor((d + MIN / 2) / MIN);
+    var z = MIN * ZONE;
+    var i = Math.floor((d + z / 2) / z);
     return i >= 0 && i < n ? i : -1;
   }
   function target(i, a) { return a < 0 ? EVEN : (i === a ? MAX : MIN); }
