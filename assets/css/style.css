@@ -2546,3 +2546,7 @@ section.slide.pkg-slide {
   background: #000 !important;
   color: #fff;
 }
+
+/* Booqable popup: no faded white box behind each bundle item */
+[data-bq-dark] [class*="bundle" i],
+[data-bq-dark] [class*="bundle" i] *:not(img):not(button):not(input) { background-color: transparent !important; }

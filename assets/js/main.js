@@ -945,6 +945,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   function rgb(c) { var m = c.match(/rgba?\(([\d.]+), ([\d.]+), ([\d.]+)(?:, ([\d.]+))?\)/); return m ? [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]] : null; }
   function isWhiteBg(c) { var v = rgb(c); return v && v[3] > 0.9 && v[0] > 240 && v[1] > 240 && v[2] > 240; }
+  // light grey or see-through white, as behind the bundle items' thumbnails
+  function isFadedLight(c) { var v = rgb(c); return v && v[3] > 0 && Math.max(v[0], v[1], v[2]) - Math.min(v[0], v[1], v[2]) < 30 && (v[0] + v[1] + v[2]) / 3 > 150; }
   function isDarkText(c) { var v = rgb(c); return v && (0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]) < 110; }
   function skip(el) { return el.closest('input, select, textarea, button, [role="button"], img, picture'); }
   function darken(panel) {
@@ -965,7 +967,7 @@ document.addEventListener('DOMContentLoaded', () => {
           return;
         }
         if (el === panel) return;
-        if (isWhiteBg(cs.backgroundColor)) el.style.setProperty('background-color', 'transparent', 'important');
+        if (isWhiteBg(cs.backgroundColor) || isFadedLight(cs.backgroundColor)) el.style.setProperty('background-color', 'transparent', 'important');
         if (isDarkText(cs.color)) el.style.setProperty('color', '#fff', 'important');
       });
     });
