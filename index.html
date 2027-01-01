@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=80">
+  <link rel="stylesheet" href="assets/css/style.css?v=129">
 </head>
 <body>
 
@@ -45,7 +45,7 @@
 
   <ul class="nav-links">
     <li><a href="#range" data-i18n="nav.range">Range</a></li>
-    <li style="display:none"><a href="#packages" data-i18n="nav.packages">Pakete</a></li><!-- COLLAPSED: simplify review -->
+    <li><a href="#packages" data-i18n="nav.packages">Pakete</a></li>
     <li><a href="https://partyloud.at/pages/dezibel-rewards" target="_blank">Rewards</a></li>
     <li><a href="#faqs">FAQs</a></li>
     <li><a href="#booking" class="nav-cta" data-i18n="nav.book">Jetzt buchen</a></li>
@@ -68,7 +68,7 @@
 <nav class="nav-overlay texture" id="nav-overlay" aria-hidden="true">
   <ul class="nav-overlay-links">
     <li><a href="#range" data-i18n="nav.range">Range</a></li>
-    <li style="display:none"><a href="#packages" data-i18n="nav.packages">Pakete</a></li><!-- COLLAPSED: simplify review -->
+    <li><a href="#packages" data-i18n="nav.packages">Pakete</a></li>
     <li><a href="https://partyloud.at/pages/dezibel-rewards" target="_blank">Rewards</a></li>
     <li><a href="#faqs">FAQs</a></li>
     <li><a href="#booking" class="nav-cta-overlay" data-i18n="nav.book">Jetzt buchen</a></li>
@@ -176,11 +176,24 @@
 </div>
 
 
+
+
+<!-- ══════════════════════════
+     CAROUSEL — Akku, Aktiv, Licht & Effekte, Powerstation.
+     Horizontal; click-and-drag (mouse) or swipe (touch) to move (see main.js).
+     Hidden sections inside (display:none) are skipped.
+     ══════════════════════════ -->
+
+<div class="slides-stack">
 <!-- ══════════════════════════
      PACKAGES
      ══════════════════════════ -->
-<section class="packages-section" id="packages" style="display:none"><!-- COLLAPSED: simplify review -->
-  <div class="packages-header">
+<section class="packages-section slide pkg-slide" id="packages">
+  <div class="slide-bg" aria-hidden="true">
+    <img src="https://images.booqablecdn.com/w2560/assets/141679d7-c698-4219-a502-0cdb1e76f7dc/a2fid4zodsel0yy9bkqpk83o(2).silvesterherodesktop-694ecef56d404a3ac4422c63592ad69916ec1c46efb7db778a8ec5e1a6672549.jpg.webp" alt="" loading="lazy">
+    <div class="slide-fade pkg-fade"></div>
+  </div>
+  <div class="packages-header slide-head">
     <div>
       <h2 class="section-title" style="font-size:clamp(44px,6vw,80px);" data-i18n="pkg.title">Unsere Pakete</h2>
     </div>
@@ -190,21 +203,14 @@
 
     <!-- LOUD -->
     <div class="package-card pkg-side pkg-loud">
-        <div class="featured-badge" style="background:var(--green); color:var(--black);">🎉 Launch Promo</div>
-      <div class="package-img">
+      <div class="package-img pkg-book" role="button" tabindex="0" aria-label="LOUD buchen" data-bq="bq-loud">
+        <div class="featured-badge" style="display:none; background:var(--green); color:var(--black);"><!-- COLLAPSED: simplify review -->🎉 Launch Promo</div>
         <img src="https://images.booqablecdn.com/uploads/30a240e4a6318711ab69a343e822dee5/photo/photo/e1037648-d1da-4b2d-81c3-c37023b7b224/1720532099-478694364393536-0002-2519/JBL_PARTYBOX_STAGE_320_HERO_2_47988_x3.png"
           alt="LOUD Paket — 2x JBL PartyBox 320" loading="lazy">
       </div>
       <div class="package-body">
-        <div class="package-name">LOUD<button class="btn-book pkg-arrow" aria-label="Buchen" onclick="var b=document.querySelector('#bq-loud button,#bq-loud a');if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));"><span class="btn-arrow" aria-hidden="true">→</span></button></div>
-        <div class="package-desc" data-i18n="pkg.loud.desc">Hauspartys &amp; Geburtstage bis 50 Personen — drinnen, wo die JBL Lichter für Stimmung sorgen</div>
-        <ul class="package-features">
-          <li>2× JBL PartyBox Stage 320 (je €35)</li>
-          <li>2× Lautsprecher-Ständer (je €9) inklusive</li>
-          <li>Eingebaute Party-Lichtshow</li>
-          <li>Bluetooth, AUX &amp; USB</li>
-          <li>Bis 18h Akkulaufzeit</li>
-        </ul>
+        <div class="package-name">LOUD</div>
+        <div class="package-desc"><span class="desc-short" data-i18n="pkg.loud.desc">2× JBL PartyBox Stage 320 und 2× Lautsprecher-Ständer.</span><span class="desc-long" data-i18n="pkg.loud.descLong">Hauspartys &amp; Geburtstage bis 50 Personen — drinnen, wo die JBL Lichter für Stimmung sorgen.</span><ul class="desc-points"><li data-i18n="pkg.loud.pt1">2× JBL PartyBox Stage 320</li><li data-i18n="pkg.loud.pt2">2× Lautsprecher-Ständer</li><li data-i18n="pkg.loud.pt3">Bluetooth, AUX &amp; USB</li><li data-i18n="pkg.loud.pt4">Bis 18h Akkulaufzeit</li></ul></div>
         <div class="package-footer">
           <div class="package-price">
             €69
@@ -218,21 +224,14 @@
 
     <!-- LOUDER -->
     <div class="package-card featured pkg-side">
-        <div class="featured-badge">Meistgebucht</div>
-      <div class="package-img">
+      <div class="package-img pkg-book" role="button" tabindex="0" aria-label="LOUDER buchen" data-bq="bq-louder">
+        <div class="featured-badge" style="display:none"><!-- COLLAPSED: simplify review -->Meistgebucht</div>
         <img src="https://images.booqablecdn.com/uploads/30a240e4a6318711ab69a343e822dee5/photo/photo/65b2450c-2c84-4583-8b37-8b9ca410c572/1727879373-611028577275545-0018-1047/upload.png"
           alt="LOUDER Paket — 2x Soundboks 4" loading="lazy">
       </div>
       <div class="package-body">
-        <div class="package-name">LOUDER<button class="btn-book pkg-arrow" aria-label="Buchen" onclick="var b=document.querySelector('#bq-louder button,#bq-louder a');if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));"><span class="btn-arrow" aria-hidden="true">→</span></button></div>
-        <div class="package-desc" data-i18n="pkg.louder.desc">Garten- &amp; Outdoor-Events bis 100 Personen — kein Strom nötig, überall einsetzbar</div>
-        <ul class="package-features">
-          <li>2× Soundboks 4 (je €49)</li>
-          <li>2× Lautsprecher-Ständer (je €9) inklusive</li>
-          <li>Kabellos &amp; wetterfest</li>
-          <li>Bluetooth, AUX &amp; XLR</li>
-          <li>Bis 40h Akkulaufzeit</li>
-        </ul>
+        <div class="package-name">LOUDER</div>
+        <div class="package-desc"><span class="desc-short" data-i18n="pkg.louder.desc">2× Soundboks 4 und 2× Lautsprecher-Ständer.</span><span class="desc-long" data-i18n="pkg.louder.descLong">Garten- &amp; Outdoor-Events bis 100 Personen — kein Strom nötig, überall einsetzbar.</span><ul class="desc-points"><li data-i18n="pkg.louder.pt1">2× Soundboks 4</li><li data-i18n="pkg.louder.pt2">2× Lautsprecher-Ständer</li><li data-i18n="pkg.louder.pt3">Bluetooth, AUX &amp; XLR</li><li data-i18n="pkg.louder.pt4">Bis 40h Akkulaufzeit</li></ul></div>
         <div class="package-footer">
           <div class="package-price">
             €89
@@ -245,45 +244,33 @@
     </div>
 
     <!-- ADD-ONS -->
-    <div class="package-card pkg-addons" style="display:none"><!-- COLLAPSED: simplify review -->
+    <div class="package-card pkg-addons">
       <div class="package-body">
         <div class="package-name">Add-ons</div>
         <div class="package-desc">Direkt dazubuchen — Licht, Effekte &amp; Mikrofon</div>
         <div class="addon-list">
 
           <!-- Laserbar tile -->
-          <div class="addon-row">
+          <div class="addon-row" role="button" tabindex="0" aria-label="Laserbar FX Pro in den Warenkorb" data-bq="bq-laserbar">
             <div>
-              <div class="addon-name" style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:16px; color:white; text-transform:uppercase; letter-spacing:0.03em;">Laserbar FX Pro<button class="btn-book addon-plus" aria-label="In den Warenkorb"
-                onclick="var b=document.querySelector('#bq-laserbar button,#bq-laserbar a');if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));"><span class="addon-plus-icon" aria-hidden="true"></span></button></div>
+              <div class="addon-name" style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:16px; color:white; text-transform:uppercase; letter-spacing:0.03em;">Laserbar FX Pro<span class="addon-price">€39</span></div>
               <div style="font-size:11px; color:rgba(255,255,255,0.35); margin-top:3px;">RGB · Disco · Musik-Sync</div>
-            </div>
-            <div style="display:flex; align-items:center; gap:10px; flex-shrink:0;">
-              <span style="font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:18px; color:var(--green);">€39</span>
             </div>
           </div>
 
           <!-- Nebelmaschine tile -->
-          <div class="addon-row">
+          <div class="addon-row" role="button" tabindex="0" aria-label="Nebelmaschine in den Warenkorb" data-bq="bq-nebel">
             <div>
-              <div class="addon-name" style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:16px; color:white; text-transform:uppercase; letter-spacing:0.03em;">Nebelmaschine<button class="btn-book addon-plus" aria-label="In den Warenkorb"
-                onclick="var b=document.querySelector('#bq-nebel button,#bq-nebel a');if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));"><span class="addon-plus-icon" aria-hidden="true"></span></button></div>
+              <div class="addon-name" style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:16px; color:white; text-transform:uppercase; letter-spacing:0.03em;">Nebelmaschine<span class="addon-price">€19</span></div>
               <div style="font-size:11px; color:rgba(255,255,255,0.35); margin-top:3px;">inkl. Flüssigkeit</div>
-            </div>
-            <div style="display:flex; align-items:center; gap:10px; flex-shrink:0;">
-              <span style="font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:18px; color:var(--green);">€19</span>
             </div>
           </div>
 
           <!-- Funkmikrofon tile -->
-          <div class="addon-row">
+          <div class="addon-row" role="button" tabindex="0" aria-label="Funkmikrofon 2er in den Warenkorb" data-bq="bq-mikro">
             <div>
-              <div class="addon-name" style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:16px; color:white; text-transform:uppercase; letter-spacing:0.03em;">Funkmikrofon 2er<button class="btn-book addon-plus" aria-label="In den Warenkorb"
-                onclick="var b=document.querySelector('#bq-mikro button,#bq-mikro a');if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));"><span class="addon-plus-icon" aria-hidden="true"></span></button></div>
+              <div class="addon-name" style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:16px; color:white; text-transform:uppercase; letter-spacing:0.03em;">Funkmikrofon 2er<span class="addon-price">€15</span></div>
               <div style="font-size:11px; color:rgba(255,255,255,0.35); margin-top:3px;">kabellos · Plug &amp; Play</div>
-            </div>
-            <div style="display:flex; align-items:center; gap:10px; flex-shrink:0;">
-              <span style="font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:18px; color:var(--green);">€15</span>
             </div>
           </div>
 
@@ -294,14 +281,6 @@
   </div>
 </section>
 
-
-<!-- ══════════════════════════
-     CAROUSEL — Akku, Aktiv, Licht & Effekte, Powerstation.
-     Horizontal; click-and-drag (mouse) or swipe (touch) to move (see main.js).
-     Hidden sections inside (display:none) are skipped.
-     ══════════════════════════ -->
-
-<div class="slides-stack">
 
 <!-- ══════════════════════════
      AKKU LAUTSPRECHER
@@ -864,7 +843,7 @@
 </div>
 
 
-<script src="assets/js/main.js?v=41"></script>
+<script src="assets/js/main.js?v=68"></script>
 <script src="https://a7e742e8-5031-409c-aeeb-15cd338c66c7.assets.booqable.com/v2/booqable.js"></script>
 </body>
 </html>

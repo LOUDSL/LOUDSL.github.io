@@ -23,8 +23,18 @@ const translations = {
     'trust.4.title': 'Kostenlose Abholung',
     'trust.4.sub': 'Zentral in Wien — einfach erreichbar',
     'pkg.title': 'Unsere Pakete',
-    'pkg.loud.desc': 'Hauspartys & Geburtstage bis 50 Personen — drinnen, wo die JBL Lichter für Stimmung sorgen',
-    'pkg.louder.desc': 'Garten- & Outdoor-Events bis 100 Personen — kein Strom nötig, überall einsetzbar',
+    'pkg.loud.desc': '2× JBL PartyBox Stage 320 und 2× Lautsprecher-Ständer.',
+    'pkg.louder.desc': '2× Soundboks 4 und 2× Lautsprecher-Ständer.',
+    'pkg.loud.descLong': 'Hauspartys & Geburtstage bis 50 Personen — drinnen, wo die JBL Lichter für Stimmung sorgen.',
+    'pkg.loud.pt1': '2× JBL PartyBox Stage 320',
+    'pkg.loud.pt2': '2× Lautsprecher-Ständer',
+    'pkg.loud.pt3': 'Bluetooth, AUX & USB',
+    'pkg.loud.pt4': 'Bis 18h Akkulaufzeit',
+    'pkg.louder.descLong': 'Garten- & Outdoor-Events bis 100 Personen — kein Strom nötig, überall einsetzbar.',
+    'pkg.louder.pt1': '2× Soundboks 4',
+    'pkg.louder.pt2': '2× Lautsprecher-Ständer',
+    'pkg.louder.pt3': 'Bluetooth, AUX & XLR',
+    'pkg.louder.pt4': 'Bis 40h Akkulaufzeit',
     'pkg.addon.desc': 'Mach mehr aus deinem Paket — einfach dazubuchen',
     'range.title': 'Was planst du?',
     'range.1.sub': 'Drinnen · bis 50 Personen',
@@ -119,8 +129,18 @@ const translations = {
     'trust.4.title': 'Free pickup',
     'trust.4.sub': 'Central Vienna — easy to reach',
     'pkg.title': 'Our packages',
-    'pkg.loud.desc': 'House parties & birthdays up to 50 people — indoors, where the JBL lights set the mood',
-    'pkg.louder.desc': 'Garden & outdoor events up to 100 people — no power needed, works anywhere',
+    'pkg.loud.desc': '2× JBL PartyBox Stage 320 and 2× speaker stands.',
+    'pkg.louder.desc': '2× Soundboks 4 and 2× speaker stands.',
+    'pkg.loud.descLong': 'House parties & birthdays up to 50 people — indoors, where the JBL lights set the mood.',
+    'pkg.loud.pt1': '2× JBL PartyBox Stage 320',
+    'pkg.loud.pt2': '2× speaker stands',
+    'pkg.loud.pt3': 'Bluetooth, AUX & USB',
+    'pkg.loud.pt4': 'Up to 18h battery life',
+    'pkg.louder.descLong': 'Garden & outdoor events up to 100 people — no power needed, works anywhere.',
+    'pkg.louder.pt1': '2× Soundboks 4',
+    'pkg.louder.pt2': '2× speaker stands',
+    'pkg.louder.pt3': 'Bluetooth, AUX & XLR',
+    'pkg.louder.pt4': 'Up to 40h battery life',
     'pkg.addon.desc': 'Upgrade your package — add what you need',
     'range.title': 'What are you planning?',
     'range.1.sub': 'Indoors · up to 50 people',
@@ -654,12 +674,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /* ══════════════════════════
    PACKAGES — mobile carousel
-   CSS turns the grid into a snap-scrolling strip at <=900px. This adds
-   the dots and the same one-time hint bob as the main carousel: the first
-   time the strip crosses the middle of the screen, the packages shift left
-   to show a sliver of the next one. Only sideways input (a horizontal
-   swipe, i.e. the strip actually scrolling, or a dot) ends or prevents it;
-   vertical page scrolling does not.
+   CSS turns the grid into a snap-scrolling strip at <=900px, with the
+   next package already in view. This adds the dots.
    ══════════════════════════ */
 (function () {
   var grid = document.querySelector('.packages-grid');
@@ -668,7 +684,6 @@ document.addEventListener('DOMContentLoaded', () => {
     return getComputedStyle(c).display !== 'none';   // skip collapsed cards
   });
   if (cards.length < 2) return;
-  var mq = window.matchMedia('(max-width: 900px)');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var dots = document.createElement('div');
@@ -680,7 +695,6 @@ document.addEventListener('DOMContentLoaded', () => {
     d.className = 'carousel-dot';
     d.tabIndex = -1;
     d.addEventListener('click', function () {
-      horizontalInput();
       grid.scrollTo({ left: card.offsetLeft - grid.offsetLeft - 20, behavior: reduceMotion ? 'auto' : 'smooth' });
     });
     dots.appendChild(d);
@@ -693,53 +707,27 @@ document.addEventListener('DOMContentLoaded', () => {
       var dist = Math.abs(card.getBoundingClientRect().left - grid.getBoundingClientRect().left - 20);
       if (dist < bestDist) { bestDist = dist; best = i; }
     });
+    // scrolled to the end: the last entry can't reach the left edge
+    if (grid.scrollLeft >= grid.scrollWidth - grid.clientWidth - 2) best = cards.length - 1;
     Array.prototype.forEach.call(dots.children, function (d, i) {
       d.classList.toggle('is-active', i === best);
     });
   }
 
-  // ── First-view hint ──
-  var interacted = false, anims = null;
-  function horizontalInput() {
-    interacted = true;
-    if (anims) { anims.forEach(function (a) { a.cancel(); }); anims = null; }
-  }
-  var lastLeft = grid.scrollLeft;
-  grid.addEventListener('scroll', function () {
-    if (grid.scrollLeft !== lastLeft) { lastLeft = grid.scrollLeft; horizontalInput(); }
-    markActive();
-  }, { passive: true });
-  // a sideways finger movement ends the bob at once, before the strip scrolls
-  var touch = null;
-  grid.addEventListener('touchstart', function (e) {
-    touch = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-  }, { passive: true });
-  grid.addEventListener('touchmove', function (e) {
-    if (!touch) return;
-    var dx = e.touches[0].clientX - touch.x, dy = e.touches[0].clientY - touch.y;
-    if (Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) { horizontalInput(); touch = null; }
-  }, { passive: true });
+  grid.addEventListener('scroll', markActive, { passive: true });
 
-  if (!reduceMotion && 'IntersectionObserver' in window && grid.animate) {
-    var io = new IntersectionObserver(function (entries) {
-      if (!entries[0].isIntersecting || !mq.matches) return;
-      io.disconnect();
-      if (interacted) return;
-      setTimeout(function () {
-        if (interacted || !mq.matches) return;
-        var shift = -0.12 * cards[0].offsetWidth;
-        anims = cards.map(function (card) {
-          return card.animate([
-            { transform: 'translateX(0)', easing: 'cubic-bezier(0.3, 0, 0.2, 1)' },
-            { transform: 'translateX(' + shift + 'px)', easing: 'cubic-bezier(0.5, 0, 0.3, 1)', offset: 0.45 },
-            { transform: 'translateX(0)' }
-          ], { duration: 1000 });
-        });
-        anims[0].onfinish = function () { anims = null; };
-      }, 350);
-    }, { rootMargin: '-40% 0px -40% 0px' });
-    io.observe(grid);
-  }
+  // Package photos and add-on tiles are booking links: each opens its
+  // Booqable product (the hidden widget named in data-bq).
+  Array.prototype.forEach.call(document.querySelectorAll('[data-bq]'), function (el) {
+    function book() {
+      var b = document.querySelector('#' + el.dataset.bq + ' button, #' + el.dataset.bq + ' a');
+      if (b) b.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+    }
+    el.addEventListener('click', book);
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); book(); }
+    });
+  });
 
   markActive();
 })();
@@ -851,10 +839,11 @@ document.addEventListener('DOMContentLoaded', () => {
   if (slides.length < 2) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;  // keep full size, stacked normally
 
-  var MARK = 0.2;                    // reference line, as a share of the screen height from the top
+  var MARK = 0.5;                    // trigger line, as a share of the screen height from the top
   var TAU = 140;                     // ms: how quickly shares catch up with their targets
   var root = document.documentElement;
-  var links = slides.map(function (s) { return s.querySelector('.slide-link'); });
+  var links = slides.map(function (s) { return s.querySelector('.slide-link, .slide-head'); });
+  var linkTop = [], linkH = [];
   var n = slides.length;
   var MAX = 0, MIN = 0, EVEN = 0, stackTop = 0, vh = 0;
   var current = [], shown = [];
@@ -866,7 +855,11 @@ document.addEventListener('DOMContentLoaded', () => {
     MAX = slides[0].offsetHeight;                       // full height (from CSS)
     var rest = parseFloat(getComputedStyle(slides[0]).getPropertyValue('--slide-rest'));
     var need = 0;                                       // never smaller than a title needs
-    links.forEach(function (l) { if (l) need = Math.max(need, l.offsetHeight); });
+    links.forEach(function (l, i) {
+      linkTop[i] = l ? l.offsetTop : 0;                 // where it sits at full height
+      linkH[i] = l ? l.offsetHeight : 0;
+      if (l) need = Math.max(need, l.offsetHeight);
+    });
     MIN = Math.max(rest > 0 ? rest : Math.round(MAX / 2), need);
     EVEN = (MAX + MIN * (n - 1)) / n;
     stack.style.height = (MAX + MIN * (n - 1)) + 'px';   // the constant total
@@ -879,10 +872,12 @@ document.addEventListener('DOMContentLoaded', () => {
     apply();
   }
 
-  // the section whose zone holds the reference line, or -1 outside them
+  // The scroll range from the stack's top reaching the trigger line to its
+  // bottom reaching it is split into n equal zones, so every section stays
+  // open for the same amount of scrolling (EVEN px each, the average share).
   function activeIndex(scrollY) {
-    var d = scrollY + vh * MARK - stackTop;
-    var i = Math.floor((d + MIN / 2) / MIN);
+    var d = scrollY + vh * MARK - stackTop;    // trigger line, in stack coordinates
+    var i = Math.floor(d / EVEN);
     return i >= 0 && i < n ? i : -1;
   }
   function target(i, a) { return a < 0 ? EVEN : (i === a ? MAX : MIN); }
@@ -900,7 +895,12 @@ document.addEventListener('DOMContentLoaded', () => {
     var y = 0;
     for (var i = 0; i < n; i++) {
       var h = current[i];
-      var off = Math.round(y * 2) / 2, txt = Math.round((h - MAX) / 2 * 2) / 2;
+      // text: centred in the visible part when closed, back at its own
+      // place (centred, or the packages heading at the top) when open
+      var t = MAX > MIN ? Math.min(1, Math.max(0, (h - MIN) / (MAX - MIN))) : 1;
+      var closedTop = (MIN - linkH[i]) / 2;
+      var shift = closedTop + t * (linkTop[i] - closedTop) - linkTop[i];
+      var off = Math.round(y * 2) / 2, txt = Math.round(shift * 2) / 2;
       var key = off + '|' + txt;
       if (shown[i] !== key) {
         shown[i] = key;

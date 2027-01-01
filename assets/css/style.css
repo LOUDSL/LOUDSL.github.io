@@ -1012,25 +1012,18 @@ section { padding: 80px 48px; }
 .pkg-addons .package-desc { margin-bottom: 20px; }
 .addon-list { display: flex; flex-direction: column; gap: 10px; }
 
-/* Desktop: LOUD and LOUDER side by side; Add-ons as a compact full-width
-   strip underneath, heading on the left and the add-ons in a row. */
+/* Desktop: LOUD and LOUDER side by side, Add-ons as a narrower column on
+   the right: heading, then the add-ons listed one under another. */
 @media (min-width: 901px) {
-  .packages-grid { grid-template-columns: 1fr 1fr; row-gap: 24px; }
-  .pkg-addons { grid-column: 1 / -1; }
-  .pkg-addons .package-body {
-    flex-direction: row;
-    align-items: center;
-    gap: 56px;
-  }
-  .pkg-addons .package-body > .package-name { margin: 0; flex: 0 0 auto; }
+  .packages-grid { grid-template-columns: 1fr 1fr minmax(240px, 0.6fr); column-gap: 32px; }
+  .pkg-addons .package-body { justify-content: flex-start; }
   .pkg-addons .package-desc { display: none; }
-  .addon-list { flex: 1; flex-direction: row; gap: 56px; }
+  .addon-list { gap: 20px; }
   .addon-list .addon-row {
-    flex: 0 0 auto;           /* sized to content, packed to the left */
     flex-direction: column;   /* name block, then price, both left-aligned */
     align-items: flex-start;
     justify-content: flex-start;
-    gap: 10px;
+    gap: 6px;
     padding: 0;
   }
 }
@@ -1995,6 +1988,7 @@ footer {
    (Akku, Aktiv, Licht & Effekte, Powerstation)
    ══════════════════════════ */
 section.slide {
+  --slide-rest: 240px;   /* resting (collapsed) height: half of 686px, -30% */
   position: relative;
   overflow: hidden;
   background: var(--black);
@@ -2051,7 +2045,7 @@ section.slide {
   max-width: 400px;
 }
 @media (max-width: 768px) {
-  section.slide { padding: 0; height: 384px; --slide-full: 384px; --slide-rest: 192px; }   /* full 384px; resting 240px -20% */
+  section.slide { padding: 0; height: 384px; --slide-full: 384px; --slide-rest: 134px; }   /* full 384px; resting 192px -30% */
   .slide-link { padding: 0 24px; }              /* no vertical padding so the text fits at rest */
   .slide-link .section-label { margin-bottom: 12px; }
 }
@@ -2250,4 +2244,379 @@ section.slide {
   color: var(--black);
   font-weight: 700;
   border-color: var(--green);
+}
+
+/* ══════════════════════════
+   PACKAGES as the first expanding section
+   Closed it shows only its heading (centred by main.js); open, the
+   heading sits at the top and the LOUD / LOUDER cards fade in below it.
+   ══════════════════════════ */
+section.slide.pkg-slide {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 40px 56px;
+}
+.pkg-slide .packages-header { margin-bottom: 20px; flex: none; }
+.pkg-slide .packages-header .section-title { font-size: clamp(40px, 5vw, 64px) !important; margin: 0; line-height: 1; }  /* = slide titles */
+.pkg-slide .packages-grid { flex: 1; min-height: 0; }
+.pkg-slide .packages-grid .package-card.pkg-side { min-height: 0; height: 100%; }
+.pkg-slide .pkg-side .package-img { height: 88%; }
+.pkg-slide .packages-grid .package-desc { font-size: 17px; margin-bottom: 14px; }
+.pkg-slide .packages-grid .package-features li { font-size: 16px; padding: 4px 0; }
+.pkg-slide .packages-grid .package-price { font-size: 44px; }
+.pkg-slide .packages-grid .package-price span { font-size: 16px; }
+
+.slides-anim .pkg-slide .packages-grid,
+.slides-anim .pkg-slide .pkg-dots { transition: opacity 0.45s ease, transform 0.45s ease; }
+.slides-anim .pkg-slide:not(.is-open) .packages-grid,
+.slides-anim .pkg-slide:not(.is-open) .pkg-dots { opacity: 0; transform: translateY(12px); pointer-events: none; }
+
+@media (max-width: 900px) {
+  .pkg-slide .packages-grid { height: auto; }
+  .pkg-slide .pkg-dots { margin-top: 12px; flex: none; }
+}
+/* Phones: the card keeps the image on the right and the text on the left,
+   with smaller text, so it fits the 384px section. */
+@media (max-width: 768px) {
+  section.slide.pkg-slide { padding: 20px 20px 16px; }
+  .pkg-slide .packages-header { margin-bottom: 10px; }
+  .pkg-slide .packages-grid { padding-bottom: 0; }
+  .pkg-slide .packages-grid .package-card.pkg-side { display: flex; align-items: center; }
+  .pkg-slide .pkg-side .package-img {
+    position: absolute; top: 50%; right: 0; transform: translateY(-50%);
+    width: 42%; height: 78%;
+  }
+  .pkg-slide .pkg-side .package-img img { scale: 1; translate: 0; object-position: right center; }
+  .pkg-slide .pkg-side .package-body { width: 60%; padding-top: 0; }
+  .pkg-slide .packages-grid .package-name { font-size: 32px; }
+  .pkg-slide .packages-grid .package-desc { font-size: 12.5px; line-height: 1.45; margin-bottom: 8px; }
+  .pkg-slide .packages-grid .package-features { margin-bottom: 8px; }
+  .pkg-slide .packages-grid .package-features li { font-size: 12px; padding: 2px 0; gap: 8px; }
+  .pkg-slide .packages-grid .package-features li::before { width: 6px; height: 6px; }
+  .pkg-slide .packages-grid .package-price { font-size: 30px; }
+  .pkg-slide .packages-grid .package-price span { font-size: 12px; }
+  .pkg-slide .packages-grid .featured-badge { font-size: 10px; padding: 3px 8px; height: 22px; }
+}
+
+/* Packages background photo: darkened evenly (the cards span the full
+   width), a little more at the top behind the heading and at the bottom. */
+.pkg-fade {
+  position: absolute;
+  inset: 0;
+  /* the speaker sections' left-to-right black fade, over an even darkening */
+  background:
+    linear-gradient(to right, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.75) 50%, rgba(0,0,0,0.1) 100%),
+    rgba(10,10,10,0.35);
+}
+.pkg-slide > .packages-header,
+.pkg-slide > .packages-grid,
+.pkg-slide > .pkg-dots { position: relative; z-index: 1; }
+
+/* Phones: Add-ons as the third card, compact enough for the 384px section */
+@media (max-width: 768px) {
+  .slides-stack .pkg-slide .pkg-addons .package-body { padding: 0; }
+  .slides-stack .pkg-slide .pkg-addons .package-name { font-size: 32px; margin-bottom: 4px; }
+  .slides-stack .pkg-slide .pkg-addons .package-desc { font-size: 12.5px; margin-bottom: 10px; }
+  .slides-stack .pkg-slide .addon-list { gap: 4px; }
+  .slides-stack .pkg-slide .addon-row { padding: 8px 0; }
+  .slides-stack .pkg-slide .addon-row > div:first-child > div:first-child { font-size: 18px !important; }
+  .slides-stack .pkg-slide .addon-row > div:first-child > div:nth-child(2) { font-size: 11px !important; margin-top: 1px !important; }
+  .slides-stack .pkg-slide .addon-row > div:last-child > span { font-size: 18px !important; }
+}
+
+/* Desktop, in the expanding section: the three columns start at the same
+   top, so LOUD, LOUDER and ADD-ONS line up across. */
+@media (min-width: 901px) {
+  .slides-stack .pkg-slide .packages-grid .package-card.pkg-side { align-items: flex-start; padding-top: 24px; }
+  .slides-stack .pkg-slide .pkg-addons { padding-top: 24px; }
+  .slides-stack .pkg-slide .pkg-addons .package-body { padding: 0; }
+}
+
+/* Narrow desktops (901-1200px): three columns are tight, so the package
+   text is a little smaller and the photos stay out of the text's way. */
+@media (min-width: 901px) and (max-width: 1200px) {
+  .slides-stack .pkg-slide .packages-grid .package-desc { font-size: 14px; }
+  .slides-stack .pkg-slide .packages-grid .package-features li { font-size: 13px; padding: 2px 0; }
+  .slides-stack .pkg-slide .packages-grid .package-price { font-size: 36px; }
+  .slides-stack .pkg-slide .pkg-side .package-body { width: 60%; }
+}
+
+/* ══════════════════════════
+   PACKAGES — square boxes in the review-card style
+   Only the package photo (and, for Add-ons, the add-on list) sits in the
+   reviews' translucent box. All boxes are the same square; the name and
+   text sit underneath, so the three headings line up.
+   ══════════════════════════ */
+.slides-stack .pkg-slide { --pkg-sq: 220px; }
+.slides-stack .pkg-slide .pkg-side .package-img,
+.slides-stack .pkg-slide .pkg-addons .addon-list {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: var(--pkg-sq);
+  height: var(--pkg-sq);
+}
+.slides-stack .pkg-slide .pkg-side .package-img { padding: 12px; }
+.slides-stack .pkg-slide .pkg-side .package-img img { width: 100%; height: 100%; object-fit: contain; object-position: center; scale: 1; translate: 0; }
+.slides-stack .pkg-slide .pkg-side .package-img .featured-badge { top: 10px; right: 10px; }
+.slides-stack .pkg-slide .pkg-addons .package-desc { display: none; }
+.slides-stack .pkg-slide .pkg-addons .package-body > .package-name { order: 2; margin: 16px 0 0; }
+.slides-stack .pkg-slide .pkg-addons .addon-list {
+  order: 1;
+  display: flex; flex-direction: column; justify-content: space-evenly;
+  gap: 0; padding: 4px 16px;
+}
+.slides-stack .pkg-slide .pkg-addons .addon-row {
+  flex-direction: column; align-items: flex-start; gap: 2px; padding: 0;
+}
+.slides-stack .pkg-slide .addon-row > div:first-child > div:first-child { font-size: 16px !important; }
+.slides-stack .pkg-slide .addon-row > div:first-child > div:nth-child(2) { font-size: 11px !important; margin-top: 0 !important; }
+.slides-stack .pkg-slide .addon-row > div:last-child > span { font-size: 16px !important; }
+@media (min-width: 901px) {
+  .slides-stack .pkg-slide .packages-grid > .package-card,
+  .slides-stack .pkg-slide .packages-grid > .package-card.pkg-side {
+    display: flex; flex-direction: column; align-items: flex-start;
+    height: 100%; padding: 0;
+  }
+  .slides-stack .pkg-slide .pkg-side .package-img {
+    position: relative; top: auto; right: auto; left: auto; bottom: auto; transform: none;
+    flex: none; margin: 0 0 16px;
+  }
+  .slides-stack .pkg-slide .pkg-side .package-body,
+  .slides-stack .pkg-slide .pkg-addons .package-body { width: 100%; padding: 0; display: flex; flex-direction: column; }
+  .slides-stack .pkg-slide .packages-grid .package-name { font-size: 32px; margin-bottom: 6px; }
+  .slides-stack .pkg-slide .packages-grid .package-desc { font-size: 14px; line-height: 1.5; margin-bottom: 10px; }
+  .slides-stack .pkg-slide .packages-grid .package-features { margin-bottom: 10px; }
+  .slides-stack .pkg-slide .packages-grid .package-features li { font-size: 13px; padding: 2px 0; }
+  .slides-stack .pkg-slide .packages-grid .package-price { font-size: 32px; }
+  .slides-stack .pkg-slide .packages-grid .package-price span { font-size: 13px; }
+}
+/* Phones: a smaller square photo centred at the top of the card, with the
+   name, description and price underneath. Add-ons: the square list, name
+   below. */
+@media (max-width: 768px) {
+  .slides-stack .pkg-slide { --pkg-sq: 228px; }
+  .slides-stack .pkg-slide .packages-grid .package-card.pkg-side { display: flex; flex-direction: column; align-items: stretch; }
+  .slides-stack .pkg-slide .pkg-side .package-img {
+    position: relative; top: auto; right: auto; bottom: auto; left: auto; transform: none;
+    width: 156px; height: 156px; flex: none; margin: 0 auto 8px; padding: 8px;
+  }
+  .slides-stack .pkg-slide .pkg-side .package-img .featured-badge { top: 6px; right: 6px; font-size: 9px; padding: 3px 6px; height: auto; }
+  .slides-stack .pkg-slide .pkg-side .package-body { width: auto; padding: 0; }
+  .slides-stack .pkg-slide .pkg-side .package-name { font-size: 26px; margin-bottom: 4px; }
+  .slides-stack .pkg-slide .pkg-side .package-desc { font-size: 12px; line-height: 1.4; margin-bottom: 6px; }
+  .slides-stack .pkg-slide .pkg-side .package-price { font-size: 26px; }
+  .slides-stack .pkg-slide .pkg-addons .package-body { display: flex; flex-direction: column; align-items: center; padding: 0; }
+  .slides-stack .pkg-slide .pkg-addons .package-body > .package-name { margin-top: 10px; }
+}
+
+/* Desktop: the squares grow into the room the bullet lists left
+   (256px at 1024 wide, up to 360px from 1440px). */
+@media (min-width: 901px) {
+  .slides-stack .pkg-slide { --pkg-sq: clamp(220px, 25vw, 360px); }
+  .slides-stack .pkg-slide .packages-grid { grid-template-columns: 1fr 1fr 1fr; }
+  /* each square centred in its column; the text below keeps the column width */
+  .slides-stack .pkg-slide .pkg-side .package-img,
+  .slides-stack .pkg-slide .pkg-addons .addon-list { align-self: center; margin-left: auto; margin-right: auto; }
+}
+
+/* Desktop: the text under each square keeps to the square's width and sits
+   with it as one item (left-aligned inside that width). */
+@media (min-width: 901px) {
+  .slides-stack .pkg-slide .pkg-side .package-body,
+  .slides-stack .pkg-slide .pkg-addons .package-body { width: var(--pkg-sq); margin: 0 auto; }
+  .slides-stack .pkg-slide .packages-grid .package-desc { font-size: 13px; line-height: 1.45; }
+}
+/* Phones: the photo and its text scale together with the screen width,
+   as one unit (sizes as on a 390px-wide phone, capped there). */
+@media (max-width: 768px) {
+  .slides-stack .pkg-slide .pkg-side .package-img { width: min(49vw, 192px); height: min(49vw, 192px); }
+  .slides-stack .pkg-slide .pkg-side .package-name { font-size: min(5.64vw, 22px); margin-bottom: 2px; }
+  .slides-stack .pkg-slide .pkg-side .package-desc { font-size: min(2.82vw, 11px); line-height: 1.35; margin-bottom: 4px; }
+  .slides-stack .pkg-slide .pkg-side .package-price { font-size: min(5.64vw, 22px); }
+  .slides-stack .pkg-slide .pkg-side .package-price span { font-size: min(2.82vw, 11px); }
+  /* as on desktop: the text keeps to its square's width, centred with it,
+     left-aligned inside */
+  .slides-stack .pkg-slide .pkg-side .package-body { width: min(49vw, 192px); margin: 0 auto; }
+  .slides-stack .pkg-slide .pkg-addons .package-body { width: min(49vw, 192px); margin: 0 auto; align-items: stretch; }
+  /* Add-ons: the same square as the photos, its contents scaled to match */
+  .slides-stack .pkg-slide .pkg-addons .addon-list { width: min(49vw, 192px); height: min(49vw, 192px); padding: 2px min(3vw, 12px); }
+  .slides-stack .pkg-slide .pkg-addons .addon-row > div:first-child > div:first-child { font-size: min(3.6vw, 14px) !important; }
+  .slides-stack .pkg-slide .pkg-addons .addon-row > div:first-child > div:nth-child(2) { font-size: min(2.3vw, 9px) !important; }
+  .slides-stack .pkg-slide .pkg-addons .addon-row > div:last-child > span { font-size: min(3.6vw, 14px) !important; }
+  .slides-stack .pkg-slide .pkg-addons .addon-plus-icon { width: min(3.6vw, 14px); height: min(3.6vw, 14px); }
+  .slides-stack .pkg-slide .pkg-addons .package-body > .package-name { font-size: min(5.64vw, 22px); margin-top: 8px; }
+}
+
+/* Phones: the package strip is left-aligned, each entry only as wide as its
+   square, so the next entry is already in view. */
+@media (max-width: 768px) {
+  .slides-stack .pkg-slide .packages-grid { gap: 24px; }
+  .slides-stack .pkg-slide .packages-grid > .package-card { flex: 0 0 min(49vw, 192px); }
+  .slides-stack .pkg-slide .pkg-side .package-img,
+  .slides-stack .pkg-slide .pkg-side .package-body,
+  .slides-stack .pkg-slide .pkg-addons .package-body { margin-left: 0; margin-right: 0; }
+  /* two of the three entries are in view at once, so the strip has only
+     two stops and the dots would mislead: the peeking entry is the cue */
+  .slides-stack .pkg-slide .pkg-dots { display: none; }
+}
+
+/* Package name and price at 22px, "statt €…" on the price's line; the
+   squares grow into the height this frees. */
+.slides-stack .pkg-slide .packages-grid .package-name { font-size: 22px; }
+.slides-stack .pkg-slide .packages-grid .package-price { font-size: 22px; }
+.slides-stack .pkg-slide .packages-grid .package-price span { display: inline; margin: 0 0 0 8px; }
+@media (min-width: 901px) {
+  .slides-stack .pkg-slide { --pkg-sq: clamp(220px, min(28vw, calc((100vw - 176px) / 3)), 400px); }   /* never wider than a column */
+}
+@media (max-width: 768px) {
+  .slides-stack .pkg-slide .packages-grid .package-name,
+  .slides-stack .pkg-slide .packages-grid .package-price { font-size: min(5.64vw, 22px); }
+}
+
+/* Package description: 15px, at most two lines (clipped with "…" beyond),
+   always reserving two lines so the price sits just below it in the same
+   place on every card. */
+.slides-stack .pkg-slide .packages-grid .pkg-side .package-desc {
+  font-size: 15px;
+  line-height: 1.35;
+  height: calc(2 * 1.35em);
+  margin: 0 0 8px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+.slides-stack .pkg-slide .packages-grid .pkg-side .package-price { margin-top: 0; }
+.slides-stack .pkg-slide .packages-grid .pkg-side .package-price { line-height: 1; }
+.slides-stack .pkg-slide .packages-grid .pkg-side .package-price span { line-height: 1; }
+.slides-stack .pkg-slide .packages-grid .pkg-side .package-footer { margin-top: 0; padding-top: 0; }
+
+/* The package photo is the booking link */
+.pkg-book { cursor: pointer; transition: border-color 0.2s; }
+.slides-stack .pkg-slide .pkg-side .package-img.pkg-book:hover,
+.slides-stack .pkg-slide .pkg-side .package-img.pkg-book:focus-visible { border-color: var(--green); outline: none; }
+
+/* Add-ons: each one is its own translucent tile and the whole tile adds it
+   to the cart; the plus reacts when the tile is hovered or focused. */
+.slides-stack .pkg-slide .pkg-addons .addon-list { gap: 8px; padding: 8px; justify-content: stretch; }
+.slides-stack .pkg-slide .pkg-addons .addon-row {
+  flex: 1 1 0;
+  justify-content: center;
+  padding: 0 12px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  min-height: 0;
+}
+.slides-stack .pkg-slide .pkg-addons .addon-row:hover,
+.slides-stack .pkg-slide .pkg-addons .addon-row:focus-visible { border-color: var(--green); outline: none; }
+.addon-row:hover .addon-plus-icon,
+.addon-row:focus-visible .addon-plus-icon { transform: scale(1.15); }
+.addon-plus { display: inline-block; line-height: 0; flex-shrink: 0; }
+/* Desktop: the tiles' text grows to fill the square */
+@media (min-width: 901px) {
+  .slides-stack .pkg-slide .addon-row > div:first-child > div:first-child { font-size: clamp(16px, 1.5vw, 22px) !important; }
+  .slides-stack .pkg-slide .addon-row > div:first-child > div:nth-child(2) { font-size: clamp(11px, 0.95vw, 14px) !important; margin-top: 2px !important; }
+  .slides-stack .pkg-slide .addon-row > div:last-child > span { font-size: clamp(16px, 1.5vw, 22px) !important; }
+  .slides-stack .pkg-slide .pkg-addons .addon-plus-icon { width: clamp(14px, 1.2vw, 18px); height: clamp(14px, 1.2vw, 18px); }
+}
+@media (max-width: 768px) {
+  .slides-stack .pkg-slide .pkg-addons .addon-list { gap: 5px; padding: 5px; }
+  .slides-stack .pkg-slide .pkg-addons .addon-row { padding: 0 8px; gap: 0; }
+}
+
+/* Add-on price sits beside the name, where the plus was, at the name's size */
+.addon-price {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  color: var(--green);
+  letter-spacing: 0;
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════
+   PACKAGES desktop — photo and text side by side
+   Each package is a tall photo panel with its name, longer description and
+   price beside it; the photo panels and the Add-ons panel share one size
+   and fill the section's height. Phones keep the short description.
+   ══════════════════════════ */
+.package-desc .desc-long { display: none; }
+@media (min-width: 901px) {
+  .slides-stack .pkg-slide {
+    --pkg-t: clamp(170px, 16vw, 260px);                                   /* text column */
+    --pkg-w: calc((100vw - 112px - 2 * var(--pkg-t) - 48px - 80px) / 3);  /* each panel */
+    --pkg-h: 500px;
+  }
+  .slides-stack .pkg-slide .packages-grid {
+    grid-template-columns: auto auto auto;
+    justify-content: space-between;
+    column-gap: 40px;
+    height: var(--pkg-h);
+  }
+  .slides-stack .pkg-slide .packages-grid > .package-card.pkg-side {
+    display: grid;
+    grid-template-columns: var(--pkg-w) var(--pkg-t);
+    column-gap: 24px;
+    align-items: start;
+    height: var(--pkg-h);
+  }
+  .slides-stack .pkg-slide .pkg-side .package-img {
+    width: var(--pkg-w);
+    height: var(--pkg-h);
+    margin: 0;
+  }
+  .slides-stack .pkg-slide .pkg-side .package-body {
+    width: var(--pkg-t);
+    margin: 0;
+    padding: 0;
+  }
+  .slides-stack .pkg-slide .packages-grid .pkg-side .package-desc {
+    height: auto;
+    display: block;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+    overflow: visible;
+    margin: 0 0 16px;
+  }
+  .package-desc .desc-short { display: none; }
+  .package-desc .desc-long { display: inline; }
+
+  /* Add-ons: one panel of the same size, its heading inside at the top */
+  .slides-stack .pkg-slide .packages-grid > .package-card.pkg-addons { width: var(--pkg-w); height: var(--pkg-h); }
+  .slides-stack .pkg-slide .pkg-addons .package-body {
+    width: var(--pkg-w);
+    height: var(--pkg-h);
+    margin: 0;
+    padding: 16px;
+    box-sizing: border-box;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+  }
+  .slides-stack .pkg-slide .pkg-addons .package-body > .package-name { order: 0; margin: 0 0 12px; }
+  .slides-stack .pkg-slide .pkg-addons .addon-list {
+    width: 100%; max-width: 100%; height: auto; flex: 1; min-height: 0; box-sizing: border-box;
+    padding: 0; background: none; border: 0; aspect-ratio: auto;
+  }
+}
+
+/* Desktop: the technical details as grey dot points under the description */
+.package-desc .desc-points { display: none; }
+@media (min-width: 901px) {
+  .slides-stack .pkg-slide .package-desc .desc-points {
+    display: block;
+    list-style: disc;
+    margin: 10px 0 0;
+    padding: 0 0 0 18px;
+  }
+  .slides-stack .pkg-slide .package-desc .desc-points li { margin: 2px 0; padding: 0; background: none; }
+  .slides-stack .pkg-slide .package-desc .desc-points li::before { content: none; }
+  .slides-stack .pkg-slide .package-desc .desc-points li::marker { color: rgba(255,255,255,0.45); }
 }
