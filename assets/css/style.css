@@ -2500,3 +2500,34 @@ section.slide.pkg-slide {
 .pkg-book { cursor: pointer; transition: border-color 0.2s; }
 .slides-stack .pkg-slide .pkg-side .package-img.pkg-book:hover,
 .slides-stack .pkg-slide .pkg-side .package-img.pkg-book:focus-visible { border-color: var(--green); outline: none; }
+
+/* Add-ons: each one is its own translucent tile and the whole tile adds it
+   to the cart; the plus reacts when the tile is hovered or focused. */
+.slides-stack .pkg-slide .pkg-addons .addon-list { gap: 8px; padding: 8px; justify-content: stretch; }
+.slides-stack .pkg-slide .pkg-addons .addon-row {
+  flex: 1 1 0;
+  justify-content: center;
+  padding: 0 12px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  min-height: 0;
+}
+.slides-stack .pkg-slide .pkg-addons .addon-row:hover,
+.slides-stack .pkg-slide .pkg-addons .addon-row:focus-visible { border-color: var(--green); outline: none; }
+.addon-row:hover .addon-plus-icon,
+.addon-row:focus-visible .addon-plus-icon { transform: scale(1.15); }
+.addon-plus { display: inline-block; line-height: 0; flex-shrink: 0; }
+/* Desktop: the tiles' text grows to fill the square */
+@media (min-width: 901px) {
+  .slides-stack .pkg-slide .addon-row > div:first-child > div:first-child { font-size: clamp(16px, 1.5vw, 22px) !important; }
+  .slides-stack .pkg-slide .addon-row > div:first-child > div:nth-child(2) { font-size: clamp(11px, 0.95vw, 14px) !important; margin-top: 2px !important; }
+  .slides-stack .pkg-slide .addon-row > div:last-child > span { font-size: clamp(16px, 1.5vw, 22px) !important; }
+  .slides-stack .pkg-slide .pkg-addons .addon-plus-icon { width: clamp(14px, 1.2vw, 18px); height: clamp(14px, 1.2vw, 18px); }
+}
+@media (max-width: 768px) {
+  .slides-stack .pkg-slide .pkg-addons .addon-list { gap: 5px; padding: 5px; }
+  .slides-stack .pkg-slide .pkg-addons .addon-row { padding: 0 8px; gap: 0; }
+}

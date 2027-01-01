@@ -696,9 +696,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   grid.addEventListener('scroll', markActive, { passive: true });
 
-  // The package photo is the booking link: it opens that package's
-  // Booqable product (the hidden widget below the price).
-  Array.prototype.forEach.call(document.querySelectorAll('.pkg-book'), function (el) {
+  // Package photos and add-on tiles are booking links: each opens its
+  // Booqable product (the hidden widget named in data-bq).
+  Array.prototype.forEach.call(document.querySelectorAll('[data-bq]'), function (el) {
     function book() {
       var b = document.querySelector('#' + el.dataset.bq + ' button, #' + el.dataset.bq + ' a');
       if (b) b.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
