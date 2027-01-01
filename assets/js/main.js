@@ -654,12 +654,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /* ══════════════════════════
    PACKAGES — mobile carousel
-   CSS turns the grid into a snap-scrolling strip at <=900px. This adds
-   the dots and the same one-time hint bob as the main carousel: the first
-   time the strip crosses the middle of the screen, the packages shift left
-   to show a sliver of the next one. Only sideways input (a horizontal
-   swipe, i.e. the strip actually scrolling, or a dot) ends or prevents it;
-   vertical page scrolling does not.
+   CSS turns the grid into a snap-scrolling strip at <=900px, with the
+   next package already in view. This adds the dots.
    ══════════════════════════ */
 (function () {
   var grid = document.querySelector('.packages-grid');
@@ -668,7 +664,6 @@ document.addEventListener('DOMContentLoaded', () => {
     return getComputedStyle(c).display !== 'none';   // skip collapsed cards
   });
   if (cards.length < 2) return;
-  var mq = window.matchMedia('(max-width: 900px)');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var dots = document.createElement('div');
@@ -680,7 +675,6 @@ document.addEventListener('DOMContentLoaded', () => {
     d.className = 'carousel-dot';
     d.tabIndex = -1;
     d.addEventListener('click', function () {
-      horizontalInput();
       grid.scrollTo({ left: card.offsetLeft - grid.offsetLeft - 20, behavior: reduceMotion ? 'auto' : 'smooth' });
     });
     dots.appendChild(d);
@@ -693,63 +687,14 @@ document.addEventListener('DOMContentLoaded', () => {
       var dist = Math.abs(card.getBoundingClientRect().left - grid.getBoundingClientRect().left - 20);
       if (dist < bestDist) { bestDist = dist; best = i; }
     });
+    // scrolled to the end: the last entry can't reach the left edge
+    if (grid.scrollLeft >= grid.scrollWidth - grid.clientWidth - 2) best = cards.length - 1;
     Array.prototype.forEach.call(dots.children, function (d, i) {
       d.classList.toggle('is-active', i === best);
     });
   }
 
-  // ── First-view hint ──
-  var interacted = false, anims = null;
-  function horizontalInput() {
-    interacted = true;
-    if (anims) { anims.forEach(function (a) { a.cancel(); }); anims = null; }
-  }
-  var lastLeft = grid.scrollLeft;
-  grid.addEventListener('scroll', function () {
-    if (grid.scrollLeft !== lastLeft) { lastLeft = grid.scrollLeft; horizontalInput(); }
-    markActive();
-  }, { passive: true });
-  // a sideways finger movement ends the bob at once, before the strip scrolls
-  var touch = null;
-  grid.addEventListener('touchstart', function (e) {
-    touch = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-  }, { passive: true });
-  grid.addEventListener('touchmove', function (e) {
-    if (!touch) return;
-    var dx = e.touches[0].clientX - touch.x, dy = e.touches[0].clientY - touch.y;
-    if (Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) { horizontalInput(); touch = null; }
-  }, { passive: true });
-
-  function bob() {
-        if (interacted || !mq.matches) return;
-        var shift = -0.12 * cards[0].offsetWidth;
-        anims = cards.map(function (card) {
-          return card.animate([
-            { transform: 'translateX(0)', easing: 'cubic-bezier(0.3, 0, 0.2, 1)' },
-            { transform: 'translateX(' + shift + 'px)', easing: 'cubic-bezier(0.5, 0, 0.3, 1)', offset: 0.45 },
-            { transform: 'translateX(0)' }
-          ], { duration: 1000 });
-        });
-        anims[0].onfinish = function () { anims = null; };
-  }
-  var slide = grid.closest('section.slide');
-  if (!reduceMotion && grid.animate && slide && slide.closest('.slides-stack')) {   // (slides script runs later)
-    // inside the expanding sections: bob once the packages section opens
-    var mo = new MutationObserver(function () {
-      if (!slide.classList.contains('is-open') || !mq.matches) return;
-      mo.disconnect();
-      setTimeout(function () { if (!interacted && mq.matches) bob(); }, 500);
-    });
-    mo.observe(slide, { attributes: true, attributeFilter: ['class'] });
-  } else if (!reduceMotion && 'IntersectionObserver' in window && grid.animate) {
-    var io = new IntersectionObserver(function (entries) {
-      if (!entries[0].isIntersecting || !mq.matches) return;
-      io.disconnect();
-      if (interacted) return;
-      setTimeout(function () { if (!interacted && mq.matches) bob(); }, 350);
-    }, { rootMargin: '-40% 0px -40% 0px' });
-    io.observe(grid);
-  }
+  grid.addEventListener('scroll', markActive, { passive: true });
 
   markActive();
 })();

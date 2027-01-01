@@ -2450,3 +2450,16 @@ section.slide.pkg-slide {
   .slides-stack .pkg-slide .pkg-addons .addon-plus-icon { width: min(3.6vw, 14px); height: min(3.6vw, 14px); }
   .slides-stack .pkg-slide .pkg-addons .package-body > .package-name { font-size: min(5.64vw, 22px); margin-top: 8px; }
 }
+
+/* Phones: the package strip is left-aligned, each entry only as wide as its
+   square, so the next entry is already in view. */
+@media (max-width: 768px) {
+  .slides-stack .pkg-slide .packages-grid { gap: 24px; }
+  .slides-stack .pkg-slide .packages-grid > .package-card { flex: 0 0 min(42vw, 164px); }
+  .slides-stack .pkg-slide .pkg-side .package-img,
+  .slides-stack .pkg-slide .pkg-side .package-body,
+  .slides-stack .pkg-slide .pkg-addons .package-body { margin-left: 0; margin-right: 0; }
+  /* two of the three entries are in view at once, so the strip has only
+     two stops and the dots would mislead: the peeking entry is the cue */
+  .slides-stack .pkg-slide .pkg-dots { display: none; }
+}
