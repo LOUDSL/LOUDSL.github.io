@@ -925,16 +925,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 /* ══════════════════════════
-   BOOQABLE POPUP — grunge texture background
+   BOOQABLE POPUP — pure black background
    Booqable builds its product popup itself and styles it with its own
    classes, so it is found rather than named: inside anything Booqable
    adds (class/id mentioning "booqable", or tagged [data-bq-ui], shadow
-   roots included), any large white box is the popup panel. It gets the
-   texture inline; inside it, white wrappers turn transparent and dark
+   roots included), any large white box is the popup panel. It gets a pure
+   black background inline; inside it, white wrappers turn transparent and dark
    text turns white. Form fields and buttons are left as Booqable draws them.
    ══════════════════════════ */
 (function () {
-  var TILE = new URL('assets/images/grunge-wall-tile.jpg', document.baseURI).href;
   var ROOTS = '[class*="booqable"], [id*="booqable"], [data-bq-ui], .booqable-quickview-inner';
   function collect(root, out) {
     root.querySelectorAll(ROOTS).forEach(function (el) {
@@ -950,10 +949,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function skip(el) { return el.closest('input, select, textarea, button, [role="button"], img, picture'); }
   function darken(panel) {
     var s = panel.style;
-    s.setProperty('background-color', '#0A0A0A', 'important');
-    s.setProperty('background-image', 'linear-gradient(rgba(10,10,10,0.9), rgba(10,10,10,0.9)), url("' + TILE + '")', 'important');
-    s.setProperty('background-size', 'auto, 900px 900px', 'important');
-    s.setProperty('background-repeat', 'repeat', 'important');
+    s.setProperty('background', '#000', 'important');
     s.setProperty('color', '#fff', 'important');
     panel.setAttribute('data-bq-dark', '');
   }
