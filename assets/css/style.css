@@ -2531,3 +2531,12 @@ section.slide.pkg-slide {
   .slides-stack .pkg-slide .pkg-addons .addon-list { gap: 5px; padding: 5px; }
   .slides-stack .pkg-slide .pkg-addons .addon-row { padding: 0 8px; gap: 0; }
 }
+
+/* Add-on price sits beside the name, where the plus was, at the name's size */
+.addon-price {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  color: var(--green);
+  letter-spacing: 0;
+  flex-shrink: 0;
+}
