@@ -2606,3 +2606,17 @@ section.slide.pkg-slide {
     padding: 0; background: none; border: 0; aspect-ratio: auto;
   }
 }
+
+/* Desktop: the technical details as grey dot points under the description */
+.package-desc .desc-points { display: none; }
+@media (min-width: 901px) {
+  .slides-stack .pkg-slide .package-desc .desc-points {
+    display: block;
+    list-style: disc;
+    margin: 10px 0 0;
+    padding: 0 0 0 18px;
+  }
+  .slides-stack .pkg-slide .package-desc .desc-points li { margin: 2px 0; padding: 0; background: none; }
+  .slides-stack .pkg-slide .package-desc .desc-points li::before { content: none; }
+  .slides-stack .pkg-slide .package-desc .desc-points li::marker { color: rgba(255,255,255,0.45); }
+}
