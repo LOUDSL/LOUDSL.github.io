@@ -2540,3 +2540,15 @@ section.slide.pkg-slide {
   letter-spacing: 0;
   flex-shrink: 0;
 }
+
+/* Booqable's product popup: the dark grunge texture behind it, like the
+   site's textured sections (black with the tile showing through at ~10%). */
+.booqable-quickview-inner {
+  background-color: var(--black) !important;
+  background-image:
+    linear-gradient(rgba(10,10,10,0.9), rgba(10,10,10,0.9)),
+    url('../images/grunge-wall-tile.jpg') !important;
+  background-size: auto, 900px 900px !important;
+  background-repeat: repeat !important;
+  color: #fff;
+}
