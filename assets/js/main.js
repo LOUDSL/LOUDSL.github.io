@@ -922,3 +922,47 @@ document.addEventListener('DOMContentLoaded', () => {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   measure();
 })();
+
+
+/* ══════════════════════════
+   BOOQABLE POPUP — grunge texture background
+   Booqable builds its product popup itself, sometimes inside a shadow root
+   and with white backgrounds on inner wrappers, so CSS alone can't reach
+   it. Whenever the page changes, find .booqable-quickview-inner (also
+   inside shadow roots), give it the texture inline, and clear any plain
+   white backgrounds of the wrappers inside it.
+   ══════════════════════════ */
+(function () {
+  var TILE = new URL('assets/images/grunge-wall-tile.jpg', document.baseURI).href;
+  function findAll(root, sel, out) {
+    root.querySelectorAll(sel).forEach(function (el) { out.push(el); });
+    root.querySelectorAll('*').forEach(function (el) { if (el.shadowRoot) findAll(el.shadowRoot, sel, out); });
+    return out;
+  }
+  function isWhite(bg) { return /^rgba?\(255, 255, 255(, 1)?\)$/.test(bg); }
+  function apply() {
+    findAll(document, '.booqable-quickview-inner', []).forEach(function (inner) {
+      var s = inner.style;
+      s.setProperty('background-color', '#0A0A0A', 'important');
+      s.setProperty('background-image', 'linear-gradient(rgba(10,10,10,0.9), rgba(10,10,10,0.9)), url("' + TILE + '")', 'important');
+      s.setProperty('background-size', 'auto, 900px 900px', 'important');
+      s.setProperty('background-repeat', 'repeat', 'important');
+      s.setProperty('color', '#fff', 'important');
+      inner.querySelectorAll('*').forEach(function (el) {
+        // leave form fields and buttons (and anything inside them) as Booqable draws them
+        if (el.closest('input, select, textarea, button, [role="button"]')) return;
+        var cs = getComputedStyle(el);
+        if (isWhite(cs.backgroundColor)) el.style.setProperty('background-color', 'transparent', 'important');
+        if (/^rgb\((\d{1,2}), \1, \1\)$/.test(cs.color)) {   // black / near-black text
+          el.style.setProperty('color', '#fff', 'important');
+        }
+      });
+    });
+  }
+  var queued = false;
+  new MutationObserver(function () {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; apply(); });
+  }).observe(document.body, { childList: true, subtree: true });
+})();
