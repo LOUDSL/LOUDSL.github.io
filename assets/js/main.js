@@ -696,6 +696,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   grid.addEventListener('scroll', markActive, { passive: true });
 
+  // The package photo is the booking link: it opens that package's
+  // Booqable product (the hidden widget below the price).
+  Array.prototype.forEach.call(document.querySelectorAll('.pkg-book'), function (el) {
+    function book() {
+      var b = document.querySelector('#' + el.dataset.bq + ' button, #' + el.dataset.bq + ' a');
+      if (b) b.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+    }
+    el.addEventListener('click', book);
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); book(); }
+    });
+  });
+
   markActive();
 })();
 

@@ -2495,3 +2495,8 @@ section.slide.pkg-slide {
 .slides-stack .pkg-slide .packages-grid .pkg-side .package-price { line-height: 1; }
 .slides-stack .pkg-slide .packages-grid .pkg-side .package-price span { line-height: 1; }
 .slides-stack .pkg-slide .packages-grid .pkg-side .package-footer { margin-top: 0; padding-top: 0; }
+
+/* The package photo is the booking link */
+.pkg-book { cursor: pointer; transition: border-color 0.2s; }
+.slides-stack .pkg-slide .pkg-side .package-img.pkg-book:hover,
+.slides-stack .pkg-slide .pkg-side .package-img.pkg-book:focus-visible { border-color: var(--green); outline: none; }
