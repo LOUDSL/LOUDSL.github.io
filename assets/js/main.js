@@ -926,36 +926,51 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /* ══════════════════════════
    BOOQABLE POPUP — grunge texture background
-   Booqable builds its product popup itself, sometimes inside a shadow root
-   and with white backgrounds on inner wrappers, so CSS alone can't reach
-   it. Whenever the page changes, find .booqable-quickview-inner (also
-   inside shadow roots), give it the texture inline, and clear any plain
-   white backgrounds of the wrappers inside it.
+   Booqable builds its product popup itself and styles it with its own
+   classes, so it is found rather than named: inside anything Booqable
+   adds (class/id mentioning "booqable", or tagged [data-bq-ui], shadow
+   roots included), any large white box is the popup panel. It gets the
+   texture inline; inside it, white wrappers turn transparent and dark
+   text turns white. Form fields and buttons are left as Booqable draws them.
    ══════════════════════════ */
 (function () {
   var TILE = new URL('assets/images/grunge-wall-tile.jpg', document.baseURI).href;
-  function findAll(root, sel, out) {
-    root.querySelectorAll(sel).forEach(function (el) { out.push(el); });
-    root.querySelectorAll('*').forEach(function (el) { if (el.shadowRoot) findAll(el.shadowRoot, sel, out); });
+  var ROOTS = '[class*="booqable"], [id*="booqable"], [data-bq-ui], .booqable-quickview-inner';
+  function collect(root, out) {
+    root.querySelectorAll(ROOTS).forEach(function (el) {
+      if (el.closest('.booqable-product, .booqable-datepicker')) return;   // our hidden placeholders
+      out.push(el);
+    });
+    root.querySelectorAll('*').forEach(function (el) { if (el.shadowRoot) collect(el.shadowRoot, out); });
     return out;
   }
-  function isWhite(bg) { return /^rgba?\(255, 255, 255(, 1)?\)$/.test(bg); }
+  function rgb(c) { var m = c.match(/rgba?\(([\d.]+), ([\d.]+), ([\d.]+)(?:, ([\d.]+))?\)/); return m ? [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]] : null; }
+  function isWhiteBg(c) { var v = rgb(c); return v && v[3] > 0.9 && v[0] > 240 && v[1] > 240 && v[2] > 240; }
+  function isDarkText(c) { var v = rgb(c); return v && (0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]) < 110; }
+  function skip(el) { return el.closest('input, select, textarea, button, [role="button"], img, picture'); }
+  function darken(panel) {
+    var s = panel.style;
+    s.setProperty('background-color', '#0A0A0A', 'important');
+    s.setProperty('background-image', 'linear-gradient(rgba(10,10,10,0.9), rgba(10,10,10,0.9)), url("' + TILE + '")', 'important');
+    s.setProperty('background-size', 'auto, 900px 900px', 'important');
+    s.setProperty('background-repeat', 'repeat', 'important');
+    s.setProperty('color', '#fff', 'important');
+    panel.setAttribute('data-bq-dark', '');
+  }
   function apply() {
-    findAll(document, '.booqable-quickview-inner', []).forEach(function (inner) {
-      var s = inner.style;
-      s.setProperty('background-color', '#0A0A0A', 'important');
-      s.setProperty('background-image', 'linear-gradient(rgba(10,10,10,0.9), rgba(10,10,10,0.9)), url("' + TILE + '")', 'important');
-      s.setProperty('background-size', 'auto, 900px 900px', 'important');
-      s.setProperty('background-repeat', 'repeat', 'important');
-      s.setProperty('color', '#fff', 'important');
-      inner.querySelectorAll('*').forEach(function (el) {
-        // leave form fields and buttons (and anything inside them) as Booqable draws them
-        if (el.closest('input, select, textarea, button, [role="button"]')) return;
+    collect(document, []).forEach(function (root) {
+      [root].concat(Array.prototype.slice.call(root.querySelectorAll('*'))).forEach(function (el) {
+        if (skip(el)) return;
         var cs = getComputedStyle(el);
-        if (isWhite(cs.backgroundColor)) el.style.setProperty('background-color', 'transparent', 'important');
-        if (/^rgb\((\d{1,2}), \1, \1\)$/.test(cs.color)) {   // black / near-black text
-          el.style.setProperty('color', '#fff', 'important');
+        var panel = el.closest('[data-bq-dark]');
+        if (!panel) {
+          var r = el.getBoundingClientRect();
+          if ((el.matches('.booqable-quickview-inner') || isWhiteBg(cs.backgroundColor)) && r.width >= 300 && r.height >= 200) darken(el);
+          return;
         }
+        if (el === panel) return;
+        if (isWhiteBg(cs.backgroundColor)) el.style.setProperty('background-color', 'transparent', 'important');
+        if (isDarkText(cs.color)) el.style.setProperty('color', '#fff', 'important');
       });
     });
   }
