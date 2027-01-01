@@ -2540,3 +2540,69 @@ section.slide.pkg-slide {
   letter-spacing: 0;
   flex-shrink: 0;
 }
+
+/* ══════════════════════════
+   PACKAGES desktop — photo and text side by side
+   Each package is a tall photo panel with its name, longer description and
+   price beside it; the photo panels and the Add-ons panel share one size
+   and fill the section's height. Phones keep the short description.
+   ══════════════════════════ */
+.package-desc .desc-long { display: none; }
+@media (min-width: 901px) {
+  .slides-stack .pkg-slide {
+    --pkg-t: clamp(170px, 16vw, 260px);                                   /* text column */
+    --pkg-w: calc((100vw - 112px - 2 * var(--pkg-t) - 48px - 80px) / 3);  /* each panel */
+    --pkg-h: 500px;
+  }
+  .slides-stack .pkg-slide .packages-grid {
+    grid-template-columns: auto auto auto;
+    justify-content: space-between;
+    column-gap: 40px;
+    height: var(--pkg-h);
+  }
+  .slides-stack .pkg-slide .packages-grid > .package-card.pkg-side {
+    display: grid;
+    grid-template-columns: var(--pkg-w) var(--pkg-t);
+    column-gap: 24px;
+    align-items: start;
+    height: var(--pkg-h);
+  }
+  .slides-stack .pkg-slide .pkg-side .package-img {
+    width: var(--pkg-w);
+    height: var(--pkg-h);
+    margin: 0;
+  }
+  .slides-stack .pkg-slide .pkg-side .package-body {
+    width: var(--pkg-t);
+    margin: 0;
+    padding: 0;
+  }
+  .slides-stack .pkg-slide .packages-grid .pkg-side .package-desc {
+    height: auto;
+    display: block;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+    overflow: visible;
+    margin: 0 0 16px;
+  }
+  .package-desc .desc-short { display: none; }
+  .package-desc .desc-long { display: inline; }
+
+  /* Add-ons: one panel of the same size, its heading inside at the top */
+  .slides-stack .pkg-slide .packages-grid > .package-card.pkg-addons { width: var(--pkg-w); height: var(--pkg-h); }
+  .slides-stack .pkg-slide .pkg-addons .package-body {
+    width: var(--pkg-w);
+    height: var(--pkg-h);
+    margin: 0;
+    padding: 16px;
+    box-sizing: border-box;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+  }
+  .slides-stack .pkg-slide .pkg-addons .package-body > .package-name { order: 0; margin: 0 0 12px; }
+  .slides-stack .pkg-slide .pkg-addons .addon-list {
+    width: 100%; max-width: 100%; height: auto; flex: 1; min-height: 0; box-sizing: border-box;
+    padding: 0; background: none; border: 0; aspect-ratio: auto;
+  }
+}
