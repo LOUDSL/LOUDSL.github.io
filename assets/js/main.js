@@ -968,6 +968,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (el === panel) return;
         if (isWhiteBg(cs.backgroundColor) || isFadedLight(cs.backgroundColor)) el.style.setProperty('background-color', 'transparent', 'important');
+        if (el.closest('.bq-bundle-contents')) {   // the bundle list's white fade
+          el.style.setProperty('background-image', 'none', 'important');
+          el.style.setProperty('background-color', 'transparent', 'important');
+        }
         if (isDarkText(cs.color)) el.style.setProperty('color', '#fff', 'important');
       });
     });

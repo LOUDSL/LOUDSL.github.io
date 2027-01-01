@@ -2550,3 +2550,14 @@ section.slide.pkg-slide {
 /* Booqable popup: no faded white box behind each bundle item */
 [data-bq-dark] [class*="bundle" i],
 [data-bq-dark] [class*="bundle" i] *:not(img):not(button):not(input) { background-color: transparent !important; }
+
+/* Booqable popup: the bundle list paints a white fade behind each item
+   (on its children and their ::before/::after); remove it. */
+.bq-bundle-contents,
+.bq-bundle-contents *:not(img):not(button):not(input),
+.bq-bundle-contents::before, .bq-bundle-contents::after,
+.bq-bundle-contents *::before, .bq-bundle-contents *::after {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
