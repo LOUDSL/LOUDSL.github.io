@@ -67,8 +67,13 @@
 
   var state = { category: new URLSearchParams(location.search).get('category') || '' };
 
-  Promise.all([getJSON(CATALOG + '/collections'), allItems('')])
+  // transparent copies of the product photos (white backgrounds removed),
+  // made by tools/cutout.py; products without one use Booqable's photo
+  var cutouts = fetch('assets/products/manifest.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+
+  Promise.all([getJSON(CATALOG + '/collections'), allItems(''), cutouts])
     .then(function (res) {
+      var local = res[2] || {};
       var cols = (res[0].data || []).filter(function (c) {
         return !c.attributes.system && c.attributes.item_count > 0 && HIDE.indexOf(c.attributes.slug) < 0;
       }).sort(function (a, b) { return a.attributes.position - b.attributes.position; });
@@ -85,7 +90,7 @@
         });
       })).then(function () {
         return prices(Object.keys(bySlug)).then(function (priceMap) {
-          render(cols, items.map(function (x) { return bySlug[x.attributes.slug]; }), priceMap);
+          render(cols, items.map(function (x) { return bySlug[x.attributes.slug]; }), priceMap, local);
         });
       });
     })
@@ -94,7 +99,7 @@
       grid.appendChild(el('p', 'products-status', t('products.error', 'Die Produkte konnten nicht geladen werden.')));
     });
 
-  function render(cols, entries, priceMap) {
+  function render(cols, entries, priceMap, local) {
     if (!cols.some(function (c) { return c.attributes.slug === state.category; })) state.category = '';
 
     // category chips
@@ -122,9 +127,9 @@
       card.setAttribute('aria-label', a.name);
 
       var box = el('div', 'product-tile-img');
-      if (a.photo_url) {
+      if (local[a.slug] || a.photo_url) {
         var img = el('img');
-        img.src = a.photo_url;
+        img.src = local[a.slug] ? 'assets/products/' + local[a.slug] : a.photo_url;
         img.alt = a.name;
         img.loading = 'lazy';
         box.appendChild(img);
